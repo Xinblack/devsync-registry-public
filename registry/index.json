@@ -1,0 +1,26 @@
+{
+  "name": "DevSync General Intelligence Registry",
+  "short_name": "DGI",
+  "department": "DV Tech",
+  "version": "0.1.0",
+  "status": "proposed",
+  "volumes": [
+    {
+      "id": "DGI-V01",
+      "title": "Adaptive Response Library",
+      "path": "volumes/01-adaptive-response-library.md"
+    }
+  ],
+  "intake_template": "templates/example-intake.md",
+  "examples": [
+    {
+      "id": "DGI-2026-001",
+      "volume": "DGI-V01",
+      "title": "Offline fallback and feed publication are separate",
+      "path": "examples/DGI-2026-001-fallback-vs-publication.md",
+      "fixture": "fixtures/DGI-2026-001.json",
+      "status": "ready-for-developer-review"
+    }
+  ],
+  "promoted_rules": []
+}

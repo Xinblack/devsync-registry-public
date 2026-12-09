@@ -1,0 +1,154 @@
+{
+  "schema": "dgi.explanation-fixtures/1",
+  "status": "synthetic-review-only",
+  "examples": [
+    {
+      "id": "DGI-V02-E01",
+      "topic": "workflow-guide",
+      "tags": ["user-visible", "performance", "feature-branch", "public-data"],
+      "input": {
+        "revision": "example-guide-a", "source": "branch",
+        "change": "Added a public market-data walkthrough and reduced repeat chart loads.",
+        "mechanism": "The walkthrough moves focus to each section; repeat reads reuse eligible data for the same chart interval.",
+        "sources": ["synthetic screen diff", "synthetic repeat-load test"],
+        "nonEffects": ["No admin settings or account permissions changed."],
+        "feed": "draft", "review": "not-reviewed"
+      },
+      "owner": "Readers get a guide to the market-data tools, and the chart avoids some repeat loading. The change is on a working branch, not verified live.",
+      "client": "A step-by-step guide shows how to explore the public market-data tools. The chart can reuse data it already loaded for the same interval.",
+      "technical": "The guide moves focus to the chosen section; chart reads reuse eligible data for the same interval. No admin or permissions change.",
+      "release": "Branch change · production unverified · internal draft.",
+      "similar": ["DGI-V02-E05", "DGI-V02-E03"]
+    },
+    {
+      "id": "DGI-V02-E02",
+      "topic": "read-only-provider",
+      "tags": ["external-provider", "read-only", "paper-mode", "owner-only"],
+      "input": {
+        "revision": "example-view-b", "source": "merged",
+        "change": "Added an owner-only read-only balance and holdings view plus a separate simulated session.",
+        "mechanism": "The provider adapter reads portfolio data. The practice session records only simulated activity.",
+        "sources": ["synthetic API interface", "synthetic no-mutation test"],
+        "nonEffects": ["No profile editing, real orders, or account-setting changes."],
+        "feed": "draft", "review": "reviewed"
+      },
+      "owner": "You can review what the connected service reports and practice separately with simulated activity. Neither tool edits the provider account or places orders.",
+      "client": null,
+      "technical": "Provider adapter is read-only; simulated activity stays in the practice store. No profile update or order endpoint is involved.",
+      "release": "Merged into code · production unverified · internal draft. Review does not publish.",
+      "similar": ["DGI-V02-E06", "DGI-V02-E04"]
+    },
+    {
+      "id": "DGI-V02-E03",
+      "topic": "presentation-only",
+      "tags": ["user-visible", "numeric-display", "no-calculation-change"],
+      "input": {
+        "revision": "example-format-c", "source": "merged",
+        "change": "Percentage labels now omit unnecessary trailing zeros while retaining meaningful decimals.",
+        "mechanism": "Updated the label formatter only; value and estimator inputs are identical.",
+        "sources": ["synthetic formatter diff", "synthetic value identity test"],
+        "nonEffects": ["No change to the value, formula, stored quote, or estimated probability."],
+        "feed": "draft", "review": "reviewed"
+      },
+      "owner": "Percent labels are easier to scan. For example, 56.00% displays as 56%; the underlying value is unchanged.",
+      "client": "Percent labels no longer show unnecessary zeros. Values and calculations are unchanged.",
+      "technical": "Only the output formatter changed. The same input and unformatted output are asserted in the reference case.",
+      "release": "Merged into code · production unverified · internal draft. Do not label it shipped.",
+      "similar": ["DGI-V02-E07", "DGI-V02-E01"]
+    },
+    {
+      "id": "DGI-V02-E04",
+      "topic": "merge-rollup",
+      "tags": ["merged", "release-evidence", "audience"],
+      "input": {
+        "revision": "example-rollup-d", "source": "merged",
+        "change": "Combined the market-data guide and practice-screen updates in the default branch.",
+        "mechanism": "Summarize validated user-facing changes across the merge, not the merge title or branch name.",
+        "sources": ["synthetic merge diff", "synthetic feature checklist"],
+        "nonEffects": ["No matching production deployment or client publication was shown."],
+        "feed": "draft", "review": "not-reviewed",
+        "deployment": {"revision": "example-other", "environment": "production", "state": "succeeded"}
+      },
+      "owner": "The guide and practice-screen updates are in the main codebase. Production availability has not been confirmed, and the feed copy is still a draft.",
+      "client": "The update includes a market-data guide and a clearer practice screen.",
+      "technical": "The merge contains guide navigation and practice-screen changes. The deployment record references a different revision and cannot validate this merge.",
+      "release": "Merged into code · production unverified · internal draft. Different revision is not release proof.",
+      "similar": ["DGI-V02-E08", "DGI-V02-E02"]
+    },
+    {
+      "id": "DGI-V02-E05",
+      "topic": "workflow-guide",
+      "tags": ["user-visible", "performance", "feature-branch"],
+      "input": {
+        "revision": "example-filters-e", "source": "branch",
+        "change": "Added a filter walkthrough and reused already-loaded results for the same selection.",
+        "mechanism": "The help button explains active filters; reselecting a fresh filter set needs no duplicate read.",
+        "sources": ["synthetic interaction test"],
+        "nonEffects": ["Filter rules and permissions are unchanged."],
+        "feed": "draft", "review": "not-reviewed"
+      },
+      "owner": "People can see which filters are active and avoid waiting for the same results twice.",
+      "client": "The filter guide explains your current selection.",
+      "technical": "Condition result reuse on the same filter key and intact freshness rules.",
+      "release": "Branch change · production unverified · internal draft.",
+      "similar": ["DGI-V02-E01", "DGI-V02-E07"]
+    },
+    {
+      "id": "DGI-V02-E06",
+      "topic": "read-only-provider",
+      "tags": ["external-provider", "read-only", "owner-only"],
+      "input": {
+        "revision": "example-orders-f", "source": "merged",
+        "change": "Added a read-only order history from an external service.",
+        "mechanism": "Fetching history uses a read credential, not customer editing permissions.",
+        "sources": ["synthetic method map"],
+        "nonEffects": ["No orders can be created, edited, or canceled here."],
+        "feed": "draft", "review": "reviewed"
+      },
+      "owner": "See past orders without changing them.",
+      "client": null,
+      "technical": "History adapter reads records only; mutation handlers are not registered.",
+      "release": "Merged into code · production unverified · internal draft.",
+      "similar": ["DGI-V02-E02", "DGI-V02-E04"]
+    },
+    {
+      "id": "DGI-V02-E07",
+      "topic": "presentation-only",
+      "tags": ["user-visible", "numeric-display", "no-calculation-change"],
+      "input": {
+        "revision": "example-date-g", "source": "merged",
+        "change": "Updated the date display without changing stored timestamps.",
+        "mechanism": "Render an existing timestamp with a shorter display format.",
+        "sources": ["synthetic display-output test"],
+        "nonEffects": ["Storage and date-based logic did not change."],
+        "feed": "approved-published", "review": "reviewed",
+        "clientApproval": {"revision": "example-date-g", "audience": "client", "status": "approved"},
+        "deployment": {"revision": "example-date-g", "environment": "production", "state": "succeeded"}
+      },
+      "owner": "Date labels are shorter; saved times are unchanged.",
+      "client": "Dates are easier to scan. Your saved times are unchanged.",
+      "technical": "Formatting is applied after the stored timestamp is read.",
+      "release": "Merged into code · matching production deployment verified · approved client feed.",
+      "similar": ["DGI-V02-E03", "DGI-V02-E05"]
+    },
+    {
+      "id": "DGI-V02-E08",
+      "topic": "merge-rollup",
+      "tags": ["merged", "release-evidence", "audience"],
+      "input": {
+        "revision": "example-search-h", "source": "merged",
+        "change": "Merged keyboard navigation and search label improvements.",
+        "mechanism": "The merged diff links keyboard focus and clearer labels to search results.",
+        "sources": ["synthetic accessibility regression test"],
+        "nonEffects": ["No production release was verified."],
+        "feed": "draft", "review": "reviewed",
+        "deployment": {"revision": "example-search-h", "environment": "preview", "state": "succeeded"}
+      },
+      "owner": "Search is easier to navigate by keyboard and the labels are clearer. The changes are on the main codebase and a preview, but production is unverified.",
+      "client": "Search results have clearer labels and better keyboard navigation.",
+      "technical": "Keyboard focus and label changes are in the merged diff. The deployment target is preview, not production.",
+      "release": "Merged into code · preview only · internal draft.",
+      "similar": ["DGI-V02-E04", "DGI-V02-E01"]
+    }
+  ]
+}

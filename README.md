@@ -10,3 +10,7 @@ Public developer handoff from DV Tech for adaptive explanations in DevSync / Dev
 Run the five reference cases with `node tests/check-dgi-2026-001.mjs`. The test checks the example contract, not the live app.
 
 This snapshot contains no private repository history, recordings, screenshots, client data, or production logs. Use synthetic examples in public issues and pull requests.
+
+## PR explanation training supplements
+
+- [Evidence-first PR explanation repairs](volumes/pr-explanation-repairs.md): five synthetic fixtures for nested changes, rollups, deployment proof and staging SQL. Run `node --test tests/check-pr-explanation-evidence.mjs`.

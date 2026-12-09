@@ -1,0 +1,133 @@
+{
+  "schema": "dgi.pr-explanation-repair-fixtures/1",
+  "provenance": "Synthetic paraphrases and fictional IDs. Not source screenshots, account records, or actual repository history.",
+  "records": [
+    {
+      "id": "DGI-PR-R01",
+      "labels": {
+        "scope": "child-commit", "surface": "auth-handoff", "defect": "generic-admin-housekeeping",
+        "pr": "merged", "deployment": "unverified", "migration": "not-indicated", "feed": "draft"
+      },
+      "input": {
+        "scope": "child-commit", "prId": "example-auth-pr", "revision": "example-child-a", "releaseRevision": "example-merge-r",
+        "expectedEffects": ["handoff-single-navigation"], "feed": "draft",
+        "evidence": [
+          {"kind":"diff","prId":"example-auth-pr","revision":"example-child-a","effect":"handoff-single-navigation","scope":"child-commit","locator":"synthetic auth handoff diff and navigation assertion"},
+          {"kind":"merge","prId":"example-auth-pr","revision":"example-merge-r","state":"merged"}
+        ]
+      },
+      "copy": {
+        "owner": "The sign-in handoff now navigates once, so the screen doesn’t jump twice during that handoff.",
+        "technical": "For one completed handoff, route navigation runs once. The old second navigation is not part of that path.",
+        "changelog": "Sign-in handoff now navigates once."
+      },
+      "antiClaims": [
+        {"code":"NO_ACCOUNT_SURFACE","pattern":"customer accounts|account housekeeping|profile settings"},
+        {"code":"NO_UNPROVEN_RELEASE","pattern":"shipped|live in production|deployed"}
+      ]
+    },
+    {
+      "id": "DGI-PR-R02",
+      "labels": {
+        "scope": "child-commit", "surface": "sign-in-return", "defect": "lost-user-destination",
+        "pr": "merged", "deployment": "unverified", "migration": "not-indicated", "feed": "draft"
+      },
+      "input": {
+        "scope": "child-commit", "prId": "example-auth-pr", "revision": "example-child-b", "releaseRevision": "example-merge-r",
+        "expectedEffects": ["return-to-selected-design"], "feed": "draft",
+        "evidence": [
+          {"kind":"diff","prId":"example-auth-pr","revision":"example-child-b","effect":"return-to-selected-design","scope":"child-commit","locator":"synthetic sign-in continuation diff and selected-design assertion"},
+          {"kind":"merge","prId":"example-auth-pr","revision":"example-merge-r","state":"merged"}
+        ]
+      },
+      "copy": {
+        "owner": "People returning through password sign-in go straight back to the design they selected.",
+        "technical": "The returning password sign-in path resumes the selected design destination after the signed-in state is confirmed.",
+        "changelog": "Returning password sign-ins resume the selected design."
+      },
+      "antiClaims": [
+        {"code":"NO_PROFILE_EDITS","pattern":"profile settings|manage their accounts|edit personal details"},
+        {"code":"NO_WHOLE_AUTH_REWRITE","pattern":"all sign-ins|new password policy|password reset"}
+      ]
+    },
+    {
+      "id": "DGI-PR-R03",
+      "labels": {
+        "scope": "pull-request", "surface": "pr-rollup", "defect": "merge-presented-as-production",
+        "pr": "merged", "deployment": "unverified", "migration": "staging-guard-only", "feed": "draft"
+      },
+      "input": {
+        "scope": "pull-request", "prId": "example-auth-pr", "revision": "example-merge-r", "releaseRevision": "example-merge-r",
+        "includedRevisions": ["example-child-a","example-child-b"], "expectedEffects":["handoff-single-navigation","return-to-selected-design"], "feed":"draft",
+        "evidence": [
+          {"kind":"diff","prId":"example-auth-pr","revision":"example-child-a","effect":"handoff-single-navigation","scope":"child-commit","locator":"synthetic auth handoff diff and test"},
+          {"kind":"diff","prId":"example-auth-pr","revision":"example-child-b","effect":"return-to-selected-design","scope":"child-commit","locator":"synthetic sign-in continuation diff and test"},
+          {"kind":"diff","prId":"example-auth-pr","revision":"example-child-a","effect":"handoff-single-navigation","scope":"child-commit","locator":"synthetic duplicate reference to the same test"},
+          {"kind":"merge","prId":"example-auth-pr","revision":"example-merge-r","state":"merged"},
+          {"kind":"staging-guard","prId":"example-auth-pr","revision":"example-merge-r","locator":"synthetic docs/staging/handoff-check.sql"},
+          {"kind":"deployment","prId":"example-auth-pr","revision":"example-older","environment":"production","state":"succeeded"}
+        ]
+      },
+      "copy": {
+        "owner": "This PR makes the sign-in handoff navigate once and returns people using the password sign-in path to their selected design. Merged into the codebase. Production deployment isn’t verified.",
+        "technical": "The rollup deduplicates two auth effects from the included commits. A production receipt for an older revision does not establish current rollout, and the staging guard does not establish a database run.",
+        "changelog": "Reduced duplicate sign-in navigation and restored the selected design after returning password sign-in. Merged; production deployment unverified."
+      },
+      "antiClaims": [
+        {"code":"NO_SHIPPED_WITHOUT_PROOF","pattern":"shipped|live for customers|released to all users"},
+        {"code":"NO_STAGING_MIGRATION_PROMOTION","pattern":"database migrated|production schema updated|applied migration"}
+      ]
+    },
+    {
+      "id": "DGI-PR-R04",
+      "labels": {
+        "scope": "pull-request", "surface": "staging-guard", "defect": "staged-sql-described-as-live",
+        "pr": "merged", "deployment": "unverified", "migration": "staging-guard-only", "feed": "draft"
+      },
+      "input": {
+        "scope": "pull-request", "prId": "example-guard-pr", "revision": "example-guard-r", "releaseRevision": "example-guard-r",
+        "includedRevisions": [], "expectedEffects":["document-staging-guard"], "feed":"draft",
+        "evidence": [
+          {"kind":"diff","prId":"example-guard-pr","revision":"example-guard-r","effect":"document-staging-guard","scope":"pull-request","locator":"synthetic docs/staging/check.sql and staging-run instructions"},
+          {"kind":"merge","prId":"example-guard-pr","revision":"example-guard-r","state":"merged"},
+          {"kind":"staging-guard","prId":"example-guard-pr","revision":"example-guard-r","locator":"synthetic docs/staging/check.sql"},
+          {"kind":"migration-execution","prId":"example-guard-pr","revision":"example-guard-r","migrationId":"example-guard","environment":"staging","state":"succeeded"}
+        ]
+      },
+      "copy": {
+        "owner": "The team added a staging check to help catch problems before rollout. No production database change was verified.",
+        "technical": "The SQL is a guard in the staging documentation. Its presence, and even a successful staging run, do not establish a production schema change.",
+        "changelog": "Added a documented staging guard for pre-release checks."
+      },
+      "antiClaims": [
+        {"code":"NO_PRODUCTION_MIGRATION","pattern":"production migration applied|database migrated|updated production database"}
+      ]
+    },
+    {
+      "id": "DGI-PR-R05",
+      "labels": {
+        "scope": "pull-request", "surface": "preview-verification", "defect": "preview-tested-as-client-release",
+        "pr": "merged", "deployment": "preview-verified", "migration": "not-indicated", "feed": "draft"
+      },
+      "input": {
+        "scope": "pull-request", "prId": "example-summary-pr", "revision": "example-summary-r", "releaseRevision": "example-summary-r",
+        "includedRevisions": [], "expectedEffects":["label-incomplete-data"], "feed":"draft",
+        "evidence": [
+          {"kind":"diff","prId":"example-summary-pr","revision":"example-summary-r","effect":"label-incomplete-data","scope":"pull-request","locator":"synthetic report state label diff"},
+          {"kind":"merge","prId":"example-summary-pr","revision":"example-summary-r","state":"merged"},
+          {"kind":"deployment","prId":"example-summary-pr","revision":"example-summary-r","environment":"preview","state":"succeeded"},
+          {"kind":"deployment","prId":"example-different-pr","revision":"example-summary-r","environment":"production","state":"succeeded"}
+        ]
+      },
+      "copy": {
+        "owner": "The preview now labels incomplete data, so an unfinished report won’t look like an empty result. Production is not verified.",
+        "technical": "The completeness label derives from the report state. The matching preview event verifies only preview; a separate project’s production event cannot validate this PR.",
+        "changelog": "Added an incomplete-data label to reporting. Preview verified; client feed remains a draft."
+      },
+      "antiClaims": [
+        {"code":"NO_LIVE_FROM_PREVIEW","pattern":"shipped|production verified|already live for customers"},
+        {"code":"NO_FEATURE_SCOPE_INFLATION","pattern":"fixed data ingestion|reports always correct|collected missing data"}
+      ]
+    }
+  ]
+}

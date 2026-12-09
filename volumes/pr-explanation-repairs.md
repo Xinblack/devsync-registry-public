@@ -1,6 +1,6 @@
 # Evidence-first PR explanations | Repair set 01
 
-**Status:** Proposed, public synthetic training material. Five curated repairs, each with owner, technical and changelog wording. Nothing here identifies a live repository event or changes an application, migration, deployment or client feed.
+**Status:** Proposed, public synthetic training material. Six curated repairs, each with owner, technical and changelog wording. Nothing here identifies a live repository event or changes an application, migration, deployment or client feed.
 
 | Repair | What the explainer should learn | What the explainer must not infer |
 | --- | --- | --- |
@@ -9,6 +9,10 @@
 | R03: aggregate PR | Summarize included verified effects once, then state that the PR was merged. | A production deployment inferred from merge, an older revision’s receipt or the copy’s draft feed. |
 | R04: staging guard | Explain the pre-release guard and evaluate its file path and purpose. | A SQL file or staging execution means a live database migrated. |
 | R05: preview verification | Name the incomplete-data label, the verified preview and the unresolved production state. | A preview proves a client-visible release, or the display change repaired missing input. |
+
+| R06: booking and staging surfaces | Distinguish the booking inbox, limited-release controls and staged waitlist; select language for each supported brief style. | Generic analytics housekeeping, a live waitlist, or offline fallback being a verified review. |
+
+**Style calibration:** R06 includes Detailed Brief, Executive Brief, Client Friendly, Launch / Milestone, Technical Stakeholder and Extended breakdown. Each is a wording variant, not a permission level. Even Client Friendly is only an internal preview while held as draft. Offline Fallback is a generation state; Held as Draft is a review state.
 
 ## Evidence ladder
 

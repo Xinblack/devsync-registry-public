@@ -1,6 +1,11 @@
 // Synthetic fixture projector. The application must authenticate source records
 // upstream. This file does not trust commit prose or perform any write.
 const modes = new Set(["owner", "technical", "changelog"]);
+const styleModes = Object.freeze({
+  "Detailed Brief": "owner", "Executive Brief": "owner", "Client Friendly": "owner",
+  "Launch / Milestone": "changelog", "Technical Stakeholder": "technical",
+  "Extended breakdown": "technical",
+});
 const scopes = new Set(["pull-request", "child-commit"]);
 const nonempty = (value) => typeof value === "string" && value.trim().length > 0;
 
@@ -29,7 +34,10 @@ export function projectPrEvidence(input) {
   const migration = targets.length && targets.every((id) => migrationRuns.some(({migrationId}) => migrationId === id))
     ? "production-verified" : stagingGuard ? "staging-guard-only" : "not-indicated";
   return { effects, pr: merged ? "merged" : "unverified", deployment, migration,
-    feed: input.feed === "draft" ? "draft" : "unverified", authority: "preview-only" };
+    feed: input.feed === "draft" ? "draft" : "unverified",
+    review: input.review === "held-as-draft" ? "held-as-draft" : "unverified",
+    generation: input.generation === "offline-fallback" ? "offline-fallback" : "unverified",
+    authority: "preview-only" };
 }
 
 export function suggestPrExplanation(record, mode) {
@@ -39,8 +47,17 @@ export function suggestPrExplanation(record, mode) {
   const text = record?.copy?.[mode];
   if (!state || !Array.isArray(expected) || !expected.length || !expected.every((effect) => state.effects.includes(effect))
     || !["pr", "deployment", "migration", "feed"].every((key) => state[key] === record.labels?.[key])
+    || !["review", "generation"].every((key) => state[key] === (record.labels?.[key] ?? "unverified"))
     || !nonempty(text)) return null;
   // Curated, trustworthy regex patterns for this offline fixture only.
   if (!Array.isArray(record.antiClaims) || record.antiClaims.some(({pattern}) => new RegExp(pattern,"i").test(text))) return null;
   return { mode, text, ...state };
+}
+
+export function suggestPrStyle(record, style) {
+  if (!Object.hasOwn(styleModes, style)) return null;
+  const base = suggestPrExplanation(record, styleModes[style]);
+  const text = record?.styleCopy?.[style];
+  if (!base || !nonempty(text) || record.antiClaims.some(({pattern}) => new RegExp(pattern,"i").test(text))) return null;
+  return { ...base, text, style, visibility: "internal-draft-preview" };
 }

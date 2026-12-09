@@ -13,4 +13,4 @@ This snapshot contains no private repository history, recordings, screenshots, c
 
 ## PR explanation training supplements
 
-- [Evidence-first PR explanation repairs](volumes/pr-explanation-repairs.md): five synthetic fixtures for nested changes, rollups, deployment proof and staging SQL. Run `node --test tests/check-pr-explanation-evidence.mjs`.
+- [Evidence-first PR explanation repairs](volumes/pr-explanation-repairs.md): six synthetic fixtures for nested changes, rollups, deployment proof and staging SQL. Run `node --test tests/check-pr-explanation-evidence.mjs`.

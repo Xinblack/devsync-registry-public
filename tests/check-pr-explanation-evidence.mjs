@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { projectPrEvidence, suggestPrExplanation } from "../examples/pr-explanation-evidence.mjs";
+import { projectPrEvidence, suggestPrExplanation, suggestPrStyle } from "../examples/pr-explanation-evidence.mjs";
 
 const read = (relative) => readFileSync(new URL(relative, import.meta.url), "utf8");
 const registry = JSON.parse(read("../registry/pr-explanation-repairs.json"));
 const { records } = JSON.parse(read("../" + registry.fixtures));
-const [handoff, returnFlow, merged, staging, preview] = records;
+const [handoff, returnFlow, merged, staging, preview, booking] = records;
 
-test("valid registry targets, five unique training repairs, and 15 clean audience variants", () => {
+test("valid registry targets, six unique training repairs, and 18 clean audience variants", () => {
   for (const path of [registry.guide,registry.fixtures,registry.reference,registry.tests]) assert.ok(read("../"+path));
-  assert.equal(new Set(records.map(({id})=>id)).size,5);
+  assert.equal(new Set(records.map(({id})=>id)).size,6);
   for (const record of records) {
     assert.ok(registry.labels.surface.includes(record.labels.surface));
     assert.ok(registry.labels.scope.includes(record.labels.scope));
@@ -69,4 +69,22 @@ test("unsupported variants and red-line claims stay out of preview", () => {
   bad.copy.owner = "Shipped to customers.";
   assert.equal(suggestPrExplanation(bad,"owner"),null);
   assert.equal(projectPrEvidence({scope:"child-commit"}),null);
+});
+
+test("six actual-style alternatives remain draft previews under offline fallback", () => {
+  const result = projectPrEvidence(booking.input);
+  assert.equal(result.review,"held-as-draft");
+  assert.equal(result.generation,"offline-fallback");
+  assert.equal(result.feed,"draft");
+  assert.equal(result.deployment,"unverified");
+  for (const style of registry.labels.style) {
+    const copy = suggestPrStyle(booking,style);
+    assert.ok(copy,style);
+    assert.equal(copy.visibility,"internal-draft-preview");
+    assert.equal(copy.authority,"preview-only");
+  }
+  const copy = structuredClone(booking);
+  copy.styleCopy["Client Friendly"] = "The waitlist is live.";
+  assert.equal(suggestPrStyle(copy,"Client Friendly"),null);
+  assert.equal(suggestPrStyle(booking,"publish"),null);
 });

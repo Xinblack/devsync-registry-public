@@ -8,11 +8,49 @@
   "reference": "examples/pr-explanation-evidence.mjs",
   "tests": "tests/check-pr-explanation-evidence.mjs",
   "labels": {
-    "surface": ["auth-handoff", "sign-in-return", "pr-rollup", "staging-guard", "preview-verification"],
-    "scope": ["child-commit", "pull-request"],
-    "variant": ["owner", "technical", "changelog"],
-    "migration": ["not-indicated", "staging-guard-only", "production-verified"],
-    "delivery": ["unverified", "preview-verified", "production-verified"]
+    "surface": [
+      "auth-handoff",
+      "sign-in-return",
+      "pr-rollup",
+      "staging-guard",
+      "preview-verification",
+      "booking-intake-and-staged-waitlist"
+    ],
+    "scope": [
+      "child-commit",
+      "pull-request"
+    ],
+    "variant": [
+      "owner",
+      "technical",
+      "changelog"
+    ],
+    "migration": [
+      "not-indicated",
+      "staging-guard-only",
+      "production-verified"
+    ],
+    "delivery": [
+      "unverified",
+      "preview-verified",
+      "production-verified"
+    ],
+    "style": [
+      "Detailed Brief",
+      "Executive Brief",
+      "Client Friendly",
+      "Launch / Milestone",
+      "Technical Stakeholder",
+      "Extended breakdown"
+    ],
+    "review": [
+      "held-as-draft",
+      "unverified"
+    ],
+    "generation": [
+      "offline-fallback",
+      "unverified"
+    ]
   },
   "promoted_rules": []
 }

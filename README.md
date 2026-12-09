@@ -15,3 +15,4 @@ This snapshot contains no private repository history, recordings, screenshots, c
 
 - [Evidence-first PR explanation repairs](volumes/pr-explanation-repairs.md): six synthetic fixtures for nested changes, rollups, deployment proof and staging SQL. Run `node --test tests/check-pr-explanation-evidence.mjs`.
 - [Low-credit DevBrief explanation system (PDF)](volumes/DevBrief-Low-Credit-Explanation-System.pdf) · [Editable guide](volumes/DevBrief-Low-Credit-Explanation-System.md): one evidence record, five styles, a no-cost extended view, and reusable DV learning patterns.
+- [DevBrief branding and monetization brief (PDF)](volumes/DevBrief-Brand-and-Monetization-Brief.pdf) · [Editable brief](volumes/DevBrief-Brand-and-Monetization-Brief.md): coder’s-translator positioning, audience-specific pricing experiments and 30-day validation.

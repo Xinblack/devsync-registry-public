@@ -14,3 +14,4 @@ This snapshot contains no private repository history, recordings, screenshots, c
 ## PR explanation training supplements
 
 - [Evidence-first PR explanation repairs](volumes/pr-explanation-repairs.md): six synthetic fixtures for nested changes, rollups, deployment proof and staging SQL. Run `node --test tests/check-pr-explanation-evidence.mjs`.
+- [Low-credit DevBrief explanation system (PDF)](volumes/DevBrief-Low-Credit-Explanation-System.pdf) · [Editable guide](volumes/DevBrief-Low-Credit-Explanation-System.md): one evidence record, five styles, a no-cost extended view, and reusable DV learning patterns.

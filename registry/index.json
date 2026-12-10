@@ -2,13 +2,18 @@
   "name": "DevSync General Intelligence Registry",
   "short_name": "DGI",
   "department": "DV Tech",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "proposed",
   "volumes": [
     {
       "id": "DGI-V01",
       "title": "Adaptive Response Library",
       "path": "volumes/01-adaptive-response-library.md"
+    },
+    {
+      "id": "DGI-V02",
+      "title": "Offline Evidence Explanations",
+      "path": "volumes/02-offline-evidence-explanations.md"
     }
   ],
   "intake_template": "templates/example-intake.md",
@@ -20,7 +25,16 @@
       "path": "examples/DGI-2026-001-fallback-vs-publication.md",
       "fixture": "fixtures/DGI-2026-001.json",
       "status": "ready-for-developer-review"
+    },
+    {
+      "id": "DGI-2026-002",
+      "volume": "DGI-V02",
+      "title": "Synthetic patterns for evidence-led offline drafts",
+      "path": "volumes/02-offline-evidence-explanations.md",
+      "fixture": "fixtures/DGI-2026-002.json",
+      "status": "ready-for-developer-review"
     }
   ],
-  "promoted_rules": []
+  "promoted_rules": [],
+  "council_design": "council/github-native-deterministic-council.md"
 }

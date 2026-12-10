@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "DGI-2026-002",
+  "volume": "DGI-V02",
+  "status": "candidate",
+  "defaultProviderBudget": 0,
+  "basis": "Synthetic developer handoff. No named customer, repo, real event or deployment data.",
+  "patterns": [
+    {
+      "id": "branch-push-mixed-navigation-seo",
+      "event": "feature_branch_push",
+      "requiredSignals": [
+        "commit-header",
+        "moderator-home-link",
+        "public-rendering"
+      ],
+      "exampleOutputs": {
+        "owner": "The branch adds a Home link for moderators and makes public page content readable without JavaScript. The change is not verified live.",
+        "client": "A preview update makes it easier for moderators to return Home. Public page content is prepared for search crawlers; it is not confirmed live.",
+        "developer": "The diff adds a moderator Home route link and renders public content in server HTML. Do not attribute this commit to a password or permission change."
+      },
+      "next": "Review navigation and inspect server HTML; verify the published revision separately."
+    },
+    {
+      "id": "pr-opened-multi-surface-onboarding",
+      "event": "pr_opened",
+      "requiredSignals": [
+        "pr-opened",
+        "artist-two-field-setup",
+        "staff-handoff",
+        "public-preview"
+      ],
+      "exampleOutputs": {
+        "owner": "The pull request makes new-artist signup shorter, adds self-serve or staff-assisted storefront setup, and clarifies the dashboards. It is a proposal, not an announcement.",
+        "client": "The preview gives artists a shorter start and a choice: build a storefront or ask staff. The artist still decides when to publish.",
+        "developer": "The PR covers a role-aware callback, onboarding, dashboard priority, and staff setup UI. Preserve a linked dependency only if its PR reference is known."
+      },
+      "next": "Verify an email-confirmed artist can reach setup and a request appears in the staff queue."
+    },
+    {
+      "id": "main-push-not-deploy",
+      "event": "default_branch_push",
+      "requiredSignals": [
+        "main-push",
+        "verified-pr-link",
+        "local-fixtures"
+      ],
+      "exampleOutputs": {
+        "owner": "The the example storefront app update is on GitHub main. Live publication, real sign-in and staff request delivery still need verification.",
+        "client": "The update has been merged. We haven’t verified that it is live, so wait for the release announcement.",
+        "developer": "The squash-merge receipt links the PR to main. Local checks passed; no matching production deployment receipt, and hosted verification is still pending."
+      },
+      "next": "Verify the exact deployed SHA and repeat sign-in and staff delivery before announcing."
+    },
+    {
+      "id": "offline-no-completed-agent-votes",
+      "event": "provider_timeout",
+      "requiredSignals": [
+        "provider-timeouts",
+        "no-agent-notes",
+        "held-private"
+      ],
+      "exampleOutputs": {
+        "owner": "A draft was saved, but AI review timed out. No individual agent votes are shown. Review missing facts before publishing.",
+        "client": "This update is still a private draft awaiting review.",
+        "developer": "Provider calls timed out in the drafting phase. Keep model availability separate from deterministic rule ballots, confidence, and publication permission."
+      },
+      "next": "Use the registry fallback and show which required checks are unresolved; do not automatically retry multiple providers."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "quiet-branch-change",
+      "event": "feature_branch_push",
+      "claimsDeploy": false,
+      "checked": true,
+      "expected": "ready-for-review"
+    },
+    {
+      "id": "merge-is-not-deploy",
+      "event": "default_branch_push",
+      "claimsDeploy": true,
+      "checked": true,
+      "expected": "held-policy-block"
+    },
+    {
+      "id": "wrong-revision-deploy",
+      "event": "default_branch_push",
+      "claimsDeploy": true,
+      "checked": true,
+      "deploySha": "other",
+      "expected": "held-policy-block"
+    },
+    {
+      "id": "correct-revision-deploy",
+      "event": "default_branch_push",
+      "claimsDeploy": true,
+      "checked": true,
+      "deploySha": "current",
+      "expected": "ready-for-review"
+    },
+    {
+      "id": "provider-timeout-no-evidence",
+      "event": "provider_timeout",
+      "checked": false,
+      "expected": "held-evidence-missing"
+    },
+    {
+      "id": "private-id-in-draft",
+      "event": "pr_opened",
+      "checked": true,
+      "privateMaterial": true,
+      "expected": "held-policy-block"
+    },
+    {
+      "id": "wording-needs-edit",
+      "event": "pr_opened",
+      "checked": true,
+      "danglingReference": true,
+      "expected": "held-revise"
+    }
+  ]
+}

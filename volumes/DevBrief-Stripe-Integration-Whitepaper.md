@@ -6,7 +6,7 @@ DevBrief translates software changes into updates that clients and developers ca
 
 ## 1. Isolate billing at the account boundary
 
-Use a dedicated Stripe account for the service and a separate sandbox for testing. A product is a catalog object, not a security boundary. Standard Stripe account roles apply to the account; for example, View Only may view and export customer, payment, and reporting data for the account to which it is assigned. Treat the merchant’s account as an operational system, not a place to distribute partner-facing analytics.
+The intended setup is a **DV Labs-owned Stripe account dedicated to DevBrief**, separate from the existing DV Labs Stripe account, plus an isolated DevBrief sandbox. Account ownership here is the implementation plan, not an activation receipt. A product is a catalog object, not a security boundary. Standard Stripe account roles apply to the account; for example, View Only may view and export customer, payment, and reporting data for the account to which it is assigned. Treat the merchant’s account as an operational system, not a place to distribute partner-facing analytics.
 
 Before production, establish which legal entity sells the service, appears on receipts, receives funds, and handles taxes, refunds, disputes, and support. Keep those decisions separate from technical implementation. Do not store account credentials in this registry.
 
@@ -22,7 +22,11 @@ References: [Stripe, multiple separate accounts](https://docs.stripe.com/get-sta
 
 For the first release, prefer fixed monthly prices and disclosed usage limits over automated overage charges. Price points, quotas, seat counts, and trial policies are product decisions, not approved terms. Keep template-based explanations and model-assisted fallback costs measurable before offering unlimited or annual plans.
 
-## 3. Map settled billing evidence to workspace access
+## 3. Wire the site buttons without granting dashboard access
+
+See the [DevBrief Stripe site handoff](DevBrief-Stripe-Site-Handoff.md) for the implementation checklist. Free starts within DevBrief. A payment button can point to a Stripe-hosted link for an approved standalone service. When paid checkout unlocks a specific DevBrief workspace, use authenticated Checkout Sessions and verify billing server-side. The web developer does not need Dashboard access or a secret key to place a hosted link.
+
+### Map settled billing evidence to workspace access
 
 1. **Authorize checkout.** An authenticated billing admin selects a plan. A server-side allowlist maps the plan and deployment environment to a Stripe Price ID. Never accept a caller-supplied customer, workspace, or price identifier as authorization.
 2. **Bind ownership.** Maintain a durable mapping from the workspace to the Stripe customer and subscription in the correct Stripe account and mode. An email match alone is not an ownership check.

@@ -1,0 +1,727 @@
+{
+  "status": "candidate-original-synthetic-repo-inspired",
+  "defaultProviderBudget": 0,
+  "patterns": [
+    {
+      "id": "index-created",
+      "domain": "schema",
+      "environment": "production",
+      "requires": [
+        "indexBuildSucceeded",
+        "indexCatalogPresent"
+      ],
+      "views": {
+        "owner": "A new lookup index exists in production.",
+        "client": "The new index is intended to assist the selected search; search speed has not been measured.",
+        "developer": "Verify index validity and ownership on the intended relation.",
+        "executive": "Review decision: Track query latency before attributing a performance gain.",
+        "changelog": "[production] A new lookup index exists in production. Track query latency before attributing a performance gain."
+      },
+      "next": "Track query latency before attributing a performance gain.",
+      "exampleSubject": "booking date-range lookup"
+    },
+    {
+      "id": "constraint-validated",
+      "domain": "schema",
+      "environment": "production",
+      "requires": [
+        "constraintDeclared",
+        "existingRowsValidated"
+      ],
+      "views": {
+        "owner": "The new rule was checked against existing rows.",
+        "client": "Future invalid entries are rejected by this database rule.",
+        "developer": "A declared but unvalidated constraint is not sufficient.",
+        "executive": "Review decision: Keep validation results separate from application form behavior.",
+        "changelog": "[production] The new rule was checked against existing rows. Keep validation results separate from application form behavior."
+      },
+      "next": "Keep validation results separate from application form behavior.",
+      "exampleSubject": "artist storefront handle uniqueness"
+    },
+    {
+      "id": "column-compatibility",
+      "domain": "schema",
+      "environment": "staging",
+      "requires": [
+        "oldWriterPassed",
+        "newWriterPassed"
+      ],
+      "views": {
+        "owner": "Old and new writers coexist in staging.",
+        "client": "Older and newer app versions both passed writing checks in the test environment.",
+        "developer": "Record both writer versions against the same staged schema.",
+        "executive": "Review decision: Test production rollout before assuming compatibility there.",
+        "changelog": "[staging] Old and new writers coexist in staging. Test production rollout before assuming compatibility there."
+      },
+      "next": "Test production rollout before assuming compatibility there.",
+      "exampleSubject": "old and new booking-inbox writers"
+    },
+    {
+      "id": "default-treated-separately",
+      "domain": "schema",
+      "environment": "isolated",
+      "requires": [
+        "newDefaultPassed",
+        "oldRowsUnchanged"
+      ],
+      "views": {
+        "owner": "The default changes new records only in this test.",
+        "client": "Older records keep their existing values; new records get a starting value.",
+        "developer": "New row and pre-existing row were tested independently.",
+        "executive": "Review decision: Open a separate backfill decision if older values need updating.",
+        "changelog": "[isolated] The default changes new records only in this test. Open a separate backfill decision if older values need updating."
+      },
+      "next": "Open a separate backfill decision if older values need updating.",
+      "exampleSubject": "default visibility for new flash listings"
+    },
+    {
+      "id": "migration-aborted",
+      "domain": "schema",
+      "environment": "production",
+      "requires": [
+        "migrationAbortRecorded",
+        "catalogUnchangedVerified"
+      ],
+      "views": {
+        "owner": "A production migration stopped and the checked schema did not change.",
+        "client": "The planned database change did not go through for the checked tables.",
+        "developer": "Require both the recorded abort and a matching catalog comparison.",
+        "executive": "Review decision: Investigate partial writes outside the verified catalog scope independently.",
+        "changelog": "[production] A production migration stopped and the checked schema did not change. Investigate partial writes outside the verified catalog scope independently."
+      },
+      "next": "Investigate partial writes outside the verified catalog scope independently.",
+      "exampleSubject": "archive receipt field change"
+    },
+    {
+      "id": "replica-schema-observed",
+      "domain": "schema",
+      "environment": "production",
+      "requires": [
+        "primaryMigrationConfirmed",
+        "replicaCatalogMatches"
+      ],
+      "views": {
+        "owner": "The checked replica reflects the new schema.",
+        "client": "The backup read path we checked can recognize the change.",
+        "developer": "Bind the replica observation to the same migration subject.",
+        "executive": "Review decision: Check lag and remaining replicas before expanding the claim.",
+        "changelog": "[production] The checked replica reflects the new schema. Check lag and remaining replicas before expanding the claim."
+      },
+      "next": "Check lag and remaining replicas before expanding the claim.",
+      "exampleSubject": "catalog read replica"
+    },
+    {
+      "id": "backfill-paused",
+      "domain": "backfill",
+      "environment": "production",
+      "requires": [
+        "checkpointPersisted",
+        "pauseAcknowledged"
+      ],
+      "views": {
+        "owner": "The job paused at a recorded checkpoint.",
+        "client": "The historical update is incomplete and can be reviewed before resuming.",
+        "developer": "A persisted cursor is not a completion receipt.",
+        "executive": "Review decision: Compare the checkpoint and last durable batch before restarting.",
+        "changelog": "[production] The job paused at a recorded checkpoint. Compare the checkpoint and last durable batch before restarting."
+      },
+      "next": "Compare the checkpoint and last durable batch before restarting.",
+      "exampleSubject": "historical quote attribution"
+    },
+    {
+      "id": "backfill-exceptions",
+      "domain": "backfill",
+      "environment": "production",
+      "requires": [
+        "reconciliationCompleted",
+        "exceptionCountReported"
+      ],
+      "views": {
+        "owner": "Reconciliation found records needing separate review.",
+        "client": "Some records still need individual review; the historical update is not complete for everyone.",
+        "developer": "Retain residual counts and cohort scope as separate facts.",
+        "executive": "Review decision: Assign exceptions and verify them before declaring full coverage.",
+        "changelog": "[production] Reconciliation found records needing separate review. Assign exceptions and verify them before declaring full coverage."
+      },
+      "next": "Assign exceptions and verify them before declaring full coverage.",
+      "exampleSubject": "catalog records missing a valid market code"
+    },
+    {
+      "id": "dedupe-preview",
+      "domain": "data",
+      "environment": "staging",
+      "requires": [
+        "duplicateCandidatesCounted",
+        "noDeletesVerified"
+      ],
+      "views": {
+        "owner": "Potential duplicates were previewed only.",
+        "client": "Nothing was deleted in the test run.",
+        "developer": "A dry-run report and unchanged row counts do not authorize deletion.",
+        "executive": "Review decision: Review match criteria and false positives before approving cleanup.",
+        "changelog": "[staging] Potential duplicates were previewed only. Review match criteria and false positives before approving cleanup."
+      },
+      "next": "Review match criteria and false positives before approving cleanup.",
+      "exampleSubject": "duplicate guest-list entries"
+    },
+    {
+      "id": "dedupe-merged",
+      "domain": "data",
+      "environment": "production",
+      "requires": [
+        "survivorRowsVerified",
+        "referenceLinksReconciled"
+      ],
+      "views": {
+        "owner": "The checked duplicate group was merged and references reconciled.",
+        "client": "The duplicate records in the reviewed group now point to the retained record.",
+        "developer": "Test survivor identity and remapped references separately.",
+        "executive": "Review decision: Reconcile external systems without broadening the cohort claim.",
+        "changelog": "[production] The checked duplicate group was merged and references reconciled. Reconcile external systems without broadening the cohort claim."
+      },
+      "next": "Reconcile external systems without broadening the cohort claim.",
+      "exampleSubject": "repeated support contact rows"
+    },
+    {
+      "id": "export-redaction",
+      "domain": "data",
+      "environment": "isolated",
+      "requires": [
+        "allowedColumnsRendered",
+        "restrictedColumnsAbsent"
+      ],
+      "views": {
+        "owner": "The export excluded restricted fields in the test fixture.",
+        "client": "The tested export contains only the included fields.",
+        "developer": "Verify the allowlist on the rendered file, not only on the query.",
+        "executive": "Review decision: Validate representative files before enabling any external export.",
+        "changelog": "[isolated] The export excluded restricted fields in the test fixture. Validate representative files before enabling any external export."
+      },
+      "next": "Validate representative files before enabling any external export.",
+      "exampleSubject": "artist sales report export"
+    },
+    {
+      "id": "restore-rehearsal",
+      "domain": "recovery",
+      "environment": "staging",
+      "requires": [
+        "snapshotRestored",
+        "readChecksPassed"
+      ],
+      "views": {
+        "owner": "A backup was restored successfully into staging.",
+        "client": "The team practiced restoring a copy; production data was not changed.",
+        "developer": "Pin the snapshot subject and verify reads after isolated restoration.",
+        "executive": "Review decision: Keep production restore and live recovery as separate decisions.",
+        "changelog": "[staging] A backup was restored successfully into staging. Keep production restore and live recovery as separate decisions."
+      },
+      "next": "Keep production restore and live recovery as separate decisions.",
+      "exampleSubject": "draft page backup"
+    },
+    {
+      "id": "restore-gap",
+      "domain": "recovery",
+      "environment": "staging",
+      "requires": [
+        "restoreBoundaryRecorded",
+        "missingWindowReconciled"
+      ],
+      "views": {
+        "owner": "The rehearsal identified a gap after the snapshot boundary.",
+        "client": "The staged restore does not include some later changes in the test window.",
+        "developer": "Record the recovery point and post-snapshot gap independently.",
+        "executive": "Review decision: Decide how to reconcile missing writes before any production restore.",
+        "changelog": "[staging] The rehearsal identified a gap after the snapshot boundary. Decide how to reconcile missing writes before any production restore."
+      },
+      "next": "Decide how to reconcile missing writes before any production restore.",
+      "exampleSubject": "book notes created after the snapshot"
+    },
+    {
+      "id": "queue-resumed",
+      "domain": "recovery",
+      "environment": "production",
+      "requires": [
+        "workerResumed",
+        "oldestTaskProgressVerified"
+      ],
+      "views": {
+        "owner": "A worker resumed and the oldest checked task progressed.",
+        "client": "Processing restarted; that does not mean the backlog has cleared.",
+        "developer": "Require a new worker observation and durable task-state progress.",
+        "executive": "Review decision: Check backlog age and failures before closing the incident.",
+        "changelog": "[production] A worker resumed and the oldest checked task progressed. Check backlog age and failures before closing the incident."
+      },
+      "next": "Check backlog age and failures before closing the incident.",
+      "exampleSubject": "thumbnail rendering jobs"
+    },
+    {
+      "id": "queue-drained",
+      "domain": "recovery",
+      "environment": "production",
+      "requires": [
+        "baselineQueueMatched",
+        "pendingCountZeroVerified"
+      ],
+      "views": {
+        "owner": "The queue reached zero for the checked lane and time.",
+        "client": "The previously tracked queue had no pending work when checked.",
+        "developer": "Zero for this lane does not cover dead-letter or downstream work.",
+        "executive": "Review decision: Check dead-letter depth before calling the recovery complete.",
+        "changelog": "[production] The queue reached zero for the checked lane and time. Check dead-letter depth before calling the recovery complete."
+      },
+      "next": "Check dead-letter depth before calling the recovery complete.",
+      "exampleSubject": "metadata sync jobs"
+    },
+    {
+      "id": "permission-cache",
+      "domain": "auth",
+      "environment": "staging",
+      "requires": [
+        "policyVersionPinned",
+        "revokedRoleDeniedAfterRefresh"
+      ],
+      "views": {
+        "owner": "A revoked role lost access after the refresh in staging.",
+        "client": "The tested account could no longer open the protected view after refresh.",
+        "developer": "Pin the cache decision to the tested policy version.",
+        "executive": "Review decision: Measure revocation timing on hosted sessions before promising immediacy.",
+        "changelog": "[staging] A revoked role lost access after the refresh in staging. Measure revocation timing on hosted sessions before promising immediacy."
+      },
+      "next": "Measure revocation timing on hosted sessions before promising immediacy.",
+      "exampleSubject": "cached moderator role"
+    },
+    {
+      "id": "session-expired",
+      "domain": "auth",
+      "environment": "isolated",
+      "requires": [
+        "expiredSessionRejected",
+        "reauthRedirectPassed"
+      ],
+      "views": {
+        "owner": "An expired session is rejected and sent back to sign-in in test.",
+        "client": "When that test session expired, the app asked the user to sign in again.",
+        "developer": "Test denial and navigation without weakening the access check.",
+        "executive": "Review decision: Repeat in the hosted browser and verify the return destination.",
+        "changelog": "[isolated] An expired session is rejected and sent back to sign-in in test. Repeat in the hosted browser and verify the return destination."
+      },
+      "next": "Repeat in the hosted browser and verify the return destination.",
+      "exampleSubject": "expiring dashboard session"
+    },
+    {
+      "id": "tenant-isolation",
+      "domain": "auth",
+      "environment": "staging",
+      "requires": [
+        "ownerTenantAllowed",
+        "otherTenantDenied"
+      ],
+      "views": {
+        "owner": "An owner passed and another tenant was denied in staging.",
+        "client": "The tested customer could see their own record, not the other account’s.",
+        "developer": "Require positive and negative probes against the same resource type.",
+        "executive": "Review decision: Broader tenant isolation still needs endpoint-by-endpoint coverage.",
+        "changelog": "[staging] An owner passed and another tenant was denied in staging. Broader tenant isolation still needs endpoint-by-endpoint coverage."
+      },
+      "next": "Broader tenant isolation still needs endpoint-by-endpoint coverage.",
+      "exampleSubject": "artist storefront media"
+    },
+    {
+      "id": "service-account-rotation",
+      "domain": "auth",
+      "environment": "staging",
+      "requires": [
+        "replacementCredentialAccepted",
+        "retiredCredentialDenied"
+      ],
+      "views": {
+        "owner": "The replacement service credential worked and the retired one was denied in staging.",
+        "client": "The test verified the new connection and rejected the retired one.",
+        "developer": "Do not place credential values in evidence or output.",
+        "executive": "Review decision: Test dependent jobs before declaring production rotation complete.",
+        "changelog": "[staging] The replacement service credential worked and the retired one was denied in staging. Test dependent jobs before declaring production rotation complete."
+      },
+      "next": "Test dependent jobs before declaring production rotation complete.",
+      "exampleSubject": "nightly report service credential"
+    },
+    {
+      "id": "signature-invalid",
+      "domain": "webhook",
+      "environment": "isolated",
+      "requires": [
+        "invalidSignatureRejected",
+        "sideEffectsAbsent"
+      ],
+      "views": {
+        "owner": "An invalid signature was rejected with no recorded effects in the fixture.",
+        "client": "The system did not process the invalid test message.",
+        "developer": "Authenticate before mutations; refusal and zero effects both need proof.",
+        "executive": "Review decision: Add intermediary and live configuration checks before release.",
+        "changelog": "[isolated] An invalid signature was rejected with no recorded effects in the fixture. Add intermediary and live configuration checks before release."
+      },
+      "next": "Add intermediary and live configuration checks before release.",
+      "exampleSubject": "booking event callback"
+    },
+    {
+      "id": "out-of-order-event",
+      "domain": "webhook",
+      "environment": "isolated",
+      "requires": [
+        "reversedEventOrderReplayed",
+        "latestStatePreserved"
+      ],
+      "views": {
+        "owner": "The reversed-arrival fixture did not overwrite the latest state.",
+        "client": "A late test update did not undo the newer status.",
+        "developer": "Keep transport order separate from source version order.",
+        "executive": "Review decision: Test parallel producers before claiming broad ordering resilience.",
+        "changelog": "[isolated] The reversed-arrival fixture did not overwrite the latest state. Test parallel producers before claiming broad ordering resilience."
+      },
+      "next": "Test parallel producers before claiming broad ordering resilience.",
+      "exampleSubject": "store inquiry status callbacks"
+    },
+    {
+      "id": "second-event-same-object",
+      "domain": "webhook",
+      "environment": "isolated",
+      "requires": [
+        "distinctEventIdsReplayed",
+        "independentEffectsRecorded"
+      ],
+      "views": {
+        "owner": "Two distinct events for one object both remained processable in test.",
+        "client": "A second valid test update was not incorrectly treated as a duplicate.",
+        "developer": "Scope replay protection to the right event identity.",
+        "executive": "Review decision: Check retry and concurrency together before release.",
+        "changelog": "[isolated] Two distinct events for one object both remained processable in test. Check retry and concurrency together before release."
+      },
+      "next": "Check retry and concurrency together before release.",
+      "exampleSubject": "two invoices for one storefront"
+    },
+    {
+      "id": "refund-reconciled",
+      "domain": "billing",
+      "environment": "production",
+      "requires": [
+        "refundSucceeded",
+        "ledgerRefundMatched"
+      ],
+      "views": {
+        "owner": "A matched refund is recorded for the checked transaction.",
+        "client": "The checked refund was recorded; bank posting time is not verified.",
+        "developer": "A refund receipt and a compatible ledger reversal are both required.",
+        "executive": "Review decision: Track payout and customer bank posting separately.",
+        "changelog": "[production] A matched refund is recorded for the checked transaction. Track payout and customer bank posting separately."
+      },
+      "next": "Track payout and customer bank posting separately.",
+      "exampleSubject": "reconciled deposit refund"
+    },
+    {
+      "id": "payment-authorized-not-captured",
+      "domain": "billing",
+      "environment": "production",
+      "requires": [
+        "authorizationConfirmed",
+        "captureAbsentVerified"
+      ],
+      "views": {
+        "owner": "Authorization was confirmed without a capture at the checked time.",
+        "client": "A card authorization was seen, but the payment had not been collected at that check.",
+        "developer": "Keep authorization, capture and settlement as separate states.",
+        "executive": "Review decision: Recheck capture before marking the transaction paid.",
+        "changelog": "[production] Authorization was confirmed without a capture at the checked time. Recheck capture before marking the transaction paid."
+      },
+      "next": "Recheck capture before marking the transaction paid.",
+      "exampleSubject": "uncaptured pilot deposit"
+    },
+    {
+      "id": "charge-test-only",
+      "domain": "billing",
+      "environment": "staging",
+      "requires": [
+        "sandboxChargeSucceeded",
+        "sandboxLedgerMatched"
+      ],
+      "views": {
+        "owner": "Payment and matching ledger passed in sandbox.",
+        "client": "A sandbox payment passed. This run did not use real customer money.",
+        "developer": "Bind both receipts to sandbox and the same transaction.",
+        "executive": "Review decision: Use approved production verification before suggesting live readiness.",
+        "changelog": "[staging] Payment and matching ledger passed in sandbox. Use approved production verification before suggesting live readiness."
+      },
+      "next": "Use approved production verification before suggesting live readiness.",
+      "exampleSubject": "sandbox storefront order"
+    },
+    {
+      "id": "payout-reconciled",
+      "domain": "billing",
+      "environment": "production",
+      "requires": [
+        "payoutConfirmed",
+        "depositMatched"
+      ],
+      "views": {
+        "owner": "One payout was matched to its deposit.",
+        "client": "The checked deposit matches one payout; it does not establish all transactions settled.",
+        "developer": "Reconcile payout and bank deposit independently of customer charges.",
+        "executive": "Review decision: Review fees or pending payouts in a separate reconciliation.",
+        "changelog": "[production] One payout was matched to its deposit. Review fees or pending payouts in a separate reconciliation."
+      },
+      "next": "Review fees or pending payouts in a separate reconciliation.",
+      "exampleSubject": "merchant cash-out receipt"
+    },
+    {
+      "id": "invoice-sent-not-paid",
+      "domain": "billing",
+      "environment": "production",
+      "requires": [
+        "invoiceDispatchConfirmed",
+        "paidStatusAbsentVerified"
+      ],
+      "views": {
+        "owner": "The invoice was sent and payment was not recorded at the check.",
+        "client": "The invoice went out; the checked status did not show payment yet.",
+        "developer": "A delivery receipt is not a payment receipt.",
+        "executive": "Review decision: Check receipts before changing invoice status.",
+        "changelog": "[production] The invoice was sent and payment was not recorded at the check. Check receipts before changing invoice status."
+      },
+      "next": "Check receipts before changing invoice status.",
+      "exampleSubject": "sent quote invoice"
+    },
+    {
+      "id": "feature-flag-off",
+      "domain": "release",
+      "environment": "production",
+      "requires": [
+        "releaseReceiptConfirmed",
+        "flagDisabledVerified"
+      ],
+      "views": {
+        "owner": "The code is deployed but the checked feature is still switched off.",
+        "client": "This update is not enabled for the checked audience.",
+        "developer": "Release and flag state need separate production receipts.",
+        "executive": "Review decision: Verify cohort configuration before saying anyone has access.",
+        "changelog": "[production] The code is deployed but the checked feature is still switched off. Verify cohort configuration before saying anyone has access."
+      },
+      "next": "Verify cohort configuration before saying anyone has access.",
+      "exampleSubject": "staged price finder"
+    },
+    {
+      "id": "cohort-enable",
+      "domain": "release",
+      "environment": "production",
+      "requires": [
+        "flagEnabledForCohort",
+        "excludedTenantDenied"
+      ],
+      "views": {
+        "owner": "A limited cohort can use the feature; an excluded account was blocked.",
+        "client": "The feature is only open to the checked pilot group.",
+        "developer": "Cohort targeting plus an exclusion test prevents general availability claims.",
+        "executive": "Review decision: Review failure reports before authorizing rollout expansion.",
+        "changelog": "[production] A limited cohort can use the feature; an excluded account was blocked. Review failure reports before authorizing rollout expansion."
+      },
+      "next": "Review failure reports before authorizing rollout expansion.",
+      "exampleSubject": "artist guide pilot"
+    },
+    {
+      "id": "deploy-rejected",
+      "domain": "release",
+      "environment": "production",
+      "requires": [
+        "deploymentRejectionRecorded",
+        "activeRevisionVerified"
+      ],
+      "views": {
+        "owner": "The new deployment failed and the checked prior version remains active.",
+        "client": "The planned release did not go live for the surface we checked.",
+        "developer": "Bind failure evidence and active revision observation to the proposed release subject.",
+        "executive": "Review decision: Retest the release without overwriting the failed attempt record.",
+        "changelog": "[production] The new deployment failed and the checked prior version remains active. Retest the release without overwriting the failed attempt record."
+      },
+      "next": "Retest the release without overwriting the failed attempt record.",
+      "exampleSubject": "public service-page revision"
+    },
+    {
+      "id": "ci-skipped",
+      "domain": "qa",
+      "environment": "isolated",
+      "requires": [
+        "checkSkipRecorded",
+        "skipReasonRecorded"
+      ],
+      "views": {
+        "owner": "A check was skipped for the recorded reason.",
+        "client": "This item was not tested; do not treat the skipped check as a pass.",
+        "developer": "Capture target and skip reason without assuming consequences.",
+        "executive": "Review decision: Run the missing check before relying on coverage.",
+        "changelog": "[isolated] A check was skipped for the recorded reason. Run the missing check before relying on coverage."
+      },
+      "next": "Run the missing check before relying on coverage.",
+      "exampleSubject": "hosted iOS smoke check"
+    },
+    {
+      "id": "browser-one-path",
+      "domain": "qa",
+      "environment": "staging",
+      "requires": [
+        "browserBuildPinned",
+        "selectedPathPassed"
+      ],
+      "views": {
+        "owner": "One browser path passed in staging on the tested build.",
+        "client": "The tested path worked in the stated browser; other browsers were not checked.",
+        "developer": "Store browser/version, viewport and path as evidence metadata.",
+        "executive": "Review decision: Check target mobile devices before broad compatibility claims.",
+        "changelog": "[staging] One browser path passed in staging on the tested build. Check target mobile devices before broad compatibility claims."
+      },
+      "next": "Check target mobile devices before broad compatibility claims.",
+      "exampleSubject": "booking review on mobile Safari"
+    },
+    {
+      "id": "flaky-qa-retest",
+      "domain": "qa",
+      "environment": "isolated",
+      "requires": [
+        "priorFailureRecorded",
+        "repeatRunsPassed"
+      ],
+      "views": {
+        "owner": "Repeats passed after an earlier failed run; the failure is retained.",
+        "client": "A later test passed, but one earlier attempt failed.",
+        "developer": "Link the failure and repeat receipts without silently discarding the first result.",
+        "executive": "Review decision: Investigate instability before calling the overall check reliable.",
+        "changelog": "[isolated] Repeats passed after an earlier failed run; the failure is retained. Investigate instability before calling the overall check reliable."
+      },
+      "next": "Investigate instability before calling the overall check reliable.",
+      "exampleSubject": "storefront thumbnail assertions"
+    },
+    {
+      "id": "telemetry-pipeline",
+      "domain": "adoption",
+      "environment": "staging",
+      "requires": [
+        "syntheticEventEmitted",
+        "syntheticEventObserved"
+      ],
+      "views": {
+        "owner": "A test event reached the staging reporting pipeline.",
+        "client": "The report can receive the tested event; this is not evidence that customers took the action.",
+        "developer": "Keep synthetic records separate from real usage metrics.",
+        "executive": "Review decision: Verify measurement quality before comparing outcomes.",
+        "changelog": "[staging] A test event reached the staging reporting pipeline. Verify measurement quality before comparing outcomes."
+      },
+      "next": "Verify measurement quality before comparing outcomes.",
+      "exampleSubject": "QR tracking event pipeline"
+    },
+    {
+      "id": "conversion-recorded",
+      "domain": "adoption",
+      "environment": "production",
+      "requires": [
+        "qualifyingActionConfirmed",
+        "conversionEventReconciled"
+      ],
+      "views": {
+        "owner": "A qualifying action was reconciled to one conversion record.",
+        "client": "The checked action completed and was recorded; views are not conversions.",
+        "developer": "Match one outcome to one verified conversion, not merely a click.",
+        "executive": "Review decision: Compare a named baseline before claiming lift.",
+        "changelog": "[production] A qualifying action was reconciled to one conversion record. Compare a named baseline before claiming lift."
+      },
+      "next": "Compare a named baseline before claiming lift.",
+      "exampleSubject": "received pilot inquiry"
+    },
+    {
+      "id": "cohort-denominator",
+      "domain": "adoption",
+      "environment": "production",
+      "requires": [
+        "eligiblePopulationConfirmed",
+        "activeCohortCountVerified"
+      ],
+      "views": {
+        "owner": "Usage was counted against a verified eligible population.",
+        "client": "The measured usage reflects the stated group only.",
+        "developer": "Retain the numerator, denominator and window; no causal effect is inferred.",
+        "executive": "Review decision: Record excluded accounts and the observation period.",
+        "changelog": "[production] Usage was counted against a verified eligible population. Record excluded accounts and the observation period."
+      },
+      "next": "Record excluded accounts and the observation period.",
+      "exampleSubject": "published artist storefront adoption"
+    },
+    {
+      "id": "baseline-no-lift",
+      "domain": "adoption",
+      "environment": "production",
+      "requires": [
+        "baselineComparable",
+        "observedDeltaInconclusive"
+      ],
+      "views": {
+        "owner": "A comparable baseline did not establish improvement.",
+        "client": "There is not enough evidence to say the change helped yet.",
+        "developer": "Preserve the comparison and uncertainty; do not swap in a favorable proxy.",
+        "executive": "Review decision: Collect a pre-specified next sample before claiming impact.",
+        "changelog": "[production] A comparable baseline did not establish improvement. Collect a pre-specified next sample before claiming impact."
+      },
+      "next": "Collect a pre-specified next sample before claiming impact.",
+      "exampleSubject": "revised welcome tour comparison"
+    },
+    {
+      "id": "correction-link-preserved",
+      "domain": "repair",
+      "environment": "isolated",
+      "requires": [
+        "priorExplanationLinked",
+        "correctedFactsValidated"
+      ],
+      "views": {
+        "owner": "A corrected explanation is linked without deleting its earlier history.",
+        "client": "The earlier note is still recorded; the revised note corrects the checked facts.",
+        "developer": "Use a new immutable explanation revision and retained prior receipt.",
+        "executive": "Review decision: Keep reviewer action separate from the corrected text.",
+        "changelog": "[isolated] A corrected explanation is linked without deleting its earlier history. Keep reviewer action separate from the corrected text."
+      },
+      "next": "Keep reviewer action separate from the corrected text.",
+      "exampleSubject": "correction to a production release note"
+    },
+    {
+      "id": "repair-narrower-scope",
+      "domain": "repair",
+      "environment": "staging",
+      "requires": [
+        "originalFailureVerified",
+        "scopedFixPassed",
+        "otherPathsUntestedRecorded"
+      ],
+      "views": {
+        "owner": "The original failure passed its scoped retest; nearby paths remain open.",
+        "client": "The tested case now works in staging, but broader behavior is unverified.",
+        "developer": "Bind the negative and positive fixtures to the same reported failure subject.",
+        "executive": "Review decision: Retest adjacent paths before broadening the release note.",
+        "changelog": "[staging] The original failure passed its scoped retest; nearby paths remain open. Retest adjacent paths before broadening the release note."
+      },
+      "next": "Retest adjacent paths before broadening the release note.",
+      "exampleSubject": "retry after a hosted profile setup bug"
+    },
+    {
+      "id": "mixed-change-split",
+      "domain": "repair",
+      "environment": "isolated",
+      "requires": [
+        "independentEffectsConfirmed",
+        "separateEvidenceBoundariesRecorded"
+      ],
+      "views": {
+        "owner": "Two effects in one change were verified independently, within their own coverage.",
+        "client": "The update has two parts, and the test evidence for each is different.",
+        "developer": "Do not promote a sibling effect using evidence for the other.",
+        "executive": "Review decision: Write separate next checks when the remaining gaps differ.",
+        "changelog": "[isolated] Two effects in one change were verified independently, within their own coverage. Write separate next checks when the remaining gaps differ."
+      },
+      "next": "Write separate next checks when the remaining gaps differ.",
+      "exampleSubject": "one storefront layout patch plus independent role indicator"
+    }
+  ]
+}

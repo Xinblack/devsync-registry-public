@@ -1,8 +1,8 @@
 # DevBrief Stripe site handoff
 
-**Implementation brief · Planned setup, not a release record**
+**Implementation brief · Account access in place; checkout not launched**
 
-DV Labs will own a separate Stripe account dedicated to DevBrief. Keep the existing DV Labs Stripe account, product catalog, and team membership out of this integration. Use a DevBrief sandbox before activating live billing. Final prices, cadence, taxes, refund policies, and the legal seller name displayed to buyers still require owner review.
+DV Labs owns a separate Stripe account dedicated to DevBrief. The invited collaborator accepted View Only access to the dedicated account, as reported by the project owner. This is account-wide read access, not access limited to one product, and it does not extend to the main DV Labs Stripe account. The handoff does not include live prices, checkout links, or app billing. Use the DevBrief sandbox before enabling production checkout. Final prices, cadence, taxes, refund policies, and the legal seller name displayed to buyers still require owner review.
 
 ## Which button goes where?
 

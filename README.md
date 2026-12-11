@@ -4,12 +4,13 @@ Public developer handoff from DV Tech for adaptive explanations in DevSync / Dev
 
 - [Volume 01: Adaptive Response Library](volumes/01-adaptive-response-library.md)
 - [Volume 02: Evidence-led offline explanations](volumes/02-offline-evidence-explanations.md)
+- [Volume 03: Database update explanations](volumes/03-database-update-explanations.md)
 - [Concept paper: GitHub-native deterministic council](council/github-native-deterministic-council.md)
 - [Example intake template](templates/example-intake.md)
 - [Walkthrough: Published update, paused review](examples/DGI-2026-001-fallback-vs-publication.md)
 - [Registry index](registry/index.json)
 
-Run the five reference cases with `node tests/check-dgi-2026-001.mjs`. The test checks the example contract, not the live app. Run Volume 02 with `node --test tests/check-dgi-2026-002.mjs`.
+Run the five reference cases with `node tests/check-dgi-2026-001.mjs`. The test checks the example contract, not the live app. Run Volume 02 with `node --test tests/check-dgi-2026-002.mjs` and Volume 03 with `node --test tests/check-dgi-2026-003.mjs`.
 
 This snapshot contains no private repository history, recordings, screenshots, client data, or production logs. Use synthetic examples in public issues and pull requests.
 

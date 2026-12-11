@@ -2,7 +2,7 @@
   "name": "DevSync General Intelligence Registry",
   "short_name": "DGI",
   "department": "DV Tech",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "proposed",
   "volumes": [
     {
@@ -14,6 +14,11 @@
       "id": "DGI-V02",
       "title": "Offline Evidence Explanations",
       "path": "volumes/02-offline-evidence-explanations.md"
+    },
+    {
+      "id": "DGI-V03",
+      "title": "Database Update Explanations",
+      "path": "volumes/03-database-update-explanations.md"
     }
   ],
   "intake_template": "templates/example-intake.md",
@@ -32,6 +37,14 @@
       "title": "Synthetic patterns for evidence-led offline drafts",
       "path": "volumes/02-offline-evidence-explanations.md",
       "fixture": "fixtures/DGI-2026-002.json",
+      "status": "ready-for-developer-review"
+    },
+    {
+      "id": "DGI-2026-003",
+      "volume": "DGI-V03",
+      "title": "Synthetic evidence scopes for database and follow-up updates",
+      "path": "volumes/03-database-update-explanations.md",
+      "fixture": "fixtures/DGI-2026-003.json",
       "status": "ready-for-developer-review"
     }
   ],

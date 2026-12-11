@@ -1,0 +1,255 @@
+{
+  "status": "candidate-synthetic",
+  "defaultProviderBudget": 0,
+  "patterns": [
+    {
+      "id": "schema-staged",
+      "label": "Schema prepared, not applied to production",
+      "domain": "schema",
+      "environment": "staging",
+      "requires": [
+        "schemaApplied"
+      ],
+      "views": {
+        "owner": "Production still uses the prior schema; check the production migration ledger before saying otherwise.",
+        "client": "An isolated migration check passed, but this does not change production.",
+        "developer": "Staging execution is not a live migration, and it says nothing about old rows.",
+        "changelog": "Schema prepared, not applied to production.",
+        "executive": "Production still uses the prior schema; check the production migration ledger before saying otherwise."
+      },
+      "next": "Do not treat this as a release or begin rollout from this note."
+    },
+    {
+      "id": "schema-applied",
+      "label": "Production schema applied",
+      "domain": "schema",
+      "environment": "production",
+      "requires": [
+        "schemaApplied"
+      ],
+      "views": {
+        "owner": "The production schema was changed; existing-row work still needs its own evidence.",
+        "client": "The database now supports the new field. That does not confirm older records have been updated.",
+        "developer": "The migration receipt applies to this revision and migration only.",
+        "changelog": "Production schema applied.",
+        "executive": "The production schema was changed; existing-row work still needs its own evidence."
+      },
+      "next": "Check the backfill receipt and reconciliation before claiming existing records were updated."
+    },
+    {
+      "id": "backfill-reconciled",
+      "label": "Existing records updated and reconciled",
+      "domain": "backfill",
+      "environment": "production",
+      "requires": [
+        "schemaApplied",
+        "backfillCompleted",
+        "rowCountsReconciled"
+      ],
+      "views": {
+        "owner": "The scoped existing-record update is reconciled. This does not determine general feature availability.",
+        "client": "The older records in the checked group were updated. No other records are covered by this note.",
+        "developer": "Migration, backfill completion, and reconciliation are distinct receipts for this change.",
+        "changelog": "Existing records updated and reconciled.",
+        "executive": "The scoped existing-record update is reconciled. This does not determine general feature availability."
+      },
+      "next": "Keep the target cohort and row-count comparison attached at review."
+    },
+    {
+      "id": "rollback-runtime",
+      "label": "Application version rolled back",
+      "domain": "rollback",
+      "environment": "production",
+      "requires": [
+        "rollbackCompleted",
+        "healthProbePassed"
+      ],
+      "views": {
+        "owner": "The previous application version is serving and passed its health check; the database state is a separate question.",
+        "client": "The app was returned to its previous version. This check does not establish whether data changes were reversed.",
+        "developer": "The runtime rollback and matching probe establish app recovery only. No database restore is inferred.",
+        "changelog": "Application version rolled back.",
+        "executive": "The previous application version is serving and passed its health check; the database state is a separate question."
+      },
+      "next": "Verify the database independently before announcing data recovery."
+    },
+    {
+      "id": "rollback-data",
+      "label": "Database restore scoped and verified",
+      "domain": "rollback",
+      "environment": "production",
+      "requires": [
+        "rollbackCompleted",
+        "restoreVerified",
+        "rowCountsReconciled"
+      ],
+      "views": {
+        "owner": "Database recovery is verified for the checked cohort; potential writes outside the restore remain unverified.",
+        "client": "We checked recovery for the affected group. This does not rule out changes outside that group.",
+        "developer": "Keep the restore scope and reconciliation together. Do not call the restore lossless from row counts alone.",
+        "changelog": "Database restore scoped and verified.",
+        "executive": "Database recovery is verified for the checked cohort; potential writes outside the restore remain unverified."
+      },
+      "next": "Check the reconciliation exceptions and review recovery boundaries."
+    },
+    {
+      "id": "auth-retry",
+      "label": "Sign-in retry verified without policy conclusions",
+      "domain": "auth",
+      "environment": "isolated",
+      "requires": [
+        "retryPassed"
+      ],
+      "views": {
+        "owner": "The retry path passes in an isolated test. Real sign-in and permissions still need verification.",
+        "client": "The retry has been checked in a test. Real-account sign-in has not been verified.",
+        "developer": "The result only confirms retry behavior for this fixture, not any access-policy change.",
+        "changelog": "Sign-in retry verified without policy conclusions.",
+        "executive": "The retry path passes in an isolated test. Real sign-in and permissions still need verification."
+      },
+      "next": "Try the hosted sign-in on a fresh allowed account and inspect the permission boundary separately."
+    },
+    {
+      "id": "auth-policy",
+      "label": "Access-policy behavior checked in staging",
+      "domain": "auth",
+      "environment": "staging",
+      "requires": [
+        "allowedRoleVerified",
+        "unrelatedRoleDenied"
+      ],
+      "views": {
+        "owner": "The intended role was allowed and an unrelated role was denied in staging. Production access is not verified.",
+        "client": "The permission check passed in a test environment for both an allowed and a blocked role.",
+        "developer": "Positive and negative staging checks are required; auth retry evidence cannot substitute for either.",
+        "changelog": "Access-policy behavior checked in staging.",
+        "executive": "The intended role was allowed and an unrelated role was denied in staging. Production access is not verified."
+      },
+      "next": "Repeat on the reviewed hosted revision before announcing an access-policy release."
+    },
+    {
+      "id": "webhook-replay",
+      "label": "Webhook replay reduced to one recorded effect in test",
+      "domain": "webhook",
+      "environment": "isolated",
+      "requires": [
+        "sameEventReplayed",
+        "oneEffectRecorded"
+      ],
+      "views": {
+        "owner": "Replay did not duplicate the effect in this isolated test; no payment claim is made.",
+        "client": "The test did not repeat the underlying action when the same message arrived again.",
+        "developer": "Replay and one effect are checked for the same event; transport acknowledgement alone is insufficient.",
+        "changelog": "Webhook replay reduced to one recorded effect in test.",
+        "executive": "Replay did not duplicate the effect in this isolated test; no payment claim is made."
+      },
+      "next": "Test concurrent delivery and distinct event IDs before generalizing."
+    },
+    {
+      "id": "billing-receipt",
+      "label": "Matched billing receipt reconciled",
+      "domain": "billing",
+      "environment": "production",
+      "requires": [
+        "providerPaymentSucceeded",
+        "ledgerEntryMatched"
+      ],
+      "views": {
+        "owner": "The matched provider payment and ledger entry support a paid status for this transaction only.",
+        "client": "The payment was recorded for the checked transaction. Fulfillment, refunds, and payout are separate.",
+        "developer": "Provider and ledger receipts must match the same transaction. A webhook response is not a payment receipt.",
+        "changelog": "Matched billing receipt reconciled.",
+        "executive": "The matched provider payment and ledger entry support a paid status for this transaction only."
+      },
+      "next": "Check fulfillment or settlement evidence separately if requested."
+    },
+    {
+      "id": "qa-head",
+      "label": "Exact-head isolated checks passed",
+      "domain": "qa",
+      "environment": "isolated",
+      "requires": [
+        "headChecksPassed"
+      ],
+      "views": {
+        "owner": "Checks passed at the reviewed revision. Hosted verification is pending.",
+        "client": "The update passed its pre-release checks, but has not been verified on the live site.",
+        "developer": "The check is bound to the exact head; older-run results cannot be reused.",
+        "changelog": "Exact-head isolated checks passed.",
+        "executive": "Checks passed at the reviewed revision. Hosted verification is pending."
+      },
+      "next": "Verify the hosted receipt on this revision and run a targeted smoke test."
+    },
+    {
+      "id": "qa-hosted",
+      "label": "Hosted smoke check passed at exact revision",
+      "domain": "qa",
+      "environment": "production",
+      "requires": [
+        "releaseSucceeded",
+        "hostedSmokePassed"
+      ],
+      "views": {
+        "owner": "The published revision passed the identified smoke check. Untested paths remain open.",
+        "client": "The checked path worked on the hosted release. That does not establish every flow works.",
+        "developer": "Require both successful release receipt and targeted hosted smoke at the exact same revision.",
+        "changelog": "Hosted smoke check passed at exact revision.",
+        "executive": "The published revision passed the identified smoke check. Untested paths remain open."
+      },
+      "next": "Record the smoke path and keep excluded paths explicit."
+    },
+    {
+      "id": "recovery-tested",
+      "label": "Recovery walkthrough verified in staging",
+      "domain": "recovery",
+      "environment": "staging",
+      "requires": [
+        "recoveryFlowPassed"
+      ],
+      "views": {
+        "owner": "The recovery path worked in staging; this does not show that affected live users have recovered.",
+        "client": "The recovery instructions worked in a test environment. Live recovery is not yet confirmed.",
+        "developer": "Track the rehearsal separately from any incident-resolution record.",
+        "changelog": "Recovery walkthrough verified in staging.",
+        "executive": "The recovery path worked in staging; this does not show that affected live users have recovered."
+      },
+      "next": "Verify authorized incident-scoped production evidence before marking an outage resolved."
+    },
+    {
+      "id": "adoption-observed",
+      "label": "Adoption measured for an identified cohort",
+      "domain": "adoption",
+      "environment": "production",
+      "requires": [
+        "cohortDefined",
+        "usageObserved"
+      ],
+      "views": {
+        "owner": "Use was observed in the measured group and window; no uplift or broader adoption is established.",
+        "client": "Some people in the measured group used the feature during the observed period.",
+        "developer": "Store eligibility, window, numerator and denominator. An event hit does not prove a conversion or causal improvement.",
+        "changelog": "Adoption measured for an identified cohort.",
+        "executive": "Use was observed in the measured group and window; no uplift or broader adoption is established."
+      },
+      "next": "Compare a separately approved baseline before claiming improvement."
+    },
+    {
+      "id": "repair-followup",
+      "label": "Follow-up fix verified at a new revision",
+      "domain": "repair",
+      "environment": "isolated",
+      "requires": [
+        "failureReproduced",
+        "retestPassed"
+      ],
+      "views": {
+        "owner": "The original issue was reproduced and its follow-up fix passed at the new revision. It is not verified live.",
+        "client": "The follow-up fixed the tested problem in a test environment. Live behavior is still unverified.",
+        "developer": "Use a new revision-specific record; preserve the preceding held verdict and link it rather than overwriting it.",
+        "changelog": "Follow-up fix verified at a new revision.",
+        "executive": "The original issue was reproduced and its follow-up fix passed at the new revision. It is not verified live."
+      },
+      "next": "Test the new hosted revision before changing customer-facing status."
+    }
+  ]
+}

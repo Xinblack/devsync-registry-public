@@ -2,11 +2,11 @@
 
 **Public architecture whitepaper · December 2026 · proposal, not a deployment report**
 
-DevBrief translates software changes into updates that clients and developers can understand. The billing design should preserve that simplicity: the buyer chooses a plan, Stripe handles subscription billing, and DevBrief shows what the workspace can use and why. This document describes a reference design. It contains no private account configuration, access decisions, production receipts, or launch commitments.
+DevBrief translates software changes into updates that clients and developers can understand. The billing design should preserve that simplicity: the buyer chooses a plan, Stripe handles subscription billing, and DevBrief shows what the workspace can use and why. This document describes a reference design. It contains no private account configuration, identities, production receipts, or launch commitments.
 
 ## 1. Isolate billing at the account boundary
 
-The intended setup is a **DV Labs-owned Stripe account dedicated to DevBrief**, separate from the existing DV Labs Stripe account, plus an isolated DevBrief sandbox. Account ownership here is the implementation plan, not an activation receipt. A product is a catalog object, not a security boundary. Standard Stripe account roles apply to the account; for example, View Only may view and export customer, payment, and reporting data for the account to which it is assigned. Treat the merchant’s account as an operational system, not a place to distribute partner-facing analytics.
+A **DV Labs-owned Stripe account dedicated to DevBrief** and an isolated DevBrief sandbox are in place, separate from the existing DV Labs Stripe account. The project owner reports that View Only access to the dedicated account was accepted. This is an access milestone, not evidence that the app can take payments or that production checkout has passed testing. A product is a catalog object, not a security boundary. Standard Stripe account roles apply to the account; for example, View Only may view and export customer, payment, and reporting data for the account to which it is assigned. Treat the merchant’s account as an operational system, not a place to distribute partner-facing analytics.
 
 Before production, establish which legal entity sells the service, appears on receipts, receives funds, and handles taxes, refunds, disputes, and support. Keep those decisions separate from technical implementation. Do not store account credentials in this registry.
 

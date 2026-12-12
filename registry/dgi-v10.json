@@ -1,0 +1,15 @@
+{
+  "volume": {
+    "id": "DGI-V10",
+    "title": "Lean Operations and Adaptive Learning",
+    "path": "volumes/10-lean-operations-and-adaptive-learning.md"
+  },
+  "example": {
+    "id": "DGI-2026-010",
+    "volume": "DGI-V10",
+    "title": "14 synthetic scenarios for cost, cache, council and correction evidence",
+    "path": "volumes/10-lean-operations-and-adaptive-learning.md",
+    "fixture": "fixtures/DGI-2026-010.json",
+    "status": "ready-for-developer-review"
+  }
+}

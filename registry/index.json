@@ -34,6 +34,21 @@
       "id": "DGI-V07",
       "title": "Data Boundaries and Recovery",
       "path": "volumes/07-data-boundaries-and-recovery.md"
+    },
+    {
+      "id": "DGI-V08",
+      "title": "Cross-Repository Evidence Reconciliation",
+      "path": "volumes/08-cross-repository-evidence-reconciliation.md"
+    },
+    {
+      "id": "DGI-V09",
+      "title": "Audience Adaptation and Presentation",
+      "path": "volumes/09-audience-adaptation-and-presentation.md"
+    },
+    {
+      "id": "DGI-V10",
+      "title": "Lean Operations and Adaptive Learning",
+      "path": "volumes/10-lean-operations-and-adaptive-learning.md"
     }
   ],
   "intake_template": "templates/example-intake.md",
@@ -84,6 +99,30 @@
       "title": "14 synthetic scenarios for exact snapshots, handoffs, and recovery",
       "path": "volumes/07-data-boundaries-and-recovery.md",
       "fixture": "fixtures/DGI-2026-007.json",
+      "status": "ready-for-developer-review"
+    },
+    {
+      "id": "DGI-2026-008",
+      "volume": "DGI-V08",
+      "title": "12 synthetic cases for reconciling revisions, environments, and permission boundaries",
+      "path": "volumes/08-cross-repository-evidence-reconciliation.md",
+      "fixture": "fixtures/DGI-2026-008.json",
+      "status": "ready-for-developer-review"
+    },
+    {
+      "id": "DGI-2026-009",
+      "volume": "DGI-V09",
+      "title": "14 synthetic scenarios for audience and presentation boundaries",
+      "path": "volumes/09-audience-adaptation-and-presentation.md",
+      "fixture": "fixtures/DGI-2026-009.json",
+      "status": "ready-for-developer-review"
+    },
+    {
+      "id": "DGI-2026-010",
+      "volume": "DGI-V10",
+      "title": "14 synthetic scenarios for cost, cache, council and correction evidence",
+      "path": "volumes/10-lean-operations-and-adaptive-learning.md",
+      "fixture": "fixtures/DGI-2026-010.json",
       "status": "ready-for-developer-review"
     }
   ],

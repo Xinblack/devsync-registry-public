@@ -1,0 +1,15 @@
+{
+  "volume": {
+    "id": "DGI-V08",
+    "title": "Cross-Repository Evidence Reconciliation",
+    "path": "volumes/08-cross-repository-evidence-reconciliation.md"
+  },
+  "example": {
+    "id": "DGI-2026-008",
+    "volume": "DGI-V08",
+    "title": "12 synthetic cases for reconciling revisions, environments, and permission boundaries",
+    "path": "volumes/08-cross-repository-evidence-reconciliation.md",
+    "fixture": "fixtures/DGI-2026-008.json",
+    "status": "ready-for-developer-review"
+  }
+}

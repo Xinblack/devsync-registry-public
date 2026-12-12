@@ -29,6 +29,11 @@
       "id": "DGI-V05",
       "title": "Release and Outcome Evidence",
       "path": "volumes/05-release-and-outcome-evidence.md"
+    },
+    {
+      "id": "DGI-V07",
+      "title": "Data Boundaries and Recovery",
+      "path": "volumes/07-data-boundaries-and-recovery.md"
     }
   ],
   "intake_template": "templates/example-intake.md",
@@ -71,6 +76,14 @@
       "title": "20 synthetic scenarios for release and outcome verification",
       "path": "volumes/05-release-and-outcome-evidence.md",
       "fixture": "fixtures/DGI-2026-005.json",
+      "status": "ready-for-developer-review"
+    },
+    {
+      "id": "DGI-2026-007",
+      "volume": "DGI-V07",
+      "title": "14 synthetic scenarios for exact snapshots, handoffs, and recovery",
+      "path": "volumes/07-data-boundaries-and-recovery.md",
+      "fixture": "fixtures/DGI-2026-007.json",
       "status": "ready-for-developer-review"
     }
   ],

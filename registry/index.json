@@ -49,6 +49,11 @@
       "id": "DGI-V10",
       "title": "Lean Operations and Adaptive Learning",
       "path": "volumes/10-lean-operations-and-adaptive-learning.md"
+    },
+    {
+      "id": "DGI-V11",
+      "title": "Adaptive Council Learning",
+      "path": "volumes/11-adaptive-council-learning.md"
     }
   ],
   "intake_template": "templates/example-intake.md",
@@ -123,6 +128,14 @@
       "title": "14 synthetic scenarios for cost, cache, council and correction evidence",
       "path": "volumes/10-lean-operations-and-adaptive-learning.md",
       "fixture": "fixtures/DGI-2026-010.json",
+      "status": "ready-for-developer-review"
+    },
+    {
+      "id": "DGI-2026-011",
+      "volume": "DGI-V11",
+      "title": "Eight synthetic cases for database-backed council learning and rollback",
+      "path": "volumes/11-adaptive-council-learning.md",
+      "fixture": "fixtures/DGI-2026-011.json",
       "status": "ready-for-developer-review"
     }
   ],

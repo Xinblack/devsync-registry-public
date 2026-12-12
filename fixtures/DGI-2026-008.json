@@ -1,0 +1,451 @@
+{
+  "id": "DGI-2026-008",
+  "volume": "DGI-V08",
+  "synthetic": true,
+  "patterns": [
+    {
+      "id": "shared-goal-split-release",
+      "exampleSubject": "A museum's audio-guide initiative",
+      "environment": "public",
+      "requires": [
+        "captionPublic",
+        "playerPreviewOnly"
+      ],
+      "before": "The audio guide is live end to end.",
+      "boundary": "Two repositories can share an initiative without sharing rollout state.",
+      "next": "Check the public playback path against the exact player and caption releases.",
+      "views": {
+        "owner": "The caption update is public. The revised player is still in preview.",
+        "client": "You can read the updated captions; the new player isn’t publicly available yet.",
+        "developer": "The caption route and preview player resolve to distinct release records; no end-to-end public join was observed.",
+        "executive": "One of two components is public; hold the bundled launch claim.",
+        "changelog": "Published revised captions; player changes remain in preview."
+      },
+      "sourceScopes": [
+        {
+          "kind": "captionPublic",
+          "repository": "caption-catalog",
+          "revision": "caption-b",
+          "subject": "caption page",
+          "environment": "public",
+          "disclosure": "public-safe"
+        },
+        {
+          "kind": "playerPreviewOnly",
+          "repository": "gallery-player",
+          "revision": "player-c",
+          "subject": "audio player",
+          "environment": "preview",
+          "disclosure": "public-safe"
+        }
+      ]
+    },
+    {
+      "id": "old-green-new-failure",
+      "exampleSubject": "Updated trail reservation calendar",
+      "environment": "ci",
+      "requires": [
+        "oldGatePassed",
+        "candidateGateFailureRecorded"
+      ],
+      "before": "The new calendar revision passed.",
+      "boundary": "A passing check on the old revision cannot clear a failure on the candidate.",
+      "next": "Inspect the failed candidate job and rerun it on the same revision.",
+      "views": {
+        "owner": "The previous calendar passed; the new revision failed its check.",
+        "client": "The earlier calendar test doesn’t clear this update for release.",
+        "developer": "The base check is green; the same gate on the candidate is red. Their revision keys differ.",
+        "executive": "The candidate gate failed; earlier successful evidence cannot override it.",
+        "changelog": "Recorded a failed gate on the new calendar revision."
+      },
+      "sourceScopes": [
+        {
+          "kind": "oldGatePassed",
+          "repository": "trail-calendar",
+          "revision": "calendar-a",
+          "subject": "calendar gate",
+          "environment": "ci",
+          "disclosure": "public-safe"
+        },
+        {
+          "kind": "candidateGateFailureRecorded",
+          "repository": "trail-calendar",
+          "revision": "calendar-b",
+          "subject": "calendar gate",
+          "environment": "ci",
+          "disclosure": "public-safe"
+        }
+      ]
+    },
+    {
+      "id": "deployment-alias-disagrees",
+      "exampleSubject": "Library hours signage service",
+      "environment": "public",
+      "requires": [
+        "newBuildExists",
+        "canonicalServesPredecessor"
+      ],
+      "before": "The displayed hours are from the new release.",
+      "boundary": "An available artifact is independent of the version selected by its public alias.",
+      "next": "Confirm the public hostname serves the candidate fingerprint before announcing the new hours.",
+      "views": {
+        "owner": "The new signage build exists, but the public link still serves the previous build.",
+        "client": "The public sign still shows the old version. The updated one hasn’t reached that link.",
+        "developer": "The candidate artifact is retrievable; the canonical host fingerprint resolves to its predecessor.",
+        "executive": "Candidate exists; no public cutover observed.",
+        "changelog": "Verified the public signage link still resolves to the prior version."
+      },
+      "sourceScopes": [
+        {
+          "kind": "newBuildExists",
+          "repository": "signage-artifacts",
+          "revision": "sign-b",
+          "subject": "signage artifact",
+          "environment": "artifact",
+          "disclosure": "public-safe"
+        },
+        {
+          "kind": "canonicalServesPredecessor",
+          "repository": "library-sign",
+          "revision": "sign-a",
+          "subject": "public alias",
+          "environment": "public",
+          "disclosure": "public-safe"
+        }
+      ]
+    },
+    {
+      "id": "different-flags-same-build",
+      "exampleSubject": "Warehouse label layout",
+      "environment": "public",
+      "requires": [
+        "pilotLayoutVisible",
+        "standardLayoutUnchanged"
+      ],
+      "before": "Everyone has the new label layout.",
+      "boundary": "Matching build fingerprints do not establish matching feature eligibility.",
+      "next": "Verify release coverage only for approved role and cohort combinations.",
+      "views": {
+        "owner": "The same build serves both groups; only the pilot sees the new label layout.",
+        "client": "If your workspace is in the pilot, the new layout is available. Other workspaces still see the current one.",
+        "developer": "Both cohorts report the same build; their effective feature flags produce different layouts.",
+        "executive": "Build rolled out; feature exposure remains pilot-only.",
+        "changelog": "Enabled the new label layout for the pilot cohort only."
+      },
+      "sourceScopes": [
+        {
+          "kind": "pilotLayoutVisible",
+          "repository": "label-editor",
+          "revision": "label-b",
+          "subject": "pilot layout",
+          "environment": "public",
+          "disclosure": "public-safe"
+        },
+        {
+          "kind": "standardLayoutUnchanged",
+          "repository": "label-editor",
+          "revision": "label-b",
+          "subject": "default layout",
+          "environment": "public",
+          "disclosure": "public-safe"
+        }
+      ]
+    },
+    {
+      "id": "rollback-service-not-data",
+      "exampleSubject": "Fictional print-job service",
+      "environment": "staging",
+      "requires": [
+        "serviceRevisionReverted",
+        "changedFieldsPersist"
+      ],
+      "before": "The rollback restored every print-job field.",
+      "boundary": "Service rollback and database restoration are separate operations.",
+      "next": "Compare affected fields to an approved backup using a separate recovery check.",
+      "views": {
+        "owner": "The older service version is running again; the changed fields have not been restored.",
+        "client": "Printing is back on the prior software version. Historical field restoration has not been confirmed.",
+        "developer": "The service revision reverted; the post-rollback data comparison still shows the new field state.",
+        "executive": "Service reversal verified; data recovery unresolved.",
+        "changelog": "Reverted the print service without claiming record restoration."
+      },
+      "sourceScopes": [
+        {
+          "kind": "serviceRevisionReverted",
+          "repository": "print-worker",
+          "revision": "worker-a",
+          "subject": "service runtime",
+          "environment": "staging",
+          "disclosure": "public-safe"
+        },
+        {
+          "kind": "changedFieldsPersist",
+          "repository": "print-store",
+          "revision": "data-b",
+          "subject": "job fields",
+          "environment": "staging",
+          "disclosure": "public-safe"
+        }
+      ]
+    },
+    {
+      "id": "same-issue-two-symptoms",
+      "exampleSubject": "Public gallery finder and staff inventory",
+      "environment": "isolated",
+      "requires": [
+        "galleryCheckPassed",
+        "staffSymptomReproduced"
+      ],
+      "before": "The search fix resolved both reported problems.",
+      "boundary": "One issue thread can contain two independent symptoms whose tests do not substitute.",
+      "next": "Repeat the staff inventory check separately from the public gallery search.",
+      "views": {
+        "owner": "The gallery search improved in testing. The staff inventory symptom still reproduces.",
+        "client": "The public search fix passed its check; staff still need a separate inventory fix.",
+        "developer": "The two reported symptoms map to separate subject keys. Search passed; staff stock lookup still reproduces.",
+        "executive": "One defect closed in the fixture; one remains open.",
+        "changelog": "Fixed gallery search; staff inventory lookup remains open."
+      },
+      "sourceScopes": [
+        {
+          "kind": "galleryCheckPassed",
+          "repository": "gallery-finder",
+          "revision": "search-b",
+          "subject": "public lookup",
+          "environment": "isolated",
+          "disclosure": "public-safe"
+        },
+        {
+          "kind": "staffSymptomReproduced",
+          "repository": "inventory-desk",
+          "revision": "stock-a",
+          "subject": "staff lookup",
+          "environment": "isolated",
+          "disclosure": "public-safe"
+        }
+      ]
+    },
+    {
+      "id": "schema-producer-consumer-split",
+      "exampleSubject": "Community program catalog and kiosk",
+      "environment": "staging",
+      "requires": [
+        "producerShapeValid",
+        "legacyReaderRejected"
+      ],
+      "before": "The new program format works on every kiosk.",
+      "boundary": "An upstream schema check does not prove a downstream reader accepts the new shape.",
+      "next": "Test the exact published catalog payload against the old kiosk reader before enabling it.",
+      "views": {
+        "owner": "The new catalog format passed validation; the older kiosk still rejects it in staging.",
+        "client": "The catalog update isn’t ready for the older kiosks yet.",
+        "developer": "The catalog producer validates the new shape, but the older consumer rejects the compatibility fixture.",
+        "executive": "Producer ready; compatibility blocks a combined release.",
+        "changelog": "Validated catalog producer format; older kiosk compatibility remains blocked."
+      },
+      "sourceScopes": [
+        {
+          "kind": "producerShapeValid",
+          "repository": "program-catalog",
+          "revision": "payload-b",
+          "subject": "producer validation",
+          "environment": "staging",
+          "disclosure": "public-safe"
+        },
+        {
+          "kind": "legacyReaderRejected",
+          "repository": "foyer-kiosk",
+          "revision": "reader-a",
+          "subject": "consumer validation",
+          "environment": "staging",
+          "disclosure": "public-safe"
+        }
+      ]
+    },
+    {
+      "id": "reporting-denial-not-feature-off",
+      "exampleSubject": "Anonymous public equipment report",
+      "environment": "public",
+      "requires": [
+        "viewerDenialObserved",
+        "aggregateUnavailable"
+      ],
+      "before": "Reports are off for everyone.",
+      "boundary": "A denied reader result cannot describe the service or confirm another reader's access.",
+      "next": "Use only an authorized aggregate or disclose no further scope.",
+      "views": {
+        "owner": "This viewer could not open the report. That does not show whether reports are disabled.",
+        "client": "This view can’t open the report. Other accounts’ status wasn’t checked.",
+        "developer": "The available response establishes denial for this viewer role only; no authorized cross-role comparison is available.",
+        "executive": "One viewer is denied; global availability remains unknown.",
+        "changelog": "Documented a viewer-scoped denial without asserting global status."
+      },
+      "sourceScopes": [
+        {
+          "kind": "viewerDenialObserved",
+          "repository": "equipment-report",
+          "revision": "report-b",
+          "subject": "current viewer",
+          "environment": "public",
+          "disclosure": "public-safe"
+        },
+        {
+          "kind": "aggregateUnavailable",
+          "repository": "equipment-report",
+          "revision": "report-b",
+          "subject": "aggregate clearance",
+          "environment": "public",
+          "disclosure": "public-safe"
+        }
+      ]
+    },
+    {
+      "id": "private-receipt-does-not-travel",
+      "exampleSubject": "Regional schedules directory",
+      "environment": "public",
+      "requires": [
+        "publicCardVisible",
+        "sourcePublicationNotApproved"
+      ],
+      "before": "Share the private attachment to prove the schedule.",
+      "boundary": "Authority to view evidence does not imply authority to publish or forward it.",
+      "next": "Request an authorized public artifact; never copy underlying private content.",
+      "views": {
+        "owner": "The public schedule card is visible. I can’t confirm its private source for public use.",
+        "client": "The schedule card can be shared, but the material behind it isn’t approved for sharing.",
+        "developer": "The public card and publication clearance are separate; only the public card’s visibility is confirmed.",
+        "executive": "Public card verified; underlying evidence excluded from the public brief.",
+        "changelog": "Confirmed the public schedule card without disclosing source evidence."
+      },
+      "sourceScopes": [
+        {
+          "kind": "publicCardVisible",
+          "repository": "schedule-directory",
+          "revision": "card-b",
+          "subject": "public card",
+          "environment": "public",
+          "disclosure": "public-safe"
+        },
+        {
+          "kind": "sourcePublicationNotApproved",
+          "repository": "publication-desk",
+          "revision": "policy-a",
+          "subject": "source clearance disposition",
+          "environment": "restricted",
+          "disclosure": "status-only"
+        }
+      ]
+    },
+    {
+      "id": "newer-report-lower-authority",
+      "exampleSubject": "Seasonal park access summary",
+      "environment": "public",
+      "requires": [
+        "advisoryUnverified",
+        "eastGateConfirmed"
+      ],
+      "before": "The newest note proves all gates are open.",
+      "boundary": "Event recency cannot substitute for source authority and exact scope.",
+      "next": "Collect a verified gate-status receipt for the exact park and reporting window.",
+      "views": {
+        "owner": "The newer note mentions reopening; the verified status still confirms only the east entrance.",
+        "client": "The east entrance is the only gate confirmed open in this report.",
+        "developer": "The later memo is unverified for the named west gate; the verified record identifies only the east gate.",
+        "executive": "East entrance confirmed; full opening remains unverified.",
+        "changelog": "Kept west gate status unconfirmed despite a newer advisory."
+      },
+      "sourceScopes": [
+        {
+          "kind": "advisoryUnverified",
+          "repository": "park-advisory",
+          "revision": "memo-b",
+          "subject": "west entrance",
+          "environment": "public",
+          "disclosure": "public-safe"
+        },
+        {
+          "kind": "eastGateConfirmed",
+          "repository": "park-status",
+          "revision": "record-a",
+          "subject": "east entrance",
+          "environment": "public",
+          "disclosure": "public-safe"
+        }
+      ]
+    },
+    {
+      "id": "copied-evidence-not-independent",
+      "exampleSubject": "Utility outage two-panel recap",
+      "environment": "isolated",
+      "requires": [
+        "firstPanelLinked",
+        "secondPanelSameLineage"
+      ],
+      "before": "Two reports independently confirmed the recovery.",
+      "boundary": "Rendered copies of a single observation cannot satisfy an independent-source requirement.",
+      "next": "Obtain a separately sourced observation rather than another view of the same record.",
+      "views": {
+        "owner": "Two panels show the recovery note, but both cite the same observation.",
+        "client": "You’re seeing one recovery report in two places, not two independent confirmations.",
+        "developer": "Both views resolve to the same lineage key; source count is one.",
+        "executive": "One independent observation; corroboration remains outstanding.",
+        "changelog": "Counted two copies of the outage receipt as one source."
+      },
+      "sourceScopes": [
+        {
+          "kind": "firstPanelLinked",
+          "repository": "utility-recap",
+          "revision": "recap-a",
+          "subject": "first panel lineage",
+          "environment": "isolated",
+          "disclosure": "public-safe"
+        },
+        {
+          "kind": "secondPanelSameLineage",
+          "repository": "utility-recap",
+          "revision": "recap-a",
+          "subject": "second panel lineage",
+          "environment": "isolated",
+          "disclosure": "public-safe"
+        }
+      ]
+    },
+    {
+      "id": "aggregate-guarded-by-missing-member",
+      "exampleSubject": "Neighborhood equipment exchange launch",
+      "environment": "staging",
+      "requires": [
+        "webAndKioskVerified",
+        "feedReceiptMissing"
+      ],
+      "before": "All three exchange channels are ready.",
+      "boundary": "One unverified required component prevents an all-ready aggregate, even when its neighbors passed.",
+      "next": "Verify the third channel on its candidate revision before promoting the initiative summary.",
+      "views": {
+        "owner": "The web and kiosk checks passed in staging. The partner feed hasn’t been verified.",
+        "client": "The web and kiosk tests passed. There’s no test result for the partner feed yet.",
+        "developer": "The release snapshot has matching receipts for two required members; the feed member lacks a staging result.",
+        "executive": "Two required channels verified; bundled readiness stays open.",
+        "changelog": "Verified web and kiosk staging; left partner feed readiness open."
+      },
+      "sourceScopes": [
+        {
+          "kind": "webAndKioskVerified",
+          "repository": "exchange-review",
+          "revision": "candidate-a",
+          "subject": "web and kiosk checks",
+          "environment": "staging",
+          "disclosure": "public-safe"
+        },
+        {
+          "kind": "feedReceiptMissing",
+          "repository": "exchange-review",
+          "revision": "candidate-a",
+          "subject": "partner evidence ledger",
+          "environment": "staging",
+          "disclosure": "public-safe"
+        }
+      ]
+    }
+  ]
+}

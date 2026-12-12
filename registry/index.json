@@ -54,6 +54,11 @@
       "id": "DGI-V11",
       "title": "Adaptive Council Learning",
       "path": "volumes/11-adaptive-council-learning.md"
+    },
+    {
+      "id": "DGI-V12",
+      "title": "One Release, Many Repos",
+      "path": "volumes/12-one-release-many-repos.md"
     }
   ],
   "intake_template": "templates/example-intake.md",
@@ -136,6 +141,14 @@
       "title": "Eight synthetic cases for database-backed council learning and rollback",
       "path": "volumes/11-adaptive-council-learning.md",
       "fixture": "fixtures/DGI-2026-011.json",
+      "status": "ready-for-developer-review"
+    },
+    {
+      "id": "DGI-2026-012",
+      "volume": "DGI-V12",
+      "title": "20 synthetic multi-repository releases and 100 audience-specific explanations",
+      "path": "volumes/12-one-release-many-repos.md",
+      "fixture": "fixtures/DGI-2026-012.json",
       "status": "ready-for-developer-review"
     }
   ],

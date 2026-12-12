@@ -13,6 +13,7 @@ Public developer handoff from DV Tech for adaptive explanations in DevSync / Dev
 - [Volume 10: Lean Operations and Adaptive Learning](volumes/10-lean-operations-and-adaptive-learning.md)
 - [Volume 11: Adaptive Council Learning](volumes/11-adaptive-council-learning.md)
 - [Volume 12: One Release, Many Repos](volumes/12-one-release-many-repos.md)
+- [Volume 13: Correct the Brief, Keep the Receipt](volumes/13-claim-corrections-and-receipts.md)
 - [DGI 08–10 practical guide and offline preview](volumes/DGI-08-10-Practical-Guide.md)
 - [Concept paper: GitHub-native deterministic council](council/github-native-deterministic-council.md)
 - [Example intake template](templates/example-intake.md)
@@ -26,6 +27,8 @@ For the full 08–10 release, run `node --test tests/check-dgi-2026-0{08,09,10}.
 For Volume 11 run `node --test tests/check-dgi-2026-011.mjs tests/check-dgi-2026-011-learning.mjs`. `node scripts/preview-dgi.mjs 11 --list` lists its synthetic scenarios.
 
 For Volume 12 run `node --test tests/check-dgi-2026-012.mjs`. `node scripts/preview-release-brief.mjs --list` lists release cases.
+
+For Volume 13 run `node --test tests/check-dgi-2026-013.mjs` to check the correction projection and fixture library.
 
 This snapshot contains no private repository history, recordings, screenshots, client data, or production logs. Use synthetic examples in public issues and pull requests.
 

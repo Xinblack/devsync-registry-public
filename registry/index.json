@@ -59,6 +59,11 @@
       "id": "DGI-V12",
       "title": "One Release, Many Repos",
       "path": "volumes/12-one-release-many-repos.md"
+    },
+    {
+      "id": "DGI-V13",
+      "title": "Correct the Brief, Keep the Receipt",
+      "path": "volumes/13-claim-corrections-and-receipts.md"
     }
   ],
   "intake_template": "templates/example-intake.md",
@@ -149,6 +154,14 @@
       "title": "20 synthetic multi-repository releases and 100 audience-specific explanations",
       "path": "volumes/12-one-release-many-repos.md",
       "fixture": "fixtures/DGI-2026-012.json",
+      "status": "ready-for-developer-review"
+    },
+    {
+      "id": "DGI-2026-013",
+      "volume": "DGI-V13",
+      "title": "12 synthetic claim correction cases and 60 audience explanations",
+      "path": "volumes/13-claim-corrections-and-receipts.md",
+      "fixture": "fixtures/DGI-2026-013.json",
       "status": "ready-for-developer-review"
     }
   ],

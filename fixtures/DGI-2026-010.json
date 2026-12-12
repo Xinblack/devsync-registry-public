@@ -1,0 +1,259 @@
+{
+  "id": "DGI-2026-010",
+  "volume": "DGI-V10",
+  "synthetic": true,
+  "patterns": [
+    {
+      "id": "cache-key-policy-bump",
+      "environment": "sandbox",
+      "requires": [
+        "policy-diff",
+        "cache-miss-replay"
+      ],
+      "before": "The old draft is still safe to reuse.",
+      "boundary": "Policy changed, not the product.",
+      "views": {
+        "owner": "The draft was rebuilt under the new rules.",
+        "client": "We reviewed this wording under updated rules. The underlying change is the same.",
+        "developer": "A policy-version change produced a new key and missed the prior entry.",
+        "executive": "Policy refresh invalidated reuse without recording a product release.",
+        "changelog": "Rebuild drafts when explanation policy changes."
+      },
+      "next": "Review the newly rendered draft."
+    },
+    {
+      "id": "role-downgrade-cache-denial",
+      "environment": "sandbox",
+      "requires": [
+        "role-downgrade-receipt",
+        "warm-cache-denial-replay"
+      ],
+      "before": "A saved draft is still available to former reviewers.",
+      "boundary": "Revalidate access before any cache read.",
+      "views": {
+        "owner": "The old draft is no longer available to that role.",
+        "client": "Access to this saved draft now reflects the current role.",
+        "developer": "The reduced-role request was denied even with a warm cache entry.",
+        "executive": "Role changes took precedence over cached output in the check.",
+        "changelog": "Check current access before returning saved drafts."
+      },
+      "next": "Repeat with distinct users in staging."
+    },
+    {
+      "id": "head-change-receipt-stale",
+      "environment": "staging",
+      "requires": [
+        "replacement-head-receipt",
+        "stale-receipt-rejection-replay"
+      ],
+      "before": "Earlier checks verify the current revision.",
+      "boundary": "A passed check applies only to its revision.",
+      "views": {
+        "owner": "The latest revision needs its own check.",
+        "client": "We haven’t verified this version yet; the earlier check covered a different one.",
+        "developer": "The adapter excluded the old-head receipt from the replacement-head packet.",
+        "executive": "The new revision has not inherited earlier verification.",
+        "changelog": "Hold current claims backed only by old revision evidence."
+      },
+      "next": "Collect evidence for the current revision."
+    },
+    {
+      "id": "provider-outage-no-charge-path",
+      "environment": "sandbox",
+      "requires": [
+        "provider-outage-receipt",
+        "offline-call-trace"
+      ],
+      "before": "An assist provider outage stopped every draft.",
+      "boundary": "Offline render does not imply assist is healthy.",
+      "views": {
+        "owner": "The standard draft still worked while the optional service was unavailable.",
+        "client": "You can still read the standard explanation; assisted editing wasn’t available.",
+        "developer": "The replay returned a deterministic draft during the outage with zero provider calls.",
+        "executive": "The standard route remained available independently of the optional provider.",
+        "changelog": "Keep standard drafts available during optional provider outages."
+      },
+      "next": "Check outage behavior on every supported view."
+    },
+    {
+      "id": "correction-not-new-deploy",
+      "environment": "staging",
+      "requires": [
+        "correction-review-receipt",
+        "unchanged-release-revision"
+      ],
+      "before": "We shipped a product fix when we edited the summary.",
+      "boundary": "Editorial correction is not deployment.",
+      "views": {
+        "owner": "We corrected the explanation, not the app.",
+        "client": "We updated the description to match what was already released.",
+        "developer": "The replacement wording references the same verified release revision.",
+        "executive": "Reporting accuracy improved; no new deployment is evidenced.",
+        "changelog": "Correct release wording without marking a new deployment."
+      },
+      "next": "Record the superseded draft and correction reason."
+    },
+    {
+      "id": "correction-source-hold",
+      "environment": "sandbox",
+      "requires": [
+        "source-contradiction-receipt",
+        "private-hold-review"
+      ],
+      "before": "The newest comment resolves the discrepancy.",
+      "boundary": "Recency does not establish authority.",
+      "views": {
+        "owner": "Two records disagree, so the claim stays on hold.",
+        "client": "We’re checking conflicting records before we share an answer.",
+        "developer": "The reviewed contradiction triggered a hold; no first-or-latest-wins rule ran.",
+        "executive": "A conflicting claim was withheld despite available draft text.",
+        "changelog": "Hold explanations when source records disagree."
+      },
+      "next": "Ask the evidence owner to resolve the disagreement."
+    },
+    {
+      "id": "council-hard-veto",
+      "environment": "sandbox",
+      "requires": [
+        "required-ballot-veto",
+        "majority-ready-replay"
+      ],
+      "before": "A majority cleared the summary to publish.",
+      "boundary": "Required gates outrank advisory votes.",
+      "views": {
+        "owner": "Most checks agreed, but a mandatory check blocked the draft.",
+        "client": "The update is still under review because one required check did not pass.",
+        "developer": "A required veto held the result despite a ready advisory majority.",
+        "executive": "The mandatory control took priority over the advisory count.",
+        "changelog": "Keep mandatory council vetoes ahead of the tally."
+      },
+      "next": "Resolve the veto and replay against the same packet."
+    },
+    {
+      "id": "council-duplicate-ballot",
+      "environment": "sandbox",
+      "requires": [
+        "ballot-identity-receipt",
+        "duplicate-tally-replay"
+      ],
+      "before": "Two repeat votes add two approvals.",
+      "boundary": "Count each eligible identity once.",
+      "views": {
+        "owner": "A repeated vote didn’t change the decision.",
+        "client": "Re-submitting the same review didn’t add another approval.",
+        "developer": "A replay of the same eligible ballot identity counted once.",
+        "executive": "Repeated delivery did not inflate the review count.",
+        "changelog": "Deduplicate council ballots before tallying."
+      },
+      "next": "Check that changed ballots follow the explicit replacement policy."
+    },
+    {
+      "id": "assist-budget-cap",
+      "environment": "sandbox",
+      "requires": [
+        "attempt-budget-receipt",
+        "denied-provider-trace"
+      ],
+      "before": "Premium wording was generated past the assist limit.",
+      "boundary": "Budget exhaustion does not block safe defaults.",
+      "views": {
+        "owner": "The limit was reached, so we kept the standard explanation.",
+        "client": "The standard text is available; no extra assist was attempted.",
+        "developer": "The budget reservation failed before dispatch and the eligible offline route rendered.",
+        "executive": "Spend stayed within the configured limit in the replay.",
+        "changelog": "Return the standard draft when assist allowance is exhausted."
+      },
+      "next": "Review the budget before approving additional assist."
+    },
+    {
+      "id": "assist-fact-drift-block",
+      "environment": "sandbox",
+      "requires": [
+        "approved-fact-digest",
+        "assist-rejection-trace"
+      ],
+      "before": "The assisted wording is verified because the prompt had evidence.",
+      "boundary": "Assist cannot add or upgrade claims.",
+      "views": {
+        "owner": "The optional rewrite added a claim we couldn’t verify, so we kept the standard version.",
+        "client": "You’re seeing the version supported by the records, not the rejected rewrite.",
+        "developer": "The assist candidate changed a fact state and failed post-render validation.",
+        "executive": "A wording suggestion did not alter the evidence or release decision.",
+        "changelog": "Reject assisted wording that changes the approved facts."
+      },
+      "next": "Inspect the rejected suggestion privately and retain the original."
+    },
+    {
+      "id": "cost-usage-reconciliation",
+      "environment": "sandbox",
+      "requires": [
+        "provider-usage-receipt",
+        "priced-ledger-reconciliation"
+      ],
+      "before": "The token estimate proves the exact charge.",
+      "boundary": "Exact cost requires settled usage and matching invoice data.",
+      "views": {
+        "owner": "The measured usage now matches the billing record for this sample.",
+        "client": "We checked the actual recorded charge rather than relying on an estimate.",
+        "developer": "Provider request usage and the currency-specific billing line reconciled for the sample.",
+        "executive": "The charge is verified for the measured sample only.",
+        "changelog": "Reconcile recorded usage to settled billing before reporting exact cost."
+      },
+      "next": "Track unallocated credits separately."
+    },
+    {
+      "id": "latency-cache-cohort-split",
+      "environment": "sandbox",
+      "requires": [
+        "cohort-dimensions-receipt",
+        "matched-latency-replay"
+      ],
+      "before": "Cached latency proves the whole experience got faster.",
+      "boundary": "Do not compare cache hits with uncached baselines.",
+      "views": {
+        "owner": "Cached and uncached runs are reported separately.",
+        "client": "The displayed speed result applies to the tested cache group only.",
+        "developer": "The replay stratified latency by cache outcome, route and fixture mix.",
+        "executive": "The measured latency gain is scoped to the matched group, not all traffic.",
+        "changelog": "Separate cache-hit and cold-path response times in reports."
+      },
+      "next": "Compare like-for-like p50 and p95 under the same workload."
+    },
+    {
+      "id": "candidate-rule-shadow-only",
+      "environment": "sandbox",
+      "requires": [
+        "synthetic-correction-fixture",
+        "shadow-comparison-receipt"
+      ],
+      "before": "A corrected draft immediately trained production.",
+      "boundary": "A shadow trial does not activate a rule.",
+      "views": {
+        "owner": "We tested a proposed rule without changing live explanations.",
+        "client": "We’re comparing a new wording rule privately before any rollout.",
+        "developer": "The candidate rule ran against the frozen fixture set in shadow only.",
+        "executive": "Learning is in evaluation; production behavior did not change.",
+        "changelog": "Test proposed explanation rules in shadow mode."
+      },
+      "next": "Request a versioned review after negative examples pass."
+    },
+    {
+      "id": "rollback-rule-version-draft",
+      "environment": "staging",
+      "requires": [
+        "active-pointer-rollback-receipt",
+        "prior-output-replay"
+      ],
+      "before": "We restored earlier explanations and erased the failed rollout.",
+      "boundary": "Rollback changes the pointer, not the audit history.",
+      "views": {
+        "owner": "The previous wording rules are active again; the change history remains.",
+        "client": "New explanations use the previous approved wording rules.",
+        "developer": "The pinned pointer returned to the previous version and reproduced its reference output.",
+        "executive": "Rollback recovered expected output without rewriting historical receipts.",
+        "changelog": "Restore the approved explanation rules and retain audit receipts."
+      },
+      "next": "Confirm the active version and review affected saved drafts."
+    }
+  ]
+}

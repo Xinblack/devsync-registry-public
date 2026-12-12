@@ -2,7 +2,7 @@
   "name": "DevSync General Intelligence Registry",
   "short_name": "DGI",
   "department": "DV Tech",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "status": "proposed",
   "volumes": [
     {
@@ -29,6 +29,11 @@
       "id": "DGI-V05",
       "title": "Release and Outcome Evidence",
       "path": "volumes/05-release-and-outcome-evidence.md"
+    },
+    {
+      "id": "DGI-V06",
+      "title": "Meta Concepting with a Simulated Council",
+      "path": "volumes/06-meta-concepting-simulated-council.md"
     }
   ],
   "intake_template": "templates/example-intake.md",
@@ -71,6 +76,14 @@
       "title": "20 synthetic scenarios for release and outcome verification",
       "path": "volumes/05-release-and-outcome-evidence.md",
       "fixture": "fixtures/DGI-2026-005.json",
+      "status": "ready-for-developer-review"
+    },
+    {
+      "id": "DGI-2026-006",
+      "volume": "DGI-V06",
+      "title": "18 synthetic worked cases and deterministic simulated ballots",
+      "path": "volumes/06-meta-concepting-simulated-council.md",
+      "fixture": "fixtures/DGI-2026-006.json",
       "status": "ready-for-developer-review"
     }
   ],

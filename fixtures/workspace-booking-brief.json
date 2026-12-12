@@ -1,0 +1,91 @@
+{
+  "workspace": "workspace-demo-fictional",
+  "initiative": "BOOK-DEMO",
+  "approvedIssue": "project-demo-42",
+  "visible": {
+    "owner": [
+      "1001",
+      "1002",
+      "1003"
+    ],
+    "client": [
+      "1001"
+    ]
+  },
+  "events": [
+    {
+      "repo": "1001",
+      "kind": "merged_pr",
+      "number": 18,
+      "change": "1001:pr:18",
+      "revision": "synthetic-web-18",
+      "strong": [
+        "project-demo-42"
+      ]
+    },
+    {
+      "repo": "1001",
+      "kind": "merge_push",
+      "change": "1001:pr:18",
+      "revision": "synthetic-web-18",
+      "strong": [
+        "project-demo-42"
+      ]
+    },
+    {
+      "repo": "1002",
+      "kind": "merged_pr",
+      "number": 7,
+      "change": "1002:pr:7",
+      "revision": "synthetic-api-7",
+      "strong": [
+        "project-demo-42"
+      ]
+    },
+    {
+      "repo": "1003",
+      "kind": "tracked_migration",
+      "change": "1003:migration:m2",
+      "revision": "synthetic-db-2",
+      "strong": [
+        "project-demo-42"
+      ]
+    },
+    {
+      "repo": "1001",
+      "kind": "opened_pr",
+      "change": "1001:pr:19",
+      "revision": "synthetic-web-19",
+      "strong": [],
+      "suggested": [
+        "project-demo-42"
+      ]
+    },
+    {
+      "repo": "1002",
+      "kind": "merged_pr",
+      "change": "1002:pr:8",
+      "revision": "synthetic-api-8",
+      "strong": [
+        "project-demo-42",
+        "other-demo-11"
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "repo": "1001",
+      "change": "1001:pr:18",
+      "revision": "synthetic-web-18",
+      "environment": "staging",
+      "kind": "screen_smoke_passed"
+    },
+    {
+      "repo": "1002",
+      "change": "1002:pr:7",
+      "revision": "synthetic-api-wrong",
+      "environment": "production",
+      "kind": "deployment_succeeded"
+    }
+  ]
+}

@@ -16,6 +16,10 @@ Run the five reference cases with `node tests/check-dgi-2026-001.mjs`. The test 
 
 This snapshot contains no private repository history, recordings, screenshots, client data, or production logs. Use synthetic examples in public issues and pull requests.
 
+## DevBrief implementation proposals
+
+- [Multi-repository Workspace Briefs](volumes/DevBrief-Multi-Repository-Workspace-Briefs.md): connect approved GitHub repos, correlate changes without agents, and explain what is actually verified.
+
 ## PR explanation training supplements
 
 - [Evidence-first PR explanation repairs](volumes/pr-explanation-repairs.md): six synthetic fixtures for nested changes, rollups, deployment proof and staging SQL. Run `node --test tests/check-pr-explanation-evidence.mjs`.

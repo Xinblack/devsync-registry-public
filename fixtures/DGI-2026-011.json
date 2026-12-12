@@ -1,0 +1,151 @@
+{
+  "id": "DGI-2026-011",
+  "volume": "DGI-V11",
+  "synthetic": true,
+  "patterns": [
+    {
+      "id": "learning-duplicate-feedback-is-one-source",
+      "environment": "isolated",
+      "requires": [
+        "correctionDedupeObserved",
+        "candidateHeldForIndependentProof"
+      ],
+      "before": "Five copies of the correction prove the rule works.",
+      "boundary": "Repeated imports of one event do not add independent support.",
+      "next": "Test a separately scoped support case not derived from the same issue, fixture or source group.",
+      "views": {
+        "owner": "The council logged the correction once and is waiting for an independent example.",
+        "client": "The draft wording was corrected; no new default has been adopted.",
+        "developer": "Duplicate delivery IDs and equivalent source groups collapse before the independent-support gate.",
+        "executive": "Repeated feedback did not change the approved rule set.",
+        "changelog": "Deduplicated correction evidence; candidate remains private."
+      }
+    },
+    {
+      "id": "learning-scope-limited-by-audience",
+      "environment": "isolated",
+      "requires": [
+        "audienceRedactionChecked",
+        "scopedCandidateRecorded"
+      ],
+      "before": "The client explanation now uses every reviewer note.",
+      "boundary": "A correction can alter an authorized view without granting new visibility.",
+      "next": "Replay the client view after removing restricted source records and compare the output.",
+      "views": {
+        "owner": "The revised client wording uses client-visible facts only.",
+        "client": "The recap is clearer without adding internal details.",
+        "developer": "The candidate's client grant is checked before fetching examples; hidden rows are excluded from the client projection.",
+        "executive": "Audience-specific wording improved without changing permissions.",
+        "changelog": "Added a client-scoped correction candidate; no access expanded."
+      }
+    },
+    {
+      "id": "learning-candidate-shadow-no-default",
+      "environment": "isolated",
+      "requires": [
+        "shadowComparisonRecorded",
+        "activeBundleUnchanged"
+      ],
+      "before": "The best-looking experimental rule now handles everyone's updates.",
+      "boundary": "A shadow run is a measurement, not promotion.",
+      "next": "Review false-ready and hold outcomes against the pinned baseline before requesting approval.",
+      "views": {
+        "owner": "The candidate is being compared with the current rule; your default is unchanged.",
+        "client": "Your current summaries still use the same approved rules.",
+        "developer": "Shadow output writes a comparison record and has no pointer update on the active bundle.",
+        "executive": "The pilot is measuring the candidate without changing default behavior.",
+        "changelog": "Recorded shadow comparisons; active rule version unchanged."
+      }
+    },
+    {
+      "id": "learning-stale-ballot-rechecked",
+      "environment": "isolated",
+      "requires": [
+        "candidateDigestChanged",
+        "priorApprovalInvalidated"
+      ],
+      "before": "The previous vote still applies after the candidate was edited.",
+      "boundary": "An approval is only for the exact evidence, text, version and audience reviewed.",
+      "next": "Collect fresh reviewer approval against the new candidate and fact digests.",
+      "views": {
+        "owner": "An evidence edit invalidated the previous approval. The revised candidate needs review.",
+        "client": "Your current published wording is unchanged while the revision is reviewed.",
+        "developer": "Changed fact digest invalidated the approval's scope; recompute ballots against the new candidate version.",
+        "executive": "The promotion is paused pending approval of the revised evidence.",
+        "changelog": "Invalidated stale approval after a candidate revision."
+      }
+    },
+    {
+      "id": "learning-correction-conflict-veto",
+      "environment": "isolated",
+      "requires": [
+        "contradictionSameScopeConfirmed",
+        "hardVetoRecorded"
+      ],
+      "before": "Enough council votes can approve around a contradictory receipt.",
+      "boundary": "A contradiction in required evidence cannot be outvoted.",
+      "next": "Reconcile the two receipts at their source and rerun the evidence evaluator.",
+      "views": {
+        "owner": "The council held the change because two verified records disagree.",
+        "client": "The update is still unverified; the approved summary hasn’t changed.",
+        "developer": "Same-scope evidence conflict returns a hard veto before review votes are counted.",
+        "executive": "Promotion is blocked until the evidence discrepancy is resolved.",
+        "changelog": "Held a candidate on contradictory verified evidence."
+      }
+    },
+    {
+      "id": "learning-promotion-not-customer-release",
+      "environment": "isolated",
+      "requires": [
+        "approvalScopedToRuleVersion",
+        "bundlePointerChangeVerified"
+      ],
+      "before": "The new explanation rule proves customers received the feature.",
+      "boundary": "Promotion updates explanation behavior, not deployment, delivery or payment.",
+      "next": "Verify an exact deployment or customer outcome separately before updating release wording.",
+      "views": {
+        "owner": "An approved rule is now eligible for this workspace’s future draft explanations.",
+        "client": "Your release status hasn’t changed; this update only affects how drafts are written.",
+        "developer": "The scoped active-bundle pointer changed; no deploy or communication record was written.",
+        "executive": "The workspace adopted an explanation rule, not a product release.",
+        "changelog": "Activated a scoped explanation rule version; no deploy or send."
+      }
+    },
+    {
+      "id": "learning-rollback-pins-old-approved-bundle",
+      "environment": "isolated",
+      "requires": [
+        "rollbackPointerVerified",
+        "derivedCacheInvalidationVerified"
+      ],
+      "before": "Rollback deleted past approvals and made the old text public.",
+      "boundary": "Rollback switches the active bundle and retires stale derived views without erasing history.",
+      "next": "Render a fresh draft from the restored bundle and verify that the retired generation cannot serve it.",
+      "views": {
+        "owner": "The prior approved rule bundle is restored. Review history remains available.",
+        "client": "Future drafts use the earlier approved wording rules; nothing was sent.",
+        "developer": "Rollback advanced the cache epoch and restored the previous bundle pointer while retaining append-only decisions.",
+        "executive": "The rule rollout was reversed without changing release records.",
+        "changelog": "Restored prior rule bundle and invalidated derived cache."
+      }
+    },
+    {
+      "id": "learning-improvements-reconciled-not-guessed",
+      "environment": "isolated",
+      "requires": [
+        "cohortOutcomeComparisonVerified",
+        "attemptCostsReconciled"
+      ],
+      "before": "The system saved money because cached answers felt faster.",
+      "boundary": "Cost evidence must include failed attempts and compare equivalent accepted-brief cohorts.",
+      "next": "Review accepted-brief count, denied or held drafts, billed attempts, and correction rate together.",
+      "views": {
+        "owner": "We can compare the new draft process using recorded calls and accepted briefs, not perceived speed.",
+        "client": "No new savings or performance promise is being made to clients.",
+        "developer": "Usage reconciles attempts including failures; accepted briefs are the denominator and holds are separately counted.",
+        "executive": "Report measured draft acceptance and spend with the pilot denominator and scope attached.",
+        "changelog": "Added reconciled cost and quality evidence for a matched pilot cohort."
+      }
+    }
+  ]
+}

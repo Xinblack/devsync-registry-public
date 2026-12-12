@@ -1,0 +1,347 @@
+{
+  "id": "DGI-2026-005",
+  "volume": "DGI-V05",
+  "synthetic": true,
+  "patterns": [
+    {
+      "id": "release-artifact-mapped",
+      "environment": "production",
+      "exampleSubject": "public directory artifact",
+      "requires": [
+        "liveArtifactIdentified",
+        "deployedRevisionMatched"
+      ],
+      "next": "Smoke-test the affected public route with the deployed artifact.",
+      "views": {
+        "owner": "The live directory is serving the reviewed build. We still need to try the changed route as a visitor.",
+        "client": "Your new directory build is live. We’re checking the actual visitor path before calling the change verified.",
+        "developer": "The production artifact matched the reviewed revision; no interaction receipt is attached.",
+        "executive": "Release confirmed. Customer-path verification is still open.",
+        "changelog": "Reviewed directory build is live; public-route check pending."
+      }
+    },
+    {
+      "id": "rollout-region-diverged",
+      "environment": "production",
+      "exampleSubject": "regional downloads",
+      "requires": [
+        "regionBuildsObserved",
+        "rolloutMismatchVerified"
+      ],
+      "next": "Retest affected regions before announcing universal availability.",
+      "views": {
+        "owner": "Some regions still serve the previous download build. Don’t announce a full rollout yet.",
+        "client": "The update may not appear for everyone at the same time. We’ve confirmed regional differences and are checking the remaining locations.",
+        "developer": "The same release marker returned different immutable artifact revisions by region; rollout parity is not established.",
+        "executive": "Partial rollout confirmed. Broad availability remains unverified.",
+        "changelog": "Regional download rollout remains partial."
+      }
+    },
+    {
+      "id": "cache-canary-passed",
+      "environment": "production",
+      "exampleSubject": "catalog image refresh",
+      "requires": [
+        "canaryCacheRefreshed",
+        "specificAssetServed"
+      ],
+      "next": "Check the other affected assets before expanding the claim.",
+      "views": {
+        "owner": "The test image refreshed through the public cache. That’s not proof the rest of the gallery refreshed.",
+        "client": "The sample image now appears correctly at the tested location. Other images haven’t been checked yet.",
+        "developer": "A cache canary served the expected asset digest; no site-wide invalidation receipt exists.",
+        "executive": "One asset verified through cache; wider refresh not measured.",
+        "changelog": "Verified the catalog image canary only."
+      }
+    },
+    {
+      "id": "redirect-link-contract",
+      "environment": "production",
+      "exampleSubject": "event guide link",
+      "requires": [
+        "redirectChainRecorded",
+        "terminalRouteVerified"
+      ],
+      "next": "Test the page action independently from navigation.",
+      "views": {
+        "owner": "The guide link reaches the right page. This doesn’t tell us whether the button there works.",
+        "client": "The old guide link now reaches the intended page. We’re treating the action on that page as a separate check.",
+        "developer": "Recorded the redirect chain and terminal route; request completion was outside the probe.",
+        "executive": "Navigation handoff verified; completion not established.",
+        "changelog": "Restored navigation from the old guide URL."
+      }
+    },
+    {
+      "id": "scan-handoff-verified",
+      "environment": "isolated",
+      "exampleSubject": "printed catalog card",
+      "requires": [
+        "renderedCodeDecoded",
+        "decodedDestinationMatched"
+      ],
+      "next": "Test a physical print at intended size and lighting.",
+      "views": {
+        "owner": "The card’s QR decodes to the correct page in testing. Try a printed copy before ordering a run.",
+        "client": "The QR artwork points to the intended page. A printed sample is the next check.",
+        "developer": "Decoded the actual rendered barcode and compared its resulting URL to the approved destination; physical scan not exercised.",
+        "executive": "Digital artwork passed. Print proof remains open.",
+        "changelog": "Rendered catalog QR destination verified."
+      }
+    },
+    {
+      "id": "old-links-future-only",
+      "environment": "production",
+      "exampleSubject": "legacy workshop tags",
+      "requires": [
+        "legacyAliasAccepted",
+        "historicalReplayNotPerformed"
+      ],
+      "next": "Report future visits separately from earlier uncounted activity.",
+      "views": {
+        "owner": "Old workshop links can count new visits now. Earlier missed visits weren’t recovered.",
+        "client": "The links you already shared can register future activity. Past visits won’t appear just because tracking changed.",
+        "developer": "The production parser normalized the previous campaign alias for new requests. No event replay or backfill was performed.",
+        "executive": "Forward measurement restored; prior totals remain incomplete.",
+        "changelog": "Restored tracking for future visits through older workshop links."
+      }
+    },
+    {
+      "id": "analytics-stage-joined",
+      "environment": "staging",
+      "exampleSubject": "registration funnel",
+      "requires": [
+        "entryStageRecorded",
+        "completionStageCorrelated"
+      ],
+      "next": "Check consent and the same event path in an approved production probe.",
+      "views": {
+        "owner": "The staging report joined the test arrival to its completion. That was not a real signup.",
+        "client": "The test showed those two steps can appear together in the report. No customer action was counted.",
+        "developer": "Matched staging arrival and completion receipts under one scoped test origin; no production row was used.",
+        "executive": "Funnel linkage shown in staging, not customer demand.",
+        "changelog": "Verified test-only arrival and completion linkage."
+      }
+    },
+    {
+      "id": "consent-path-separated",
+      "environment": "production",
+      "exampleSubject": "resource page consent",
+      "requires": [
+        "permissionOffEventAbsent",
+        "permissionOnTestAccepted"
+      ],
+      "next": "Check separate browsers before generalizing the result.",
+      "views": {
+        "owner": "The test recorded an event with consent and none without it. We verified only the tested path.",
+        "client": "The resource page respected the consent choice in our check. This was a narrowly scoped test.",
+        "developer": "Matched opt-in event receipt and controlled opt-out absence across the same path, collector window and build.",
+        "executive": "Consent branches behaved as expected in the controlled probe.",
+        "changelog": "Verified the resource page’s two consent branches in one probe."
+      }
+    },
+    {
+      "id": "control-vs-lift",
+      "environment": "production",
+      "exampleSubject": "contact-page experiment",
+      "requires": [
+        "assignmentBalanced",
+        "outcomeNotConclusive"
+      ],
+      "next": "Wait for the planned sample and outcome window.",
+      "views": {
+        "owner": "Both versions are getting traffic, but we don’t know which gets more inquiries yet.",
+        "client": "The comparison is underway. There isn’t enough evidence to call a winner.",
+        "developer": "Allocation was checked; the prespecified outcome threshold was not reached.",
+        "executive": "Exposure verified. No reliable lift estimate yet.",
+        "changelog": "Confirmed experiment traffic allocation; no winner declared."
+      }
+    },
+    {
+      "id": "intent-without-confirmation",
+      "environment": "production",
+      "exampleSubject": "estimate request button",
+      "requires": [
+        "attemptCaptured",
+        "downstreamReceiptAbsent"
+      ],
+      "next": "Check the receiving queue before attributing an inquiry.",
+      "views": {
+        "owner": "Someone started the estimate step, but we haven’t confirmed the request arrived.",
+        "client": "The estimate button registered an attempt. We can’t yet say your team received a request.",
+        "developer": "An attempt event exists; no matching downstream acknowledgement was observed within the checked window.",
+        "executive": "Interest signal only. Do not count a received lead.",
+        "changelog": "Estimate attempt detected without a confirmed receipt."
+      }
+    },
+    {
+      "id": "test-message-not-public",
+      "environment": "isolated",
+      "exampleSubject": "welcome notification",
+      "requires": [
+        "testInboxReceipt",
+        "externalAudienceExcluded"
+      ],
+      "next": "Obtain approved release and test one real path separately.",
+      "views": {
+        "owner": "The welcome message reached our test inbox only. No customer mailing went out.",
+        "client": "We received the preview message. Nothing was sent to customers in this test.",
+        "developer": "Isolated delivery receipt matched the test inbox; external audience was excluded from execution.",
+        "executive": "Notification preview delivered; customer release not performed.",
+        "changelog": "Welcome preview delivered to test inbox only."
+      }
+    },
+    {
+      "id": "accepted-not-received",
+      "environment": "production",
+      "exampleSubject": "order notice delivery",
+      "requires": [
+        "providerAccepted",
+        "deliveryUnverified"
+      ],
+      "next": "Wait for delivery or failure evidence before updating the customer record.",
+      "views": {
+        "owner": "The mail provider accepted the notice. We don’t know if the recipient received it.",
+        "client": "The update was handed to the email provider. Arrival in the recipient’s inbox isn’t confirmed.",
+        "developer": "Provider enqueue acknowledgement exists; no delivery callback or recipient acknowledgement is attached.",
+        "executive": "Dispatch accepted, delivery unknown.",
+        "changelog": "Order notice accepted by the email provider."
+      }
+    },
+    {
+      "id": "outbound-approved-not-sent",
+      "environment": "staging",
+      "exampleSubject": "partner digest release rehearsal",
+      "requires": [
+        "approvedCopyPinned",
+        "queueOnlyVerified"
+      ],
+      "next": "Recheck approval and recipient immediately before an authorized send.",
+      "views": {
+        "owner": "The approved draft is queued in the rehearsal. It hasn’t gone anywhere.",
+        "client": "The digest is ready for the test queue, but no recipient has been contacted.",
+        "developer": "The rehearsal pinned the approved copy and recipient set; no dispatch receipt exists.",
+        "executive": "Prepared and approved in rehearsal; no external send.",
+        "changelog": "Pinned approved copy in the rehearsal queue."
+      }
+    },
+    {
+      "id": "repeat-entry-no-duplicate",
+      "environment": "staging",
+      "exampleSubject": "quote confirmation re-entry",
+      "requires": [
+        "identicalAttemptReplayed",
+        "notificationCountUnchanged"
+      ],
+      "next": "Try a genuinely new request next to confirm it still creates a notice.",
+      "views": {
+        "owner": "Repeating the same test submission didn’t send a second notice. New requests weren’t part of this test.",
+        "client": "If we repeat the same test request, the system doesn’t send it twice. We still need to check the separate new-request path.",
+        "developer": "Replayed one submission key and rechecked the isolated notification count; distinct-key behavior not covered.",
+        "executive": "Duplicate replay suppressed in staging. New-request path remains untested.",
+        "changelog": "Prevented a duplicate notice in the staging replay."
+      }
+    },
+    {
+      "id": "attachment-version-pinned",
+      "environment": "isolated",
+      "exampleSubject": "shareable vendor sheet",
+      "requires": [
+        "renderedFileMatched",
+        "draftAttachmentMatched"
+      ],
+      "next": "Verify the file attached to the final approved message before dispatch.",
+      "views": {
+        "owner": "The draft contains the same vendor sheet we reviewed. Nobody has received it.",
+        "client": "The reviewed version is attached to the draft. It hasn’t been sent.",
+        "developer": "Matched the approved rendered file fingerprint to the isolated draft attachment; no transport evidence exists.",
+        "executive": "Attachment revision verified; communication not dispatched.",
+        "changelog": "Verified the reviewed file in the draft attachment."
+      }
+    },
+    {
+      "id": "rollback-old-state-visible",
+      "environment": "production",
+      "exampleSubject": "booking timetable feature",
+      "requires": [
+        "rollbackRevisionObserved",
+        "priorBehaviorObserved"
+      ],
+      "next": "Check whether any writes made before rollback need separate handling.",
+      "views": {
+        "owner": "The old timetable behavior is back. That doesn’t undo any data written while the change was active.",
+        "client": "The previous timetable is showing again. We’re checking whether anything submitted during the change needs attention.",
+        "developer": "Observed prior artifact and behavior after rollback; persistence and intervening write effects were not reconciled.",
+        "executive": "Behavior restored. Data reconciliation remains separate.",
+        "changelog": "Restored previous timetable behavior; data effects not validated."
+      }
+    },
+    {
+      "id": "partial-fallback-path",
+      "environment": "production",
+      "exampleSubject": "gallery upload fallback",
+      "requires": [
+        "fallbackExercised",
+        "narrowInputPassed"
+      ],
+      "next": "Test representative large files and failure recovery separately.",
+      "views": {
+        "owner": "Small uploads are working through the fallback. Large uploads are still unverified.",
+        "client": "The workaround restored the tested small upload. We haven’t verified larger files yet.",
+        "developer": "The fallback path succeeded for one bounded fixture; large-payload and recovery paths were out of scope.",
+        "executive": "Narrow mitigation verified. Full resolution remains open.",
+        "changelog": "Small gallery upload verified through fallback."
+      }
+    },
+    {
+      "id": "incident-alert-cleared",
+      "environment": "production",
+      "exampleSubject": "search health page",
+      "requires": [
+        "checkSignalRecovered",
+        "alertStateCleared"
+      ],
+      "next": "Check historical error counts before describing impact.",
+      "views": {
+        "owner": "The check is green and the alert closed. That doesn’t tell us how many people were affected earlier.",
+        "client": "The service check recovered. We’ll report earlier impact only after the records have been reviewed.",
+        "developer": "The monitored signal recovered and the alert cleared; no impact window was reconciled.",
+        "executive": "Current health recovered. Historical impact unknown.",
+        "changelog": "Search health alert cleared after monitor recovery."
+      }
+    },
+    {
+      "id": "readonly-access-observed",
+      "environment": "staging",
+      "exampleSubject": "partner reporting sandbox",
+      "requires": [
+        "permittedReportOpened",
+        "mutationDenied"
+      ],
+      "next": "Probe other roles and the live environment separately if authorized.",
+      "views": {
+        "owner": "The test partner can view the report but couldn’t edit it. That’s one role in staging.",
+        "client": "The test account can see the report, and its edit attempt was blocked. Live access hasn’t been checked.",
+        "developer": "One scoped role passed a permitted read and an expected denied mutation; other resources and production were not exercised.",
+        "executive": "Staging role boundary verified for the tested report.",
+        "changelog": "Verified read-only report behavior for one staging role."
+      }
+    },
+    {
+      "id": "payment-link-reachable",
+      "environment": "production",
+      "exampleSubject": "membership checkout entry",
+      "requires": [
+        "checkoutRouteReached",
+        "displayedPlanMatched"
+      ],
+      "next": "Verify commerce events in an authorized test without charging a real card.",
+      "views": {
+        "owner": "The checkout link opens the expected plan. We haven’t proven anyone can pay through it.",
+        "client": "The membership button takes visitors to the right plan. We didn’t make a charge to test it.",
+        "developer": "The public checkout route and displayed plan matched; no payment, entitlement or payout receipt exists.",
+        "executive": "Checkout entry verified. No payment or revenue evidence.",
+        "changelog": "Verified checkout navigation and displayed membership plan."
+      }
+    }
+  ]
+}

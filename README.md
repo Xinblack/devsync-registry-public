@@ -11,6 +11,7 @@ Public developer handoff from DV Tech for adaptive explanations in DevSync / Dev
 - [Volume 08: Cross-Repository Evidence Reconciliation](volumes/08-cross-repository-evidence-reconciliation.md)
 - [Volume 09: Audience Adaptation and Presentation](volumes/09-audience-adaptation-and-presentation.md)
 - [Volume 10: Lean Operations and Adaptive Learning](volumes/10-lean-operations-and-adaptive-learning.md)
+- [Volume 11: Adaptive Council Learning](volumes/11-adaptive-council-learning.md)
 - [DGI 08–10 practical guide and offline preview](volumes/DGI-08-10-Practical-Guide.md)
 - [Concept paper: GitHub-native deterministic council](council/github-native-deterministic-council.md)
 - [Example intake template](templates/example-intake.md)
@@ -20,6 +21,8 @@ Public developer handoff from DV Tech for adaptive explanations in DevSync / Dev
 Run the five reference cases with `node tests/check-dgi-2026-001.mjs`. The test checks the example contract, not the live app. Run Volume 02 with `node --test tests/check-dgi-2026-002.mjs`, Volume 03 with `node --test tests/check-dgi-2026-003.mjs`, and Volume 04 with `node --test tests/check-dgi-2026-004.mjs`. Run Volume 05 with `node --test tests/check-dgi-2026-005.mjs` and Volume 07 with `node --test tests/check-dgi-2026-007.mjs`.
 
 For the full 08–10 release, run `node --test tests/check-dgi-2026-0{08,09,10}.mjs tests/check-dgi-2026-008-010.mjs` from a shell with brace expansion, or run the combined test directly with `node --test tests/check-dgi-2026-008-010.mjs`.
+
+For Volume 11 run `node --test tests/check-dgi-2026-011.mjs tests/check-dgi-2026-011-learning.mjs`. `node scripts/preview-dgi.mjs 11 --list` lists its synthetic scenarios.
 
 This snapshot contains no private repository history, recordings, screenshots, client data, or production logs. Use synthetic examples in public issues and pull requests.
 

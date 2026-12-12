@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { explainUpdate } from '../council/explain-database-update.mjs';
 
 const audiences = ['owner', 'client', 'developer', 'executive', 'changelog'];
-const volumes = new Set(['08', '09', '10']);
+const volumes = new Set(['08', '09', '10', '11']);
 const read = (file) => JSON.parse(readFileSync(new URL('../' + file, import.meta.url), 'utf8'));
 
 export function preview(args, readFixture = read) {
@@ -12,7 +12,7 @@ export function preview(args, readFixture = read) {
       !['all', ...audiences].includes(audience) ||
       !['complete', 'missing', 'stale', 'conflict'].includes(condition) ||
       (intent === '--list' && args.length !== 2)) {
-    throw new Error('Usage: node scripts/preview-dgi.mjs <08|09|10> <intent|--list> [all|owner|client|developer|executive|changelog] [complete|missing|stale|conflict]');
+    throw new Error('Usage: node scripts/preview-dgi.mjs <08|09|10|11> <intent|--list> [all|owner|client|developer|executive|changelog] [complete|missing|stale|conflict]');
   }
   const fixture = readFixture('fixtures/DGI-2026-0' + volume + '.json');
   if (fixture.synthetic !== true || fixture.volume !== 'DGI-V' + volume) throw new Error('This preview only accepts the bundled synthetic volume.');

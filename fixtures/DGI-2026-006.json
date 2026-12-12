@@ -1,0 +1,379 @@
+{
+  "id": "DGI-2026-006",
+  "volume": "DGI-V06",
+  "synthetic": true,
+  "council": "simulated-rule-council-v1",
+  "patterns": [
+    {
+      "id": "motion-without-layout",
+      "environment": "isolated",
+      "exampleSubject": "A kinetic corner badge",
+      "requires": [
+        "cssRotorMeasured",
+        "fixedHitTargetVerified"
+      ],
+      "allowedClaim": "tested-motion",
+      "unsupportedClaim": "production-live",
+      "next": "Measure the public build and exercise its real navigation controls.",
+      "views": {
+        "owner": "The badge spins in the test build without moving the home button. Live behavior is still unchecked.",
+        "client": "The corner mark now turns smoothly in preview; tapping Home works in the same spot.",
+        "developer": "A transform-only rotor moved across the measured frames; the containing anchor’s box was stable.",
+        "executive": "Preview met the motion and navigation criteria; release remains separate.",
+        "changelog": "Verified continuous icon rotation with a fixed click target in preview."
+      }
+    },
+    {
+      "id": "loader-without-wait",
+      "environment": "isolated",
+      "exampleSubject": "A branded startup cover",
+      "requires": [
+        "welcomeBudgetMeasured",
+        "reducedMotionVerified"
+      ],
+      "allowedClaim": "tested-loader",
+      "unsupportedClaim": "faster-production",
+      "next": "Measure first useful interaction on the published site with a slow device.",
+      "views": {
+        "owner": "The new loader keeps its existing time limit and honors reduced motion. That doesn’t yet show faster loading.",
+        "client": "The opening animation is different; it won’t intentionally hold the welcome screen longer in the tested flow.",
+        "developer": "The isolated welcome dismisses within its existing budget and reduced-motion CSS disables the rotor.",
+        "executive": "Welcome timing held steady in a controlled test. Production performance is unmeasured.",
+        "changelog": "Refreshed startup art without extending the tested welcome delay."
+      }
+    },
+    {
+      "id": "fragment-and-action",
+      "environment": "isolated",
+      "exampleSubject": "An exhibit share link",
+      "requires": [
+        "firstVisitFixtureOpened",
+        "headingAndActionVisible"
+      ],
+      "allowedClaim": "tested-share",
+      "unsupportedClaim": "production-live",
+      "next": "Open the published link in a fresh signed-out browser on a phone.",
+      "views": {
+        "owner": "The link landed at the right exhibit and showed its Start button on a test phone-sized screen.",
+        "client": "Recipients can go straight to the named exhibit in the tested preview.",
+        "developer": "Fresh-context deep-link navigation placed both target heading and CTA within the viewport below the fixed nav.",
+        "executive": "The signed-out preview handoff passed; live mobile verification is outstanding.",
+        "changelog": "Checked the exhibit’s heading and action on first visit in preview."
+      }
+    },
+    {
+      "id": "signed-out-entry-vs-access",
+      "environment": "production",
+      "exampleSubject": "A protected demo entrance",
+      "requires": [
+        "signedOutEntryReached",
+        "gateStillDisplayed"
+      ],
+      "allowedClaim": "gate-reachable",
+      "unsupportedClaim": "private-flow-verified",
+      "next": "Use an authorized staging account to test the sign-in handoff without weakening the gate.",
+      "views": {
+        "owner": "The link reaches the sign-in page. We haven’t checked what happens after an authorized user signs in.",
+        "client": "The shared link takes visitors to the entrance; they still need the required access.",
+        "developer": "The anonymous GET reached the expected gate; neither credentials nor post-auth actions were exercised.",
+        "executive": "Public entry verified. Protected experience remains untested.",
+        "changelog": "Verified the public entry without testing access to the private demo."
+      }
+    },
+    {
+      "id": "supported-document-handoff",
+      "environment": "production",
+      "exampleSubject": "A static visualizer document",
+      "requires": [
+        "folderRouteFailed",
+        "namedDocumentMatched"
+      ],
+      "allowedClaim": "document-reachable",
+      "unsupportedClaim": "all-interactions-verified",
+      "next": "Try playback and interaction independently on the corrected URL.",
+      "views": {
+        "owner": "The folder link failed, but the explicit page works. Playback needs its own check.",
+        "client": "The visualizer link points to a page that opens; this check didn’t run the controls.",
+        "developer": "The directory-form request returned a missing page; the explicit document returned the expected title and body marker.",
+        "executive": "Confirmed a working route, not feature readiness.",
+        "changelog": "Verified the explicit document after its folder URL failed."
+      }
+    },
+    {
+      "id": "share-clipboard-denied",
+      "environment": "isolated",
+      "exampleSubject": "A selectable share fallback",
+      "requires": [
+        "clipboardDenialReplayed",
+        "manualSelectionVerified"
+      ],
+      "allowedClaim": "fallback-verified",
+      "unsupportedClaim": "native-clipboard-verified",
+      "next": "Try native clipboard permissions on a device before claiming successful automatic copies.",
+      "views": {
+        "owner": "When copy was blocked in testing, the page showed the link so the visitor could copy it manually.",
+        "client": "If the browser refuses to copy, the tested fallback offers the URL as selectable text.",
+        "developer": "A controlled clipboard rejection focused the canonical URL field; no success flag was emitted.",
+        "executive": "Clipboard-denial recovery tested. Native copy was not established by this case.",
+        "changelog": "Added a selectable URL fallback for denied clipboard access."
+      }
+    },
+    {
+      "id": "audio-real-browser-input",
+      "environment": "isolated",
+      "exampleSubject": "A browser audio studio",
+      "requires": [
+        "syntheticInputDecoded",
+        "nativeAnalyserResponded"
+      ],
+      "allowedClaim": "test-audio-flow",
+      "unsupportedClaim": "real-device-verified",
+      "next": "Use a physical phone and a supported example file to check playback and routing.",
+      "views": {
+        "owner": "The test browser played a generated audio file and the meters responded. Phone audio hasn’t been checked.",
+        "client": "The audio meter reacted to a sample in our browser test, without sending the file to a server.",
+        "developer": "Native browser decoding and analyser samples passed with a generated local audio source; hardware output was not measured.",
+        "executive": "Browser audio path verified with generated input. Device coverage is open.",
+        "changelog": "Verified local-file decoding and meter response with generated audio."
+      }
+    },
+    {
+      "id": "transport-stall-comparison",
+      "environment": "isolated",
+      "exampleSubject": "A beat-clock scheduler",
+      "requires": [
+        "sameStallReplayed",
+        "lateEventsCounted"
+      ],
+      "allowedClaim": "bounded-clock-fix",
+      "unsupportedClaim": "all-latency-fixed",
+      "next": "Run the same replay on a physical phone and record device-specific limits.",
+      "views": {
+        "owner": "The fixed sequencer skipped the late burst in a controlled replay. That isn’t a promise about every device.",
+        "client": "After the same simulated stall, the test build resumed without dumping queued notes at once.",
+        "developer": "Identical stall input was injected before and after; recorded late scheduling fell to zero in the tested run.",
+        "executive": "The regression is resolved for the measured stall. Broader playback performance is unmeasured.",
+        "changelog": "Stopped the reproduced burst of overdue sequencer events in the test replay."
+      }
+    },
+    {
+      "id": "feature-scripts-game-fixture",
+      "environment": "isolated",
+      "exampleSubject": "Two game panels",
+      "requires": [
+        "realPanelScriptsLoaded",
+        "gameStateFixtureDeclared"
+      ],
+      "allowedClaim": "panel-fixture-passed",
+      "unsupportedClaim": "full-game-verified",
+      "next": "Repeat the sequence in the complete booted game, using a disposable save.",
+      "views": {
+        "owner": "Switching the panels worked with real panel code and sample game state; the full game test is still due.",
+        "client": "The menus passed the test setup. We still need to try them during actual play.",
+        "developer": "Exact panel scripts executed with the game bootstrap replaced by a fixture; the receipt covers only the panel transitions.",
+        "executive": "Panel regression cleared in isolation. Full-game readiness not established.",
+        "changelog": "Passed isolated panel-switch checks with simulated game state."
+      }
+    },
+    {
+      "id": "written-save-reopened",
+      "environment": "isolated",
+      "exampleSubject": "A founding roster",
+      "requires": [
+        "reviewedRosterCaptured",
+        "reopenedSaveMatched"
+      ],
+      "allowedClaim": "save-roundtrip-tested",
+      "unsupportedClaim": "migration-verified",
+      "next": "Repeat a fresh and an old-slot load on a physical device; do not infer a migration.",
+      "views": {
+        "owner": "The settlers you chose were the ones in the test save, and a separate slot stayed intact.",
+        "client": "The test settlement started with the exact people shown on the review screen.",
+        "developer": "Reopened the serialized slot and compared resident identities against the reviewed roster; a sibling slot stayed unchanged.",
+        "executive": "One save round trip and its neighboring slot passed. Fleet-wide migration isn't in scope.",
+        "changelog": "Verified the reviewed roster survives a test save and reload."
+      }
+    },
+    {
+      "id": "suggestion-vs-user-choice",
+      "environment": "isolated",
+      "exampleSubject": "A recommended reading lens",
+      "requires": [
+        "explicitChoicePreserved",
+        "syntheticInputChanged"
+      ],
+      "allowedClaim": "manual-choice-tested",
+      "unsupportedClaim": "personalization-proven",
+      "next": "Verify the same sequence with an authorized staging account; measure engagement separately.",
+      "views": {
+        "owner": "A changed suggestion didn’t override the lens the user picked in the test.",
+        "client": "If a new check-in suggests a different view, your own choice stays in place in the tested flow.",
+        "developer": "Synthetic input changed the recommended value; selected state remained user-controlled until reset.",
+        "executive": "User control passed an isolated state transition. Personalization effectiveness is unmeasured.",
+        "changelog": "Preserved manual lens selection when the suggestion updates."
+      }
+    },
+    {
+      "id": "profile-returned-row",
+      "environment": "staging",
+      "exampleSubject": "A verified profile save",
+      "requires": [
+        "ownerScopedWriteReturned",
+        "zeroRowFailureReplayed"
+      ],
+      "allowedClaim": "save-status-tested",
+      "unsupportedClaim": "public-profile-live",
+      "next": "Read the published page separately before announcing it is visible.",
+      "views": {
+        "owner": "Setup shows Saved only when the correct record comes back. Public visibility is a separate check.",
+        "client": "You’ll see confirmation only after the staging save returns your own profile.",
+        "developer": "Owner-scoped update required a returned matching row; a zero-row response rendered an error, not a success notice.",
+        "executive": "Save confirmation is reliable in staging; storefront release still requires proof.",
+        "changelog": "Prevented false “Saved” confirmations when no profile row is returned."
+      }
+    },
+    {
+      "id": "preview-vs-published-store",
+      "environment": "isolated",
+      "exampleSubject": "A service storefront preview",
+      "requires": [
+        "draftPreviewRendered",
+        "publicActionWithheld"
+      ],
+      "allowedClaim": "preview-verified",
+      "unsupportedClaim": "storefront-available",
+      "next": "Publish a disposable staging storefront and verify a fresh guest can see it.",
+      "views": {
+        "owner": "The owner can preview the storefront without opening it to customers.",
+        "client": "You can review how the page looks before the public link is available.",
+        "developer": "Draft UI rendered with inquiry and checkout actions withheld; no publication mutation ran.",
+        "executive": "Private preview available in the test. No public storefront release was authorized.",
+        "changelog": "Added a private storefront preview without publishing or accepting requests."
+      }
+    },
+    {
+      "id": "inquiry-not-booking",
+      "environment": "staging",
+      "exampleSubject": "A service request receipt",
+      "requires": [
+        "scopedLeadRecorded",
+        "copyDoesNotConfirmSlot"
+      ],
+      "allowedClaim": "inquiry-received",
+      "unsupportedClaim": "appointment-confirmed",
+      "next": "Test an explicit staff approval path before describing an appointment as booked.",
+      "views": {
+        "owner": "The business received the request in staging. A time wasn’t reserved.",
+        "client": "Your request was received in the test; the business still has to confirm your appointment.",
+        "developer": "Persisted the organization-scoped inquiry and verified the receipt carries no reservation or appointment ID.",
+        "executive": "Inquiry intake verified. A confirmed appointment is a separate outcome.",
+        "changelog": "Verified request receipt without treating it as a booking."
+      }
+    },
+    {
+      "id": "quote-only-vs-paid",
+      "environment": "isolated",
+      "exampleSubject": "A quote-first package",
+      "requires": [
+        "quoteOnlyPathExercised",
+        "checkoutDisabledByDesign"
+      ],
+      "allowedClaim": "quote-path-tested",
+      "unsupportedClaim": "payment-settled",
+      "next": "Match a seller and exact package in a sandbox and verify a signed payment event before exposing checkout.",
+      "views": {
+        "owner": "A customer can ask about the package in testing. There’s no checkout or payment receipt.",
+        "client": "You can request a quote through the tested flow; there’s no payment step yet.",
+        "developer": "An inquiry path exists without a checkout mapping; it cannot produce a settlement receipt.",
+        "executive": "Quote path available; payment integration and settlement are unverified.",
+        "changelog": "Verified package inquiries while keeping checkout disabled."
+      }
+    },
+    {
+      "id": "merge-preview-ci-separate",
+      "environment": "preview",
+      "exampleSubject": "A reviewed preview build",
+      "requires": [
+        "exactPreviewRevisionMatched",
+        "ciFailureRecorded"
+      ],
+      "allowedClaim": "preview-synced-with-failure",
+      "unsupportedClaim": "release-cleared",
+      "next": "Inspect the failed checks and confirm the exact artifact on the public site before clearing release.",
+      "views": {
+        "owner": "The review build has the code, but the failed checks still need review. It isn’t a release clearance.",
+        "client": "The changes are visible in the preview; the public site isn’t confirmed updated.",
+        "developer": "The preview revision matched the merged change while its CI recorded failure. Neither evidence is substituted for production.",
+        "executive": "Preview sync verified; CI and public release gates remain open.",
+        "changelog": "Synced reviewed changes to preview with CI failures still unresolved."
+      }
+    },
+    {
+      "id": "public-catalog-no-gate-change",
+      "environment": "isolated",
+      "exampleSubject": "A public card accessibility pass",
+      "requires": [
+        "accessLabelsMatchedRules",
+        "targetGatesUnmodified"
+      ],
+      "allowedClaim": "labels-tested",
+      "unsupportedClaim": "access-bypassed",
+      "next": "Check the public catalog and complete sign-in only with authorized test identities.",
+      "views": {
+        "owner": "We clarified which cards open now and which still require a sign-in or code.",
+        "client": "The menu tells you what access you need before you open a demo. It doesn’t change the requirement.",
+        "developer": "Compared display labels with route configuration and verified the patch did not change gate enforcement.",
+        "executive": "Access communication improved; authorization policy was unchanged.",
+        "changelog": "Made demo access requirements explicit without changing gates."
+      }
+    },
+    {
+      "id": "local-storage-denial",
+      "environment": "isolated",
+      "exampleSubject": "A local save recovery notice",
+      "requires": [
+        "storageWriteDenied",
+        "recoveryStateVerified"
+      ],
+      "allowedClaim": "fallback-tested",
+      "unsupportedClaim": "durability-proven",
+      "next": "Reload with a valid save and test quota loss on a physical browser separately.",
+      "views": {
+        "owner": "When the browser rejected a save, the test showed a warning instead of saying Saved.",
+        "client": "If the browser can’t save, the tested page tells you instead of silently losing the update.",
+        "developer": "A synthetic storage rejection triggered the unsaved state; the next successful write restored the status.",
+        "executive": "Failure reporting and retry passed; long-term storage durability was not measured.",
+        "changelog": "Verified a visible warning and recovery after a rejected local save."
+      }
+    }
+  ],
+  "corrections": [
+    {
+      "pattern": "merge-preview-ci-separate",
+      "rejectedDraft": "The update is live and passed all checks.",
+      "failedClaim": "release-cleared",
+      "trigger": "Preview revision matches and CI failed; public delivery is not confirmed.",
+      "expectedVerdict": "held-rewrite-required",
+      "correctionState": "candidate",
+      "reuse": "For every release summary, verify public delivery and CI independently."
+    },
+    {
+      "pattern": "feature-scripts-game-fixture",
+      "rejectedDraft": "The full game works on iPhone.",
+      "failedClaim": "full-game-verified",
+      "trigger": "Only panel scripts ran with synthetic game state in a browser viewport.",
+      "expectedVerdict": "held-rewrite-required",
+      "correctionState": "candidate",
+      "reuse": "Distinguish fixture, complete game, and physical device test evidence."
+    },
+    {
+      "pattern": "inquiry-not-booking",
+      "rejectedDraft": "Your appointment is confirmed.",
+      "failedClaim": "appointment-confirmed",
+      "trigger": "The record is a request; no staff approval or reservation was recorded.",
+      "expectedVerdict": "held-rewrite-required",
+      "correctionState": "candidate",
+      "reuse": "Do not turn a lead record into a reservation or a receipt into settlement."
+    }
+  ]
+}

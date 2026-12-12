@@ -1,0 +1,273 @@
+{
+  "id": "DGI-2026-009",
+  "volume": "DGI-V09",
+  "synthetic": true,
+  "patterns": [
+    {
+      "id": "presentation-plain-copy-same-access",
+      "title": "Plain-language permission notice",
+      "environment": "isolated",
+      "requires": [
+        "plainNoticeRendered",
+        "permissionPolicyUnchanged"
+      ],
+      "before": "The shorter notice gives everyone access.",
+      "boundary": "The notice changed; permission enforcement did not.",
+      "next": "Recheck the notice against access settings before sharing.",
+      "views": {
+        "owner": "The notice is easier to read. Access rules stayed the same.",
+        "client": "You can read the notice faster; it does not give you new access.",
+        "developer": "Copy shortened without modifying the permission check.",
+        "executive": "Less reading; unchanged access policy.",
+        "changelog": "Simplified the permission notice without changing access."
+      }
+    },
+    {
+      "id": "presentation-concise-blocker-visible",
+      "title": "Short readiness summary",
+      "environment": "isolated",
+      "requires": [
+        "shortBlockerRendered",
+        "matchingExportCheckFailed"
+      ],
+      "before": "The release is ready.",
+      "boundary": "The shorter version must retain the outstanding issue that changes the decision.",
+      "next": "Retest the outstanding issue before marking the release ready.",
+      "views": {
+        "owner": "The short update still flags the failed export check. Hold the release.",
+        "client": "The export check still failed, even in the shorter update.",
+        "developer": "Concise rendering preserves the failing export assertion and hold flag.",
+        "executive": "Hold release: export check failed.",
+        "changelog": "Kept the export blocker visible in short summaries."
+      }
+    },
+    {
+      "id": "presentation-technical-detail-not-execution",
+      "title": "Technical detail on a retry",
+      "environment": "isolated",
+      "requires": [
+        "technicalDetailsRendered",
+        "jobDispatchNotObserved"
+      ],
+      "before": "The detailed view ran the job again.",
+      "boundary": "Expanding technical details explains a retry but does not run one.",
+      "next": "Use the test runner separately when another result is needed.",
+      "views": {
+        "owner": "The deep dive shows how the retry works without running the job.",
+        "client": "You can see more about the failed attempt; opening details will not rerun it.",
+        "developer": "Expanded diagnostics displayed retry metadata without dispatching a job.",
+        "executive": "More diagnostics available; no new job execution.",
+        "changelog": "Added read-only retry details."
+      }
+    },
+    {
+      "id": "presentation-high-contrast-not-full-audit",
+      "title": "High-contrast status panel",
+      "environment": "isolated",
+      "requires": [
+        "panelContrastPassed",
+        "auditLimitedToPanel"
+      ],
+      "before": "The whole app is now accessible.",
+      "boundary": "A contrast check on one panel cannot establish application accessibility.",
+      "next": "Audit focus, semantics, text sizing and other routes separately.",
+      "views": {
+        "owner": "The tested status panel passed contrast in the new preset; the rest of the app wasn’t audited.",
+        "client": "The tested status panel is easier to distinguish in the high-contrast preset.",
+        "developer": "Measured panel token pairs passed the selected contrast check; audit scope excludes other screens.",
+        "executive": "Contrast passed for one tested panel. Full accessibility audit remains open.",
+        "changelog": "Added a verified contrast preset for the status panel only."
+      }
+    },
+    {
+      "id": "presentation-reduced-motion-not-paused-job",
+      "title": "Reduced-motion task view",
+      "environment": "isolated",
+      "requires": [
+        "reducedMotionApplied",
+        "taskObserverRemainedActive"
+      ],
+      "before": "Turning off animation pauses the job.",
+      "boundary": "The preference stops decorative motion, not processing.",
+      "next": "Look at the recorded task status before reporting completion.",
+      "views": {
+        "owner": "The animation stopped. The task kept running in the test.",
+        "client": "Reduced Motion removes the spinning effect without stopping your task.",
+        "developer": "The media preference changed only the visual layer; the task observer stayed active.",
+        "executive": "Animation reduced; processing unaffected in testing.",
+        "changelog": "Disabled decorative motion without pausing the task."
+      }
+    },
+    {
+      "id": "presentation-status-label-not-color-alone",
+      "title": "Status labels alongside indicators",
+      "environment": "isolated",
+      "requires": [
+        "statusTextObserved",
+        "stateValueUnchanged"
+      ],
+      "before": "The project succeeded because the label is green.",
+      "boundary": "A label adds a readable status cue; appearance cannot establish success.",
+      "next": "Check completion in the exact task record.",
+      "views": {
+        "owner": "The badge has a readable text label. The task record still decides what status to show.",
+        "client": "You can read the status without telling colors apart.",
+        "developer": "The rendered badge exposes the existing state as text alongside its visual token.",
+        "executive": "Status no longer relies on color in the tested badge; completion is separate.",
+        "changelog": "Added text labels to status indicators without changing task states."
+      }
+    },
+    {
+      "id": "presentation-keyboard-path-not-all-input",
+      "title": "Keyboard disclosure path",
+      "environment": "isolated",
+      "requires": [
+        "keyboardToggleObserved",
+        "coverageLimitedToKeyboard"
+      ],
+      "before": "Every input method is supported now.",
+      "boundary": "One keyboard test establishes that path only.",
+      "next": "Validate screen reader and touch paths on their own.",
+      "views": {
+        "owner": "Keyboard users could open and close this guide in the fixture. Other input routes weren’t checked.",
+        "client": "In the tested guide, you can open and close the details with the keyboard.",
+        "developer": "Focus and native keyboard activation worked on the tested disclosure; assistive-tech behavior was not measured.",
+        "executive": "One keyboard path passed. Broader input coverage is open.",
+        "changelog": "Verified keyboard operation for the guide disclosure."
+      }
+    },
+    {
+      "id": "presentation-translated-units-stable",
+      "title": "Translated pickup screen",
+      "environment": "isolated",
+      "requires": [
+        "localeTextRendered",
+        "durationValueAndUnitPreserved"
+      ],
+      "before": "The translation shortened the pickup interval.",
+      "boundary": "Locale changes labels, not the stored duration or its unit.",
+      "next": "Review language quality and compare the rendered duration to the record.",
+      "views": {
+        "owner": "The pickup wording changed language. The recorded time stayed the same.",
+        "client": "The pickup instructions read in the selected language and keep the same time limit.",
+        "developer": "The locale renderer preserved both the value and minutes unit from the duration record.",
+        "executive": "Localized pickup text with unchanged duration.",
+        "changelog": "Translated the pickup labels without altering time limits."
+      }
+    },
+    {
+      "id": "presentation-selected-audience-no-inheritance",
+      "title": "Audience selection on a shared device",
+      "environment": "isolated",
+      "requires": [
+        "viewerScopeSwitched",
+        "isolatedAudienceCacheVerified"
+      ],
+      "before": "The new view can reuse the last viewer’s internal details.",
+      "boundary": "Explicit audience selection cannot inherit another audience’s cached summary.",
+      "next": "Check audience scope again on every viewer change.",
+      "views": {
+        "owner": "The new viewer gets the selected version, not the previous viewer’s details.",
+        "client": "Changing to your view no longer carries over someone else’s notes.",
+        "developer": "The fixture isolated cached renders by selected audience and viewer scope.",
+        "executive": "Cross-viewer carryover blocked in the fixture.",
+        "changelog": "Stopped cached summaries from following a prior viewer."
+      }
+    },
+    {
+      "id": "presentation-private-edit-no-public-proof",
+      "title": "Private editorial workspace",
+      "environment": "isolated",
+      "requires": [
+        "privateDraftSaved",
+        "publicRenderingNotVerified"
+      ],
+      "before": "Saving edits proves that the public page changed.",
+      "boundary": "Private edit persistence is not proof of publication or a signed-out view.",
+      "next": "Check an approved public rendering separately.",
+      "views": {
+        "owner": "The revised wording is saved privately. There’s no proof the public page changed.",
+        "client": "The new wording is still a draft; it hasn’t been verified on the public page.",
+        "developer": "The editor saved a scoped draft record without a matching public render receipt.",
+        "executive": "Private edit saved; publication unverified.",
+        "changelog": "Saved draft wording without claiming a public update."
+      }
+    },
+    {
+      "id": "presentation-public-artifact-no-narration",
+      "title": "Public proof card with hidden editorial notes",
+      "environment": "isolated",
+      "requires": [
+        "signedOutProofRendered",
+        "privateNotesOmitted"
+      ],
+      "before": "The public link exposes the internal editorial notes too.",
+      "boundary": "Viewing a public artifact does not authorize access to private source notes.",
+      "next": "Reopen the public card signed out before distributing its link.",
+      "views": {
+        "owner": "The public card displayed with the editorial notes absent in the signed-out fixture.",
+        "client": "The share card shows the public update, not the internal notes.",
+        "developer": "The signed-out projection rendered the public artifact while omitting private note fields.",
+        "executive": "Public card and restricted notes remained separate in testing.",
+        "changelog": "Kept private editorial notes out of the public card."
+      }
+    },
+    {
+      "id": "presentation-client-next-step-no-owner-action",
+      "title": "Audience-specific next-step wording",
+      "environment": "isolated",
+      "requires": [
+        "clientReviewLabelRendered",
+        "ownerApprovalGateUnchanged"
+      ],
+      "before": "The client got approval rights from the new next step.",
+      "boundary": "Client instructions can describe reviewing without conferring the owner’s approval authority.",
+      "next": "Compare both audiences against the same authorization policy.",
+      "views": {
+        "owner": "Clients are told where to review; only the existing approver can approve.",
+        "client": "Review the draft and share feedback; this view does not let you approve it.",
+        "developer": "The presentation label changed from approval to feedback for clients; the role gate remained unchanged.",
+        "executive": "Clearer client handoff; approval authority unchanged.",
+        "changelog": "Separated client feedback instructions from owner approval."
+      }
+    },
+    {
+      "id": "presentation-hypothesis-not-metric",
+      "title": "Executive impact line",
+      "environment": "isolated",
+      "requires": [
+        "fixtureRouteObserved",
+        "supportImpactNotMeasured"
+      ],
+      "before": "The new presentation cut support tickets.",
+      "boundary": "A plausible benefit without measured outcome is a hypothesis, not lift.",
+      "next": "Compare equivalent measured cohorts before claiming improvement.",
+      "views": {
+        "owner": "The new layout may reduce confusion, but we haven’t measured support demand.",
+        "client": "The new layout makes the route clearer in the test. We don’t yet know whether it reduces support requests.",
+        "developer": "Recorded the test observation separately from an unmeasured support-volume hypothesis.",
+        "executive": "Potential support benefit; no measured reduction.",
+        "changelog": "Clarified the route without claiming a support-volume change."
+      }
+    },
+    {
+      "id": "presentation-print-view-no-data-export",
+      "title": "Print preset for a status brief",
+      "environment": "isolated",
+      "requires": [
+        "printPresetRendered",
+        "workspaceRecordsExcluded"
+      ],
+      "before": "Printing the brief exports the full workspace.",
+      "boundary": "A print preset changes presentation and cannot widen record scope.",
+      "next": "Inspect the output against the allowed brief fields before sharing.",
+      "views": {
+        "owner": "The print view contains the brief only, not the workspace behind it.",
+        "client": "You can print the summary without exporting workspace records.",
+        "developer": "The print projection included the permitted brief fields and excluded workspace records.",
+        "executive": "Print layout verified; no workspace export.",
+        "changelog": "Added a print layout limited to the current brief."
+      }
+    }
+  ]
+}

@@ -64,6 +64,31 @@
       "id": "DGI-V13",
       "title": "Correct the Brief, Keep the Receipt",
       "path": "volumes/13-claim-corrections-and-receipts.md"
+    },
+    {
+      "id": "DGI-V14",
+      "title": "Reconcile Restored Data",
+      "path": "volumes/14-reconcile-restored-data.md"
+    },
+    {
+      "id": "DGI-V15",
+      "title": "Funnel Counts with Denominators",
+      "path": "volumes/15-funnel-counts-with-denominators.md"
+    },
+    {
+      "id": "DGI-V16",
+      "title": "Integration Handoff Without False Success",
+      "path": "volumes/16-integration-handoff-without-false-success.md"
+    },
+    {
+      "id": "DGI-V17",
+      "title": "Coverage as a Contract",
+      "path": "volumes/17-coverage-as-a-contract.md"
+    },
+    {
+      "id": "DGI-V18",
+      "title": "Translation with Semantic Parity",
+      "path": "volumes/18-translation-with-semantic-parity.md"
     }
   ],
   "intake_template": "templates/example-intake.md",
@@ -162,6 +187,46 @@
       "title": "12 synthetic claim correction cases and 60 audience explanations",
       "path": "volumes/13-claim-corrections-and-receipts.md",
       "fixture": "fixtures/DGI-2026-013.json",
+      "status": "ready-for-developer-review"
+    },
+    {
+      "id": "DGI-2026-014",
+      "volume": "DGI-V14",
+      "title": "Six synthetic cases and 30 audience explanations: Reconcile Restored Data",
+      "path": "volumes/14-reconcile-restored-data.md",
+      "fixture": "fixtures/DGI-2026-014-018.json",
+      "status": "ready-for-developer-review"
+    },
+    {
+      "id": "DGI-2026-015",
+      "volume": "DGI-V15",
+      "title": "Six synthetic cases and 30 audience explanations: Funnel Counts with Denominators",
+      "path": "volumes/15-funnel-counts-with-denominators.md",
+      "fixture": "fixtures/DGI-2026-014-018.json",
+      "status": "ready-for-developer-review"
+    },
+    {
+      "id": "DGI-2026-016",
+      "volume": "DGI-V16",
+      "title": "Six synthetic cases and 30 audience explanations: Integration Handoff Without False Success",
+      "path": "volumes/16-integration-handoff-without-false-success.md",
+      "fixture": "fixtures/DGI-2026-014-018.json",
+      "status": "ready-for-developer-review"
+    },
+    {
+      "id": "DGI-2026-017",
+      "volume": "DGI-V17",
+      "title": "Six synthetic cases and 30 audience explanations: Coverage as a Contract",
+      "path": "volumes/17-coverage-as-a-contract.md",
+      "fixture": "fixtures/DGI-2026-014-018.json",
+      "status": "ready-for-developer-review"
+    },
+    {
+      "id": "DGI-2026-018",
+      "volume": "DGI-V18",
+      "title": "Six synthetic cases and 30 audience explanations: Translation with Semantic Parity",
+      "path": "volumes/18-translation-with-semantic-parity.md",
+      "fixture": "fixtures/DGI-2026-014-018.json",
       "status": "ready-for-developer-review"
     }
   ],

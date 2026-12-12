@@ -14,6 +14,11 @@ Public developer handoff from DV Tech for adaptive explanations in DevSync / Dev
 - [Volume 11: Adaptive Council Learning](volumes/11-adaptive-council-learning.md)
 - [Volume 12: One Release, Many Repos](volumes/12-one-release-many-repos.md)
 - [Volume 13: Correct the Brief, Keep the Receipt](volumes/13-claim-corrections-and-receipts.md)
+- [Volume 14: Reconcile Restored Data](volumes/14-reconcile-restored-data.md)
+- [Volume 15: Funnel Counts with Denominators](volumes/15-funnel-counts-with-denominators.md)
+- [Volume 16: Integration Handoff Without False Success](volumes/16-integration-handoff-without-false-success.md)
+- [Volume 17: Coverage as a Contract](volumes/17-coverage-as-a-contract.md)
+- [Volume 18: Translation with Semantic Parity](volumes/18-translation-with-semantic-parity.md)
 - [DGI 08–10 practical guide and offline preview](volumes/DGI-08-10-Practical-Guide.md)
 - [Concept paper: GitHub-native deterministic council](council/github-native-deterministic-council.md)
 - [Example intake template](templates/example-intake.md)
@@ -29,6 +34,8 @@ For Volume 11 run `node --test tests/check-dgi-2026-011.mjs tests/check-dgi-2026
 For Volume 12 run `node --test tests/check-dgi-2026-012.mjs`. `node scripts/preview-release-brief.mjs --list` lists release cases.
 
 For Volume 13 run `node --test tests/check-dgi-2026-013.mjs` to check the correction projection and fixture library.
+
+For Volumes 14–18 run `node --test tests/check-dgi-2026-014-018.mjs` to check the five scoped gates and libraries.
 
 This snapshot contains no private repository history, recordings, screenshots, client data, or production logs. Use synthetic examples in public issues and pull requests.
 

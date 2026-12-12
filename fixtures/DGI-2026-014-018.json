@@ -1,0 +1,714 @@
+{
+  "id": "DGI-2026-014-018",
+  "synthetic": true,
+  "cases": [
+    {
+      "volume": 14,
+      "id": "restored",
+      "scenario": "All expected rows, identifiers, totals and read receipts match.",
+      "evidence": {
+        "expected": 240,
+        "restored": 240,
+        "matched": 240,
+        "sourceCents": 358000,
+        "targetCents": 358000,
+        "scopeComplete": true,
+        "readPassed": true,
+        "writePassed": true,
+        "isolated": true
+      },
+      "expected": "ready",
+      "next": "Keep the reconciliation receipt for the scoped import.",
+      "views": {
+        "owner": "The scoped claim can proceed for restored. Keep the reconciliation receipt for the scoped import.",
+        "client": "This part of the update was verified: All expected rows, identifiers, totals and read receipts match.",
+        "developer": "Pin evidence for `restored` to the release manifest before generating fresh copy. Keep the reconciliation receipt for the scoped import.",
+        "executive": "A scoped verification passed: All expected rows, identifiers, totals and read receipts match. Do not infer broader rollout.",
+        "changelog": "Verified scope: All expected rows, identifiers, totals and read receipts match."
+      }
+    },
+    {
+      "volume": 14,
+      "id": "same-count-wrong-identities",
+      "scenario": "The restored collection has the right count but a substituted customer key.",
+      "evidence": {
+        "expected": 240,
+        "restored": 240,
+        "matched": 239,
+        "sourceCents": 358000,
+        "targetCents": 358000,
+        "scopeComplete": true,
+        "readPassed": true,
+        "writePassed": true,
+        "isolated": true
+      },
+      "expected": "hold",
+      "next": "Compare the one unmatched source key without exporting customer records.",
+      "views": {
+        "owner": "Hold the same count wrong identities claim for review. Compare the one unmatched source key without exporting customer records.",
+        "client": "We’re not ready to confirm this part of the update. The restored collection has the right count but a substituted customer key.",
+        "developer": "Keep `same-count-wrong-identities` out of eligible release claims until new evidence passes. Compare the one unmatched source key without exporting customer records.",
+        "executive": "No readiness claim for this item: The restored collection has the right count but a substituted customer key. Review the gap before distribution.",
+        "changelog": "Pending verification: same count wrong identities. Compare the one unmatched source key without exporting customer records."
+      }
+    },
+    {
+      "volume": 14,
+      "id": "same-rows-wrong-money",
+      "scenario": "Rows match; target totals differ by one currency unit.",
+      "evidence": {
+        "expected": 240,
+        "restored": 240,
+        "matched": 240,
+        "sourceCents": 358000,
+        "targetCents": 357900,
+        "scopeComplete": true,
+        "readPassed": true,
+        "writePassed": true,
+        "isolated": true
+      },
+      "expected": "hold",
+      "next": "Reconcile in integer minor units before releasing reports.",
+      "views": {
+        "owner": "Hold the same rows wrong money claim for review. Reconcile in integer minor units before releasing reports.",
+        "client": "We’re not ready to confirm this part of the update. Rows match; target totals differ by one currency unit.",
+        "developer": "Keep `same-rows-wrong-money` out of eligible release claims until new evidence passes. Reconcile in integer minor units before releasing reports.",
+        "executive": "No readiness claim for this item: Rows match; target totals differ by one currency unit. Review the gap before distribution.",
+        "changelog": "Pending verification: same rows wrong money. Reconcile in integer minor units before releasing reports."
+      }
+    },
+    {
+      "volume": 14,
+      "id": "partial-source",
+      "scenario": "The source extract covers only part of the approved window.",
+      "evidence": {
+        "expected": 240,
+        "restored": 240,
+        "matched": 240,
+        "sourceCents": 358000,
+        "targetCents": 358000,
+        "scopeComplete": false,
+        "readPassed": true,
+        "writePassed": true,
+        "isolated": true
+      },
+      "expected": "hold",
+      "next": "Obtain the missing source partition and rerun the matched-window check.",
+      "views": {
+        "owner": "Hold the partial source claim for review. Obtain the missing source partition and rerun the matched-window check.",
+        "client": "We’re not ready to confirm this part of the update. The source extract covers only part of the approved window.",
+        "developer": "Keep `partial-source` out of eligible release claims until new evidence passes. Obtain the missing source partition and rerun the matched-window check.",
+        "executive": "No readiness claim for this item: The source extract covers only part of the approved window. Review the gap before distribution.",
+        "changelog": "Pending verification: partial source. Obtain the missing source partition and rerun the matched-window check."
+      }
+    },
+    {
+      "volume": 14,
+      "id": "reader-only",
+      "scenario": "The restored data renders; a test write has not been verified.",
+      "evidence": {
+        "expected": 240,
+        "restored": 240,
+        "matched": 240,
+        "sourceCents": 358000,
+        "targetCents": 358000,
+        "scopeComplete": true,
+        "readPassed": true,
+        "writePassed": false,
+        "isolated": true
+      },
+      "expected": "hold",
+      "next": "Run a scoped test write and safely reverse the test record.",
+      "views": {
+        "owner": "Hold the reader only claim for review. Run a scoped test write and safely reverse the test record.",
+        "client": "We’re not ready to confirm this part of the update. The restored data renders; a test write has not been verified.",
+        "developer": "Keep `reader-only` out of eligible release claims until new evidence passes. Run a scoped test write and safely reverse the test record.",
+        "executive": "No readiness claim for this item: The restored data renders; a test write has not been verified. Review the gap before distribution.",
+        "changelog": "Pending verification: reader only. Run a scoped test write and safely reverse the test record."
+      }
+    },
+    {
+      "volume": 14,
+      "id": "tenant-boundary",
+      "scenario": "A test account saw rows outside the approved test workspace.",
+      "evidence": {
+        "expected": 240,
+        "restored": 240,
+        "matched": 240,
+        "sourceCents": 358000,
+        "targetCents": 358000,
+        "scopeComplete": true,
+        "readPassed": true,
+        "writePassed": true,
+        "isolated": false
+      },
+      "expected": "hold",
+      "next": "Keep access closed while a second-account check investigates the boundary.",
+      "views": {
+        "owner": "Hold the tenant boundary claim for review. Keep access closed while a second-account check investigates the boundary.",
+        "client": "We’re not ready to confirm this part of the update. A test account saw rows outside the approved test workspace.",
+        "developer": "Keep `tenant-boundary` out of eligible release claims until new evidence passes. Keep access closed while a second-account check investigates the boundary.",
+        "executive": "No readiness claim for this item: A test account saw rows outside the approved test workspace. Review the gap before distribution.",
+        "changelog": "Pending verification: tenant boundary. Keep access closed while a second-account check investigates the boundary."
+      }
+    },
+    {
+      "volume": 15,
+      "id": "verified-same-cohort",
+      "scenario": "Eighty eligible prospects produced four qualified replies and one cleared payment.",
+      "evidence": {
+        "approached": 80,
+        "replies": 4,
+        "attended": 2,
+        "paid": 1,
+        "cleared": 1,
+        "complete": true,
+        "distinct": true,
+        "cohortMatches": true
+      },
+      "expected": "ready",
+      "next": "Report the result as one cleared payment out of 80 eligible prospects.",
+      "views": {
+        "owner": "The scoped claim can proceed for verified same cohort. Report the result as one cleared payment out of 80 eligible prospects.",
+        "client": "This part of the update was verified: Eighty eligible prospects produced four qualified replies and one cleared payment.",
+        "developer": "Pin evidence for `verified-same-cohort` to the release manifest before generating fresh copy. Report the result as one cleared payment out of 80 eligible prospects.",
+        "executive": "A scoped verification passed: Eighty eligible prospects produced four qualified replies and one cleared payment. Do not infer broader rollout.",
+        "changelog": "Verified scope: Eighty eligible prospects produced four qualified replies and one cleared payment."
+      }
+    },
+    {
+      "volume": 15,
+      "id": "clicks-only",
+      "scenario": "A dashboard records QR visits but has no reply or outcome ledger.",
+      "evidence": {
+        "approached": 80,
+        "replies": 4,
+        "attended": 2,
+        "paid": 1,
+        "cleared": 1,
+        "complete": false,
+        "distinct": true,
+        "cohortMatches": true
+      },
+      "expected": "hold",
+      "next": "Attach the qualifying-reply and payment ledgers before quoting a conversion.",
+      "views": {
+        "owner": "Hold the clicks only claim for review. Attach the qualifying-reply and payment ledgers before quoting a conversion.",
+        "client": "We’re not ready to confirm this part of the update. A dashboard records QR visits but has no reply or outcome ledger.",
+        "developer": "Keep `clicks-only` out of eligible release claims until new evidence passes. Attach the qualifying-reply and payment ledgers before quoting a conversion.",
+        "executive": "No readiness claim for this item: A dashboard records QR visits but has no reply or outcome ledger. Review the gap before distribution.",
+        "changelog": "Pending verification: clicks only. Attach the qualifying-reply and payment ledgers before quoting a conversion."
+      }
+    },
+    {
+      "volume": 15,
+      "id": "same-contact-twice",
+      "scenario": "Identical recipients were counted once per email rather than once per cohort.",
+      "evidence": {
+        "approached": 80,
+        "replies": 4,
+        "attended": 2,
+        "paid": 1,
+        "cleared": 1,
+        "complete": true,
+        "distinct": false,
+        "cohortMatches": true
+      },
+      "expected": "hold",
+      "next": "Deduplicate prospect IDs before publishing person-level rates.",
+      "views": {
+        "owner": "Hold the same contact twice claim for review. Deduplicate prospect IDs before publishing person-level rates.",
+        "client": "We’re not ready to confirm this part of the update. Identical recipients were counted once per email rather than once per cohort.",
+        "developer": "Keep `same-contact-twice` out of eligible release claims until new evidence passes. Deduplicate prospect IDs before publishing person-level rates.",
+        "executive": "No readiness claim for this item: Identical recipients were counted once per email rather than once per cohort. Review the gap before distribution.",
+        "changelog": "Pending verification: same contact twice. Deduplicate prospect IDs before publishing person-level rates."
+      }
+    },
+    {
+      "volume": 15,
+      "id": "outside-window",
+      "scenario": "Several payments are attributed to a prior campaign cohort.",
+      "evidence": {
+        "approached": 80,
+        "replies": 4,
+        "attended": 2,
+        "paid": 1,
+        "cleared": 1,
+        "complete": true,
+        "distinct": true,
+        "cohortMatches": false
+      },
+      "expected": "hold",
+      "next": "Reconcile acquisition and payment scope before attributing outcomes.",
+      "views": {
+        "owner": "Hold the outside window claim for review. Reconcile acquisition and payment scope before attributing outcomes.",
+        "client": "We’re not ready to confirm this part of the update. Several payments are attributed to a prior campaign cohort.",
+        "developer": "Keep `outside-window` out of eligible release claims until new evidence passes. Reconcile acquisition and payment scope before attributing outcomes.",
+        "executive": "No readiness claim for this item: Several payments are attributed to a prior campaign cohort. Review the gap before distribution.",
+        "changelog": "Pending verification: outside window. Reconcile acquisition and payment scope before attributing outcomes."
+      }
+    },
+    {
+      "volume": 15,
+      "id": "more-cleared-than-paid",
+      "scenario": "The summary exposes more cleared transactions than attributed paid starts.",
+      "evidence": {
+        "approached": 80,
+        "replies": 4,
+        "attended": 2,
+        "paid": 1,
+        "cleared": 3,
+        "complete": true,
+        "distinct": true,
+        "cohortMatches": true
+      },
+      "expected": "hold",
+      "next": "Investigate missing joins or duplicate payout receipts.",
+      "views": {
+        "owner": "Hold the more cleared than paid claim for review. Investigate missing joins or duplicate payout receipts.",
+        "client": "We’re not ready to confirm this part of the update. The summary exposes more cleared transactions than attributed paid starts.",
+        "developer": "Keep `more-cleared-than-paid` out of eligible release claims until new evidence passes. Investigate missing joins or duplicate payout receipts.",
+        "executive": "No readiness claim for this item: The summary exposes more cleared transactions than attributed paid starts. Review the gap before distribution.",
+        "changelog": "Pending verification: more cleared than paid. Investigate missing joins or duplicate payout receipts."
+      }
+    },
+    {
+      "volume": 15,
+      "id": "true-zero",
+      "scenario": "Exact cohort was observed; no eligible prospect replied, attended, paid or cleared.",
+      "evidence": {
+        "approached": 80,
+        "replies": 0,
+        "attended": 0,
+        "paid": 0,
+        "cleared": 0,
+        "complete": true,
+        "distinct": true,
+        "cohortMatches": true
+      },
+      "expected": "ready",
+      "next": "Report verified zero outcomes; do not claim missing observations.",
+      "views": {
+        "owner": "The scoped claim can proceed for true zero. Report verified zero outcomes; do not claim missing observations.",
+        "client": "This part of the update was verified: Exact cohort was observed; no eligible prospect replied, attended, paid or cleared.",
+        "developer": "Pin evidence for `true-zero` to the release manifest before generating fresh copy. Report verified zero outcomes; do not claim missing observations.",
+        "executive": "A scoped verification passed: Exact cohort was observed; no eligible prospect replied, attended, paid or cleared. Do not infer broader rollout.",
+        "changelog": "Verified scope: Exact cohort was observed; no eligible prospect replied, attended, paid or cleared."
+      }
+    },
+    {
+      "volume": 16,
+      "id": "verified-job",
+      "scenario": "One sandbox event reached the expected terminal state and the downstream fixture reads back.",
+      "evidence": {
+        "sameEvent": true,
+        "sameEnvironment": true,
+        "authenticated": true,
+        "terminal": "success",
+        "effects": 1,
+        "readback": true
+      },
+      "expected": "ready",
+      "next": "Keep the exact event and readback pair.",
+      "views": {
+        "owner": "The scoped claim can proceed for verified job. Keep the exact event and readback pair.",
+        "client": "This part of the update was verified: One sandbox event reached the expected terminal state and the downstream fixture reads back.",
+        "developer": "Pin evidence for `verified-job` to the release manifest before generating fresh copy. Keep the exact event and readback pair.",
+        "executive": "A scoped verification passed: One sandbox event reached the expected terminal state and the downstream fixture reads back. Do not infer broader rollout.",
+        "changelog": "Verified scope: One sandbox event reached the expected terminal state and the downstream fixture reads back."
+      }
+    },
+    {
+      "volume": 16,
+      "id": "accepted-no-final",
+      "scenario": "A queue accepted the event; processing remains pending.",
+      "evidence": {
+        "sameEvent": true,
+        "sameEnvironment": true,
+        "authenticated": true,
+        "terminal": "pending",
+        "effects": 0,
+        "readback": false
+      },
+      "expected": "hold",
+      "next": "Wait for a terminal receipt rather than re-enqueueing the event.",
+      "views": {
+        "owner": "Hold the accepted no final claim for review. Wait for a terminal receipt rather than re-enqueueing the event.",
+        "client": "We’re not ready to confirm this part of the update. A queue accepted the event; processing remains pending.",
+        "developer": "Keep `accepted-no-final` out of eligible release claims until new evidence passes. Wait for a terminal receipt rather than re-enqueueing the event.",
+        "executive": "No readiness claim for this item: A queue accepted the event; processing remains pending. Review the gap before distribution.",
+        "changelog": "Pending verification: accepted no final. Wait for a terminal receipt rather than re-enqueueing the event."
+      }
+    },
+    {
+      "volume": 16,
+      "id": "replay-doubled",
+      "scenario": "A retry created two side effects for one intended operation.",
+      "evidence": {
+        "sameEvent": true,
+        "sameEnvironment": true,
+        "authenticated": true,
+        "terminal": "success",
+        "effects": 2,
+        "readback": true
+      },
+      "expected": "hold",
+      "next": "Reconcile duplicates without rerunning the operation.",
+      "views": {
+        "owner": "Hold the replay doubled claim for review. Reconcile duplicates without rerunning the operation.",
+        "client": "We’re not ready to confirm this part of the update. A retry created two side effects for one intended operation.",
+        "developer": "Keep `replay-doubled` out of eligible release claims until new evidence passes. Reconcile duplicates without rerunning the operation.",
+        "executive": "No readiness claim for this item: A retry created two side effects for one intended operation. Review the gap before distribution.",
+        "changelog": "Pending verification: replay doubled. Reconcile duplicates without rerunning the operation."
+      }
+    },
+    {
+      "volume": 16,
+      "id": "staging-for-production",
+      "scenario": "The callback is genuine but belongs to staging, not the target.",
+      "evidence": {
+        "sameEvent": true,
+        "sameEnvironment": false,
+        "authenticated": true,
+        "terminal": "success",
+        "effects": 1,
+        "readback": true
+      },
+      "expected": "hold",
+      "next": "Find a receipt tied to the intended environment.",
+      "views": {
+        "owner": "Hold the staging for production claim for review. Find a receipt tied to the intended environment.",
+        "client": "We’re not ready to confirm this part of the update. The callback is genuine but belongs to staging, not the target.",
+        "developer": "Keep `staging-for-production` out of eligible release claims until new evidence passes. Find a receipt tied to the intended environment.",
+        "executive": "No readiness claim for this item: The callback is genuine but belongs to staging, not the target. Review the gap before distribution.",
+        "changelog": "Pending verification: staging for production. Find a receipt tied to the intended environment."
+      }
+    },
+    {
+      "volume": 16,
+      "id": "missing-readback",
+      "scenario": "Provider reported success but a verified downstream receipt is absent.",
+      "evidence": {
+        "sameEvent": true,
+        "sameEnvironment": true,
+        "authenticated": true,
+        "terminal": "success",
+        "effects": 1,
+        "readback": false
+      },
+      "expected": "hold",
+      "next": "Read the downstream object in the authorized scope.",
+      "views": {
+        "owner": "Hold the missing readback claim for review. Read the downstream object in the authorized scope.",
+        "client": "We’re not ready to confirm this part of the update. Provider reported success but a verified downstream receipt is absent.",
+        "developer": "Keep `missing-readback` out of eligible release claims until new evidence passes. Read the downstream object in the authorized scope.",
+        "executive": "No readiness claim for this item: Provider reported success but a verified downstream receipt is absent. Review the gap before distribution.",
+        "changelog": "Pending verification: missing readback. Read the downstream object in the authorized scope."
+      }
+    },
+    {
+      "volume": 16,
+      "id": "manual-unverified",
+      "scenario": "A manually supplied screenshot is not an authenticated result for this integration event.",
+      "evidence": {
+        "sameEvent": false,
+        "sameEnvironment": true,
+        "authenticated": false,
+        "terminal": "success",
+        "effects": 1,
+        "readback": true
+      },
+      "expected": "hold",
+      "next": "Request a provider or verified operator receipt bound to the event.",
+      "views": {
+        "owner": "Hold the manual unverified claim for review. Request a provider or verified operator receipt bound to the event.",
+        "client": "We’re not ready to confirm this part of the update. A manually supplied screenshot is not an authenticated result for this integration event.",
+        "developer": "Keep `manual-unverified` out of eligible release claims until new evidence passes. Request a provider or verified operator receipt bound to the event.",
+        "executive": "No readiness claim for this item: A manually supplied screenshot is not an authenticated result for this integration event. Review the gap before distribution.",
+        "changelog": "Pending verification: manual unverified. Request a provider or verified operator receipt bound to the event."
+      }
+    },
+    {
+      "volume": 17,
+      "id": "covered",
+      "scenario": "The desktop keyboard, mobile screen reader and physical Safari journeys completed on the exact hosted build.",
+      "evidence": {
+        "checks": {
+          "keyboard": "pass",
+          "screenReader": "pass",
+          "physicalSafari": "pass"
+        },
+        "revisionMatches": true,
+        "audienceMatches": true,
+        "environmentMatches": true
+      },
+      "expected": "ready",
+      "next": "Keep the three individual receipts rather than generalizing coverage to all devices.",
+      "views": {
+        "owner": "The scoped claim can proceed for covered. Keep the three individual receipts rather than generalizing coverage to all devices.",
+        "client": "This part of the update was verified: The desktop keyboard, mobile screen reader and physical Safari journeys completed on the exact hosted build.",
+        "developer": "Pin evidence for `covered` to the release manifest before generating fresh copy. Keep the three individual receipts rather than generalizing coverage to all devices.",
+        "executive": "A scoped verification passed: The desktop keyboard, mobile screen reader and physical Safari journeys completed on the exact hosted build. Do not infer broader rollout.",
+        "changelog": "Verified scope: The desktop keyboard, mobile screen reader and physical Safari journeys completed on the exact hosted build."
+      }
+    },
+    {
+      "volume": 17,
+      "id": "emulator-only",
+      "scenario": "A mobile emulator passed; there is no physical Safari receipt.",
+      "evidence": {
+        "checks": {
+          "keyboard": "pass",
+          "screenReader": "pass",
+          "physicalSafari": "unknown"
+        },
+        "revisionMatches": true,
+        "audienceMatches": true,
+        "environmentMatches": true
+      },
+      "expected": "hold",
+      "next": "Repeat the journey on a physical Safari device.",
+      "views": {
+        "owner": "Hold the emulator only claim for review. Repeat the journey on a physical Safari device.",
+        "client": "We’re not ready to confirm this part of the update. A mobile emulator passed; there is no physical Safari receipt.",
+        "developer": "Keep `emulator-only` out of eligible release claims until new evidence passes. Repeat the journey on a physical Safari device.",
+        "executive": "No readiness claim for this item: A mobile emulator passed; there is no physical Safari receipt. Review the gap before distribution.",
+        "changelog": "Pending verification: emulator only. Repeat the journey on a physical Safari device."
+      }
+    },
+    {
+      "volume": 17,
+      "id": "focus-failure",
+      "scenario": "The appointment dialog lost focus after dismissal.",
+      "evidence": {
+        "checks": {
+          "keyboard": "fail",
+          "screenReader": "pass",
+          "physicalSafari": "pass"
+        },
+        "revisionMatches": true,
+        "audienceMatches": true,
+        "environmentMatches": true
+      },
+      "expected": "hold",
+      "next": "Restore focus to the initiating element and rerun the journey.",
+      "views": {
+        "owner": "Hold the focus failure claim for review. Restore focus to the initiating element and rerun the journey.",
+        "client": "We’re not ready to confirm this part of the update. The appointment dialog lost focus after dismissal.",
+        "developer": "Keep `focus-failure` out of eligible release claims until new evidence passes. Restore focus to the initiating element and rerun the journey.",
+        "executive": "No readiness claim for this item: The appointment dialog lost focus after dismissal. Review the gap before distribution.",
+        "changelog": "Pending verification: focus failure. Restore focus to the initiating element and rerun the journey."
+      }
+    },
+    {
+      "volume": 17,
+      "id": "old-build",
+      "scenario": "Every requested mode passed on the previous revision.",
+      "evidence": {
+        "checks": {
+          "keyboard": "pass",
+          "screenReader": "pass",
+          "physicalSafari": "pass"
+        },
+        "revisionMatches": false,
+        "audienceMatches": true,
+        "environmentMatches": true
+      },
+      "expected": "hold",
+      "next": "Rerun checks against the exact release candidate.",
+      "views": {
+        "owner": "Hold the old build claim for review. Rerun checks against the exact release candidate.",
+        "client": "We’re not ready to confirm this part of the update. Every requested mode passed on the previous revision.",
+        "developer": "Keep `old-build` out of eligible release claims until new evidence passes. Rerun checks against the exact release candidate.",
+        "executive": "No readiness claim for this item: Every requested mode passed on the previous revision. Review the gap before distribution.",
+        "changelog": "Pending verification: old build. Rerun checks against the exact release candidate."
+      }
+    },
+    {
+      "volume": 17,
+      "id": "admin-not-client",
+      "scenario": "The reviewed flow used an administrator, not the intended customer role.",
+      "evidence": {
+        "checks": {
+          "keyboard": "pass",
+          "screenReader": "pass",
+          "physicalSafari": "pass"
+        },
+        "revisionMatches": true,
+        "audienceMatches": false,
+        "environmentMatches": true
+      },
+      "expected": "hold",
+      "next": "Use an approved test account with the intended client role.",
+      "views": {
+        "owner": "Hold the admin not client claim for review. Use an approved test account with the intended client role.",
+        "client": "We’re not ready to confirm this part of the update. The reviewed flow used an administrator, not the intended customer role.",
+        "developer": "Keep `admin-not-client` out of eligible release claims until new evidence passes. Use an approved test account with the intended client role.",
+        "executive": "No readiness claim for this item: The reviewed flow used an administrator, not the intended customer role. Review the gap before distribution.",
+        "changelog": "Pending verification: admin not client. Use an approved test account with the intended client role."
+      }
+    },
+    {
+      "volume": 17,
+      "id": "preview-not-live",
+      "scenario": "The app preview passed, but the live environment was not tested.",
+      "evidence": {
+        "checks": {
+          "keyboard": "pass",
+          "screenReader": "pass",
+          "physicalSafari": "pass"
+        },
+        "revisionMatches": true,
+        "audienceMatches": true,
+        "environmentMatches": false
+      },
+      "expected": "hold",
+      "next": "Check the published destination without reusing preview receipts.",
+      "views": {
+        "owner": "Hold the preview not live claim for review. Check the published destination without reusing preview receipts.",
+        "client": "We’re not ready to confirm this part of the update. The app preview passed, but the live environment was not tested.",
+        "developer": "Keep `preview-not-live` out of eligible release claims until new evidence passes. Check the published destination without reusing preview receipts.",
+        "executive": "No readiness claim for this item: The app preview passed, but the live environment was not tested. Review the gap before distribution.",
+        "changelog": "Pending verification: preview not live. Check the published destination without reusing preview receipts."
+      }
+    },
+    {
+      "volume": 18,
+      "id": "matching-locale",
+      "scenario": "Spanish copy and source both describe a one-time 300 USD campaign with the same scope, disclaimer and inquiry destination.",
+      "evidence": {
+        "sourceRev": "r4",
+        "targetRev": "r4",
+        "fieldsMatch": true,
+        "currencyMatch": true,
+        "cadenceMatch": true,
+        "linksMatch": true,
+        "reviewed": true
+      },
+      "expected": "ready",
+      "next": "Store the locale reviewer receipt alongside both content hashes.",
+      "views": {
+        "owner": "The scoped claim can proceed for matching locale. Store the locale reviewer receipt alongside both content hashes.",
+        "client": "This part of the update was verified: Spanish copy and source both describe a one-time 300 USD campaign with the same scope, disclaimer and inquiry destination.",
+        "developer": "Pin evidence for `matching-locale` to the release manifest before generating fresh copy. Store the locale reviewer receipt alongside both content hashes.",
+        "executive": "A scoped verification passed: Spanish copy and source both describe a one-time 300 USD campaign with the same scope, disclaimer and inquiry destination. Do not infer broader rollout.",
+        "changelog": "Verified scope: Spanish copy and source both describe a one-time 300 USD campaign with the same scope, disclaimer and inquiry destination."
+      }
+    },
+    {
+      "volume": 18,
+      "id": "cadence-drift",
+      "scenario": "Translated offer says monthly instead of one-time.",
+      "evidence": {
+        "sourceRev": "r4",
+        "targetRev": "r4",
+        "fieldsMatch": true,
+        "currencyMatch": true,
+        "cadenceMatch": false,
+        "linksMatch": true,
+        "reviewed": true
+      },
+      "expected": "hold",
+      "next": "Restore the original billing cadence before surfacing checkout copy.",
+      "views": {
+        "owner": "Hold the cadence drift claim for review. Restore the original billing cadence before surfacing checkout copy.",
+        "client": "We’re not ready to confirm this part of the update. Translated offer says monthly instead of one-time.",
+        "developer": "Keep `cadence-drift` out of eligible release claims until new evidence passes. Restore the original billing cadence before surfacing checkout copy.",
+        "executive": "No readiness claim for this item: Translated offer says monthly instead of one-time. Review the gap before distribution.",
+        "changelog": "Pending verification: cadence drift. Restore the original billing cadence before surfacing checkout copy."
+      }
+    },
+    {
+      "volume": 18,
+      "id": "currency-drift",
+      "scenario": "The number stayed constant but USD changed to a different currency.",
+      "evidence": {
+        "sourceRev": "r4",
+        "targetRev": "r4",
+        "fieldsMatch": true,
+        "currencyMatch": false,
+        "cadenceMatch": true,
+        "linksMatch": true,
+        "reviewed": true
+      },
+      "expected": "hold",
+      "next": "Match the original amount and currency together.",
+      "views": {
+        "owner": "Hold the currency drift claim for review. Match the original amount and currency together.",
+        "client": "We’re not ready to confirm this part of the update. The number stayed constant but USD changed to a different currency.",
+        "developer": "Keep `currency-drift` out of eligible release claims until new evidence passes. Match the original amount and currency together.",
+        "executive": "No readiness claim for this item: The number stayed constant but USD changed to a different currency. Review the gap before distribution.",
+        "changelog": "Pending verification: currency drift. Match the original amount and currency together."
+      }
+    },
+    {
+      "volume": 18,
+      "id": "guarantee-added",
+      "scenario": "Translated marketing copy changed a non-guaranteed outcome into a promise.",
+      "evidence": {
+        "sourceRev": "r4",
+        "targetRev": "r4",
+        "fieldsMatch": false,
+        "currencyMatch": true,
+        "cadenceMatch": true,
+        "linksMatch": true,
+        "reviewed": true
+      },
+      "expected": "hold",
+      "next": "Restore the same guarantee and opt-out meaning before approval.",
+      "views": {
+        "owner": "Hold the guarantee added claim for review. Restore the same guarantee and opt-out meaning before approval.",
+        "client": "We’re not ready to confirm this part of the update. Translated marketing copy changed a non-guaranteed outcome into a promise.",
+        "developer": "Keep `guarantee-added` out of eligible release claims until new evidence passes. Restore the same guarantee and opt-out meaning before approval.",
+        "executive": "No readiness claim for this item: Translated marketing copy changed a non-guaranteed outcome into a promise. Review the gap before distribution.",
+        "changelog": "Pending verification: guarantee added. Restore the same guarantee and opt-out meaning before approval."
+      }
+    },
+    {
+      "volume": 18,
+      "id": "stale-source",
+      "scenario": "The translated version was reviewed two revisions before the current source.",
+      "evidence": {
+        "sourceRev": "r4",
+        "targetRev": "r2",
+        "fieldsMatch": true,
+        "currencyMatch": true,
+        "cadenceMatch": true,
+        "linksMatch": true,
+        "reviewed": true
+      },
+      "expected": "hold",
+      "next": "Rebuild against the current canonical source and obtain new review.",
+      "views": {
+        "owner": "Hold the stale source claim for review. Rebuild against the current canonical source and obtain new review.",
+        "client": "We’re not ready to confirm this part of the update. The translated version was reviewed two revisions before the current source.",
+        "developer": "Keep `stale-source` out of eligible release claims until new evidence passes. Rebuild against the current canonical source and obtain new review.",
+        "executive": "No readiness claim for this item: The translated version was reviewed two revisions before the current source. Review the gap before distribution.",
+        "changelog": "Pending verification: stale source. Rebuild against the current canonical source and obtain new review."
+      }
+    },
+    {
+      "volume": 18,
+      "id": "wrong-cta",
+      "scenario": "Locale variant points inquiry traffic to an unrelated payment link.",
+      "evidence": {
+        "sourceRev": "r4",
+        "targetRev": "r4",
+        "fieldsMatch": true,
+        "currencyMatch": true,
+        "cadenceMatch": true,
+        "linksMatch": false,
+        "reviewed": true
+      },
+      "expected": "hold",
+      "next": "Replace the CTA with the authorized destination for this scope.",
+      "views": {
+        "owner": "Hold the wrong cta claim for review. Replace the CTA with the authorized destination for this scope.",
+        "client": "We’re not ready to confirm this part of the update. Locale variant points inquiry traffic to an unrelated payment link.",
+        "developer": "Keep `wrong-cta` out of eligible release claims until new evidence passes. Replace the CTA with the authorized destination for this scope.",
+        "executive": "No readiness claim for this item: Locale variant points inquiry traffic to an unrelated payment link. Review the gap before distribution.",
+        "changelog": "Pending verification: wrong cta. Replace the CTA with the authorized destination for this scope."
+      }
+    }
+  ]
+}

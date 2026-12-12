@@ -2,7 +2,7 @@
   "name": "DevSync General Intelligence Registry",
   "short_name": "DGI",
   "department": "DV Tech",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "proposed",
   "volumes": [
     {
@@ -24,6 +24,11 @@
       "id": "DGI-V04",
       "title": "Database and Product-Update Scenarios",
       "path": "volumes/04-product-update-scenarios.md"
+    },
+    {
+      "id": "DGI-V05",
+      "title": "Release and Outcome Evidence",
+      "path": "volumes/05-release-and-outcome-evidence.md"
     }
   ],
   "intake_template": "templates/example-intake.md",
@@ -58,6 +63,14 @@
       "title": "40 synthetic evidence-bound product and database scenarios",
       "path": "volumes/04-product-update-scenarios.md",
       "fixture": "fixtures/DGI-2026-004.json",
+      "status": "ready-for-developer-review"
+    },
+    {
+      "id": "DGI-2026-005",
+      "volume": "DGI-V05",
+      "title": "20 synthetic scenarios for release and outcome verification",
+      "path": "volumes/05-release-and-outcome-evidence.md",
+      "fixture": "fixtures/DGI-2026-005.json",
       "status": "ready-for-developer-review"
     }
   ],

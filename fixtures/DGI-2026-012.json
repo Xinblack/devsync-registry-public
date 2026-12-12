@@ -1,0 +1,306 @@
+{
+  "volume": "DGI-V12",
+  "synthetic": true,
+  "patterns": [
+    {
+      "id": "brief-staggered-rollout",
+      "title": "Staggered rollout",
+      "current": "Storefront is live and checked; the editor change is only merged.",
+      "next": "Test publishing from the hosted editor before announcing it.",
+      "views": {
+        "owner": "Storefront is live and checked; the editor change is only merged.",
+        "client": "Shoppers can browse the update now; editing and publishing are not part of this release yet.",
+        "developer": "Pin the public build to the storefront commit. Keep the editor on the internal release list.",
+        "executive": "One customer surface is verified; the seller-side rollout remains open.",
+        "changelog": "Updated storefront browsing. Editor publishing is excluded."
+      },
+      "primary": "verified",
+      "companion": "merged"
+    },
+    {
+      "id": "brief-sync-is-not-release",
+      "title": "Project synced, not published",
+      "current": "The portal is synced to its builder, but the public site still serves the prior version.",
+      "next": "Verify the public build revision after an approved publish.",
+      "views": {
+        "owner": "The portal is synced to its builder, but the public site still serves the prior version.",
+        "client": "There’s no public change to look for yet.",
+        "developer": "Builder head matches the merge; public deployment still points to the previous revision.",
+        "executive": "The change is prepared but not released.",
+        "changelog": "Unreleased: portal update prepared."
+      },
+      "primary": "synced",
+      "companion": "merged"
+    },
+    {
+      "id": "brief-mobile-scope",
+      "title": "Desktop passed, mobile unverified",
+      "current": "Desktop checkout passed on the new build; phone checkout is still unverified.",
+      "next": "Repeat the exact checkout on a physical phone.",
+      "views": {
+        "owner": "Desktop checkout passed on the new build; phone checkout is still unverified.",
+        "client": "Desktop checkout was tested. Mobile checkout hasn’t been checked.",
+        "developer": "Attach the desktop browser receipt only; add a separate mobile device receipt.",
+        "executive": "Checkout has partial coverage and is not ready for an all-device claim.",
+        "changelog": "Verified checkout on desktop only."
+      },
+      "primary": "verified",
+      "companion": null
+    },
+    {
+      "id": "brief-schema-not-applied",
+      "title": "Schema staged, not applied",
+      "current": "The form update is merged, but the production database has not received its required schema change.",
+      "next": "Check the production migration receipt before enabling the form.",
+      "views": {
+        "owner": "The form update is merged, but the production database has not received its required schema change.",
+        "client": "The new form isn’t ready to use yet.",
+        "developer": "Keep the flag off; confirm the migration version and retry with a synthetic record.",
+        "executive": "Code is prepared; the data dependency blocks launch.",
+        "changelog": "Unreleased: form redesign depends on a database update."
+      },
+      "primary": "merged",
+      "companion": null
+    },
+    {
+      "id": "brief-backfill-pending",
+      "title": "New records work, old data pending",
+      "current": "New bookings show up in reports; historical bookings have not been imported.",
+      "next": "Reconcile the historical import against source totals.",
+      "views": {
+        "owner": "New bookings show up in reports; historical bookings have not been imported.",
+        "client": "Reports include new bookings. Older bookings are not included yet.",
+        "developer": "Track new-ingest verification separately from the historical backfill.",
+        "executive": "Current reporting is available; historical coverage remains incomplete.",
+        "changelog": "Added reporting for new bookings only."
+      },
+      "primary": "verified",
+      "companion": null
+    },
+    {
+      "id": "brief-rollback-app-only",
+      "title": "App rolled back, data unchanged",
+      "current": "The editor was rolled back; its database migration remains in place.",
+      "next": "Verify the old editor against the retained schema.",
+      "views": {
+        "owner": "The editor was rolled back; its database migration remains in place.",
+        "client": "The editor is back on the previous version. This didn’t undo the data change.",
+        "developer": "Record the prior revision as active and keep the applied schema receipt.",
+        "executive": "The software rollback is complete; the remaining data compatibility check is open.",
+        "changelog": "Restored the previous editor version. Database change retained."
+      },
+      "primary": "verified",
+      "companion": null
+    },
+    {
+      "id": "brief-public-receipt-private",
+      "title": "Public site and private console",
+      "current": "The public status page changed; the internal operations console was not part of the release.",
+      "next": "Smoke-test the internal console separately before briefing staff.",
+      "views": {
+        "owner": "The public status page changed; the internal operations console was not part of the release.",
+        "client": "The public status page is updated. No change to your account is required.",
+        "developer": "Link the page’s deployment receipt. Keep the internal console outside this release manifest.",
+        "executive": "Public information improved without changing internal tooling.",
+        "changelog": "Updated the public status page."
+      },
+      "primary": "verified",
+      "companion": null
+    },
+    {
+      "id": "brief-search-preview-only",
+      "title": "Preview passes with mock data",
+      "current": "The new search layout works in preview with sample records; real indexing is unverified.",
+      "next": "Run a hosted search against a purpose-built test record.",
+      "views": {
+        "owner": "The new search layout works in preview with sample records; real indexing is unverified.",
+        "client": "Search has a new preview, but it’s not ready for customer use.",
+        "developer": "Do not promote fixture search results to a production index receipt.",
+        "executive": "The interface is ready for review; search quality is still unmeasured.",
+        "changelog": "Unreleased: search layout preview."
+      },
+      "primary": "synced",
+      "companion": null
+    },
+    {
+      "id": "brief-same-ticket-not-same-release",
+      "title": "Shared ticket, split releases",
+      "current": "Two fixes share a ticket, but only the help center update is in this release.",
+      "next": "Attach a separate release ID to the admin fix.",
+      "views": {
+        "owner": "Two fixes share a ticket, but only the help center update is in this release.",
+        "client": "The help center now has clearer steps. The admin change is separate.",
+        "developer": "Use the release manifest rather than the ticket link as membership evidence.",
+        "executive": "One of the two requested fixes shipped in this release.",
+        "changelog": "Clarified help-center steps."
+      },
+      "primary": "verified",
+      "companion": "merged"
+    },
+    {
+      "id": "brief-cohort-local",
+      "title": "Pilot cohort only",
+      "current": "The new calendar is verified for the pilot cohort, not for everyone.",
+      "next": "Confirm the next cohort has access before widening the announcement.",
+      "views": {
+        "owner": "The new calendar is verified for the pilot cohort, not for everyone.",
+        "client": "Pilot members can use the new calendar. Other accounts keep the existing view.",
+        "developer": "Bind the access receipt to the pilot flag and avoid default-enabled wording.",
+        "executive": "Pilot verified; broader availability has not been established.",
+        "changelog": "Pilot only: updated calendar view."
+      },
+      "primary": "verified",
+      "companion": null
+    },
+    {
+      "id": "brief-docs-ahead",
+      "title": "Guide ahead of product",
+      "current": "The help guide is public, but its feature is not enabled.",
+      "next": "Mark the guide as a preview until the feature is enabled and tested.",
+      "views": {
+        "owner": "The help guide is public, but its feature is not enabled.",
+        "client": "The guide shows what’s coming; you won’t see the new control yet.",
+        "developer": "Keep the docs deployment and flag evidence separate in the release brief.",
+        "executive": "Documentation is available; customer access is not.",
+        "changelog": "Published preview documentation. Feature not enabled."
+      },
+      "primary": "published",
+      "companion": null
+    },
+    {
+      "id": "brief-asset-cdn-skew",
+      "title": "Page live, media still old",
+      "current": "The landing page is live, but its media still shows the previous version.",
+      "next": "Verify the expected media asset on the public page.",
+      "views": {
+        "owner": "The landing page is live, but its media still shows the previous version.",
+        "client": "The page layout changed; updated media is not showing yet.",
+        "developer": "Compare the served asset digest rather than relying on the HTML release alone.",
+        "executive": "The landing page shipped with a visible follow-up outstanding.",
+        "changelog": "Updated landing-page layout. Media refresh pending."
+      },
+      "primary": "verified",
+      "companion": null
+    },
+    {
+      "id": "brief-correction-supersedes",
+      "title": "A later correction narrows a claim",
+      "current": "The earlier brief overstated availability: only the read-only view was verified.",
+      "next": "Publish a correction to the audience that saw the original wording.",
+      "views": {
+        "owner": "The earlier brief overstated availability: only the read-only view was verified.",
+        "client": "Correction: you can view records; editing wasn’t part of the verified change.",
+        "developer": "Supersede the earlier brief; preserve its evidence and pin the corrected scope.",
+        "executive": "The status was corrected; write access was never confirmed.",
+        "changelog": "Corrected release note: read-only access verified."
+      },
+      "primary": "verified",
+      "companion": null
+    },
+    {
+      "id": "brief-integration-expected-failure",
+      "title": "Website live, integration failing",
+      "current": "The inquiry page is public, but sending inquiries failed in the hosted check.",
+      "next": "Restore a verified inquiry receipt before promoting the page.",
+      "views": {
+        "owner": "The inquiry page is public, but sending inquiries failed in the hosted check.",
+        "client": "You can view the page. The online inquiry form isn’t working reliably yet.",
+        "developer": "Hold the form claim; record the hosted failure against the exact site revision.",
+        "executive": "The page is available, but the conversion path is blocked.",
+        "changelog": "Inquiry page published; form submission remains unverified after a failed check."
+      },
+      "primary": "published",
+      "companion": null
+    },
+    {
+      "id": "brief-provider-test-is-not-paid",
+      "title": "Sandbox payment only",
+      "current": "Sandbox checkout succeeded; no live payment was tested.",
+      "next": "Verify production setup separately before announcing payments.",
+      "views": {
+        "owner": "Sandbox checkout succeeded; no live payment was tested.",
+        "client": "Live payments are not available as part of this update.",
+        "developer": "Keep sandbox checkout and production payment evidence separate.",
+        "executive": "Billing passed a test-mode check. Revenue and conversion remain unmeasured.",
+        "changelog": "Unreleased: sandbox checkout verified."
+      },
+      "primary": "merged",
+      "companion": null
+    },
+    {
+      "id": "brief-timezone-boundary",
+      "title": "Regional availability",
+      "current": "The new delivery estimate appears in one market; other markets were not tested.",
+      "next": "Check each additional region separately before expanding the claim.",
+      "views": {
+        "owner": "The new delivery estimate appears in one market; other markets were not tested.",
+        "client": "The updated estimate is available in the tested region only.",
+        "developer": "Store region on the receipt and keep an unsupported market out of the output.",
+        "executive": "One regional launch is verified; broader coverage is open.",
+        "changelog": "Updated delivery estimates for the tested region."
+      },
+      "primary": "verified",
+      "companion": null
+    },
+    {
+      "id": "brief-issue-response-not-usage",
+      "title": "Availability versus adoption",
+      "current": "The onboarding update is live, but there is no evidence yet that more people finish signup.",
+      "next": "Compare completion rates for eligible sessions after release.",
+      "views": {
+        "owner": "The onboarding update is live, but there is no evidence yet that more people finish signup.",
+        "client": "The updated signup screens are available now.",
+        "developer": "Add eligible signup counts and completions before reporting any lift.",
+        "executive": "Shipped the update. Its effect on signup completion is not yet known.",
+        "changelog": "Updated onboarding screens; no adoption claim."
+      },
+      "primary": "verified",
+      "companion": null
+    },
+    {
+      "id": "brief-partial-connection",
+      "title": "Dashboard connected to one source",
+      "current": "The dashboard shows the verified inventory feed; supplier lead times are disconnected.",
+      "next": "Verify the lead-time feed separately before adding it to the brief.",
+      "views": {
+        "owner": "The dashboard shows the verified inventory feed; supplier lead times are disconnected.",
+        "client": "You can see inventory. Supplier lead times aren’t shown yet.",
+        "developer": "Bind the inventory receipt to its connector and leave the other feed out.",
+        "executive": "Inventory coverage is verified; the second source is outstanding.",
+        "changelog": "Added inventory feed. Supplier lead times are not included."
+      },
+      "primary": "verified",
+      "companion": null
+    },
+    {
+      "id": "brief-worker-retry-not-dupe",
+      "title": "Retry verified; do not count two outcomes",
+      "current": "The worker retried a stalled task, and one final output was recorded.",
+      "next": "Check a longer interrupted run before claiming broad recovery.",
+      "views": {
+        "owner": "The worker retried a stalled task, and one final output was recorded.",
+        "client": "The tested interruption recovered and produced one result.",
+        "developer": "Use the completion ID to deduplicate attempts and separate attempts from outputs.",
+        "executive": "One recovery passed; resilience at scale has not been demonstrated.",
+        "changelog": "Verified one retry with one completed output."
+      },
+      "primary": "verified",
+      "companion": null
+    },
+    {
+      "id": "brief-handoff-blocked",
+      "title": "Cross-team handoff pending",
+      "current": "The publishing service is live, but the downstream reader has not confirmed it can open the new export.",
+      "next": "Complete an import and open the exported item in the hosted reader.",
+      "views": {
+        "owner": "The publishing service is live, but the downstream reader has not confirmed it can open the new export.",
+        "client": "Exports are available; opening them in the reader is not verified yet.",
+        "developer": "Attach the publishing receipt separately from reader import and open receipts.",
+        "executive": "The producer shipped; the end-to-end handoff is still open.",
+        "changelog": "Added export support; reader compatibility pending."
+      },
+      "primary": "verified",
+      "companion": "merged"
+    }
+  ]
+}

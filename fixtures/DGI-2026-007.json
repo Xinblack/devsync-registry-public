@@ -1,0 +1,273 @@
+{
+  "id": "DGI-2026-007",
+  "volume": "DGI-V07",
+  "synthetic": true,
+  "patterns": [
+    {
+      "id": "snapshot-label-aged",
+      "exampleSubject": "Archived ferry waiting-time board",
+      "environment": "isolated",
+      "requires": [
+        "displayAgeBoundaryObserved",
+        "snapshotRetainedReadOnly"
+      ],
+      "before": "The ferry has stopped running.",
+      "boundary": "Display age concerns a recorded value, not the underlying service.",
+      "next": "Refresh the live source before describing current operations.",
+      "views": {
+        "owner": "The board hides the old wait estimate and keeps the labeled snapshot; ferry service itself wasn’t checked.",
+        "client": "The previous wait time no longer looks current. The older record is still available for context.",
+        "developer": "The display clock cleared the aged headline without fetching; the stamped snapshot remained read-only.",
+        "executive": "Stale-value presentation improved. Current service status remains unverified.",
+        "changelog": "Retired aged wait estimates while retaining the timed snapshot."
+      }
+    },
+    {
+      "id": "scheduled-window-not-final",
+      "exampleSubject": "Timed equipment return window",
+      "environment": "isolated",
+      "requires": [
+        "scheduledCloseReached",
+        "officialEventNotObserved"
+      ],
+      "before": "The return outcome is final.",
+      "boundary": "A clock boundary can end a window without providing final resolution.",
+      "next": "Check the authoritative event record for the exact window.",
+      "views": {
+        "owner": "The return window ended. We don’t yet have the official return result.",
+        "client": "You’re past the deadline shown on the board; the final outcome hasn’t been confirmed.",
+        "developer": "The scheduled window crossed its cutoff. No matching authoritative terminal event was observed in the test source.",
+        "executive": "Window closed; resolution remains open.",
+        "changelog": "Separated the scheduled close from the final result."
+      }
+    },
+    {
+      "id": "mismatched-lane-hidden",
+      "exampleSubject": "Maintenance readings across routes",
+      "environment": "isolated",
+      "requires": [
+        "oldLaneResponseArrived",
+        "mismatchedScopeHidden"
+      ],
+      "before": "The new route’s sensor is down.",
+      "boundary": "Suppressing a mismatched receipt says nothing about the selected source’s health.",
+      "next": "Fetch an exact reading for the selected route and sensor.",
+      "views": {
+        "owner": "A delayed reading from another route stayed hidden. The selected route still needs its own reading.",
+        "client": "The app now waits for the right sensor instead of showing a prior route’s number.",
+        "developer": "The delayed result failed route-and-sensor identity matching and was omitted from the current view.",
+        "executive": "Cross-route carryover prevented. Current sensor availability is not established.",
+        "changelog": "Kept old-route readings out of the selected route."
+      }
+    },
+    {
+      "id": "append-retry-preserves-records",
+      "exampleSubject": "Paged archive browser",
+      "environment": "isolated",
+      "requires": [
+        "appendFailureObserved",
+        "sameCursorRecovered"
+      ],
+      "before": "The archive ended at page one.",
+      "boundary": "A failed next page is not a permanent end and does not invalidate prior records.",
+      "next": "Exercise the same retry in hosted staging with the actual source adapter.",
+      "views": {
+        "owner": "The archive kept page one when page two failed, then retried the same page successfully in testing.",
+        "client": "Already-loaded items stayed visible, and Retry picked up where the archive stopped.",
+        "developer": "The paginated observer retained cached results after append rejection and recovered the unchanged cursor.",
+        "executive": "Pagination recovery verified in a controlled test; hosted coverage pending.",
+        "changelog": "Preserved loaded records when a later archive page needed retry."
+      }
+    },
+    {
+      "id": "display-dedupe-not-store-delete",
+      "exampleSubject": "Overlapping meeting catalog results",
+      "environment": "isolated",
+      "requires": [
+        "duplicateRenderedKeysReproduced",
+        "underlyingRowsUnchanged"
+      ],
+      "before": "Duplicate meeting records were removed from the database.",
+      "boundary": "Display deduplication is not storage cleanup.",
+      "next": "Inspect duplicate source rows separately before proposing any data change.",
+      "views": {
+        "owner": "Repeated meetings show once in the list. No stored records were deleted.",
+        "client": "The duplicate cards are gone from view; the original data is unchanged.",
+        "developer": "The projection keeps the first stable key across pages without writing to the source tables.",
+        "executive": "Duplicate cards suppressed; no data migration or cleanup performed.",
+        "changelog": "Collapsed duplicate result cards without changing stored records."
+      }
+    },
+    {
+      "id": "historical-boundary-valid-bars",
+      "exampleSubject": "Indoor air quality minute chart",
+      "environment": "isolated",
+      "requires": [
+        "fixtureTimeBoundariesValidated",
+        "invalidIntervalsOmitted"
+      ],
+      "before": "The station provided a complete time series.",
+      "boundary": "Rejecting bad intervals can reduce coverage; a gap is not a measured zero.",
+      "next": "Compare coverage to independently exported station readings.",
+      "views": {
+        "owner": "The chart uses completed, valid readings and leaves missing minutes blank.",
+        "client": "Only confirmed intervals are charted. Blank space doesn’t mean the reading was zero.",
+        "developer": "The fixed timeline retained gaps after partial, duplicate, and out-of-window fixture rows were excluded.",
+        "executive": "Chart validation passed with incomplete test coverage in the source data.",
+        "changelog": "Preserved gaps instead of inventing missing chart intervals."
+      }
+    },
+    {
+      "id": "archive-offer-not-fulfilled",
+      "exampleSubject": "Archived reservation offer",
+      "environment": "isolated",
+      "requires": [
+        "archivedOfferMatched",
+        "issuedConfirmationMissing"
+      ],
+      "before": "The archived price was paid and the booking went through.",
+      "boundary": "An observed quote is not fulfillment or a transaction.",
+      "next": "Look for a confirmation and a separately reconciled payment receipt.",
+      "views": {
+        "owner": "The offer matched the archive. No booking or payment was confirmed.",
+        "client": "We found the price shown at the time, not a charge or completed reservation.",
+        "developer": "The archived quote matched the item and timestamp; no confirmation or payment identifier was verified.",
+        "executive": "Offer verified. Fulfillment and payment remain unverified.",
+        "changelog": "Recorded the archived offer without inferring a completed booking."
+      }
+    },
+    {
+      "id": "cohort-horizon-excluded",
+      "exampleSubject": "Timed queue replay",
+      "environment": "isolated",
+      "requires": [
+        "longWindowFixtureAccepted",
+        "shortWindowFixtureExcluded"
+      ],
+      "before": "The replay proves the rule works for every window length.",
+      "boundary": "Eligibility or exclusion does not establish cross-cohort performance.",
+      "next": "Use a separate, representative archive to evaluate the shorter window.",
+      "views": {
+        "owner": "The replay reads the longer windows only. It can’t tell us how the shorter ones perform.",
+        "client": "This check applies to one timing window; the shorter window was deliberately left out.",
+        "developer": "The runner accepted exact long-window rows and rejected short-window rows before classification.",
+        "executive": "Replay scope verified for one cohort. Short-window outcomes are not measured.",
+        "changelog": "Kept shorter windows out of the long-window replay."
+      }
+    },
+    {
+      "id": "workflow-red-not-same-cause",
+      "exampleSubject": "Catalog merge validation",
+      "environment": "isolated",
+      "requires": [
+        "baseAndCandidateReportedFailure",
+        "matchingCauseNotObserved"
+      ],
+      "before": "Both builds failed for the same known reason, so the change is cleared.",
+      "boundary": "Matching failure status does not identify a shared cause.",
+      "next": "Recover job logs or reproduce the exact failing stage for both revisions.",
+      "views": {
+        "owner": "Both checks failed, but we can’t tell whether they failed for the same reason.",
+        "client": "The checks are not clear to ship; the two failure causes still need confirming.",
+        "developer": "Base and candidate reported red for the same workflow name. Job-level causes were not matched.",
+        "executive": "Validation failed on both revisions; shared cause not established.",
+        "changelog": "Kept the release gate open pending failure diagnosis."
+      }
+    },
+    {
+      "id": "craft-transition-without-save-write",
+      "exampleSubject": "Workshop tutorial transition",
+      "environment": "isolated",
+      "requires": [
+        "canonicalDoorAndRecipeExercised",
+        "fixtureCheckpointVerified"
+      ],
+      "before": "Every player can finish the story now.",
+      "boundary": "Canonical functions in a controlled fixture are not a fresh full browser playthrough.",
+      "next": "Replay a fresh tutorial through the door, recipe, and later milestone in a browser.",
+      "views": {
+        "owner": "The workshop handoff passed a focused test with the real craft rules. A fresh playthrough is still needed.",
+        "client": "The tutorial step worked in a controlled test; that doesn’t yet cover the full journey.",
+        "developer": "The harness exercised the canonical door, station requirement and recipe via a simulated arrival; no existing save was edited.",
+        "executive": "Targeted workshop transition passed. End-to-end playthrough remains open.",
+        "changelog": "Verified the workshop transition in a disposable fixture."
+      }
+    },
+    {
+      "id": "quest-stall-not-level-cap",
+      "exampleSubject": "Progress milestone tracker",
+      "environment": "isolated",
+      "requires": [
+        "objectiveStoppedChanging",
+        "laterExperienceIncreased"
+      ],
+      "before": "The player hit a hard level cap.",
+      "boundary": "One stalled objective must not be reclassified as an XP cap.",
+      "next": "Fix and replay the blocked objective, then continue the progression test.",
+      "views": {
+        "owner": "The objective stopped moving, but experience kept going up. That isn’t a level cap.",
+        "client": "One task is stuck; the test still recorded further experience gains.",
+        "developer": "The quest-state marker stayed unchanged across samples while later experience events continued.",
+        "executive": "Objective blockage confirmed. A progression cap was not observed.",
+        "changelog": "Separated a stalled objective from continuing experience gain."
+      }
+    },
+    {
+      "id": "preview-window-not-activation",
+      "exampleSubject": "Trial eligibility preview",
+      "environment": "isolated",
+      "requires": [
+        "windowLedgerFixturePassed",
+        "signupActivationNotExercised"
+      ],
+      "before": "New signups now get trial access automatically.",
+      "boundary": "A working timer and ledger are not a verified enrollment or entitlement.",
+      "next": "Test signup, expiry, and effective access in isolated hosting.",
+      "views": {
+        "owner": "The trial timer passed its fixture, but signup isn’t verified to grant access.",
+        "client": "The trial window is defined. Automatic access at signup has not been tested.",
+        "developer": "The controlled ledger test verified the duration; no enrollment or entitlement receipt was exercised.",
+        "executive": "Trial timing validated. Signup activation remains unverified.",
+        "changelog": "Verified trial duration without claiming automatic activation."
+      }
+    },
+    {
+      "id": "identity-direct-link-not-handoff",
+      "exampleSubject": "Printable workshop information card",
+      "environment": "isolated",
+      "requires": [
+        "onlyVerifiedDestinationExposed",
+        "customerDeliveryNotExercised"
+      ],
+      "before": "Customers received and used the card.",
+      "boundary": "Verifying the target during generation is not proof of delivery, scan, or use.",
+      "next": "Test a fresh recipient handoff and scan outside the authoring browser.",
+      "views": {
+        "owner": "The card points to the verified page. No customer handoff was tested.",
+        "client": "The link was checked while making the card. We haven’t verified anyone received or opened it.",
+        "developer": "Generation was gated on the exact destination; no recipient delivery or scan receipt was produced.",
+        "executive": "Destination validated; customer handoff remains unmeasured.",
+        "changelog": "Verified the generated destination without claiming delivery."
+      }
+    },
+    {
+      "id": "privilege-scoped-report-not-grant",
+      "exampleSubject": "Read-only quality-report preview",
+      "environment": "isolated",
+      "requires": [
+        "syntheticScopeMatched",
+        "actualPrivilegeChangeNotPerformed"
+      ],
+      "before": "The entire team now has report access.",
+      "boundary": "A scoped preview is not a live role assignment.",
+      "next": "Verify permissions with an authorized staging account before rollout.",
+      "views": {
+        "owner": "The display showed only the allowed test reports. No team roles changed.",
+        "client": "The preview demonstrates what the view should show, not who has real access today.",
+        "developer": "The synthetic subject passed the view-scope check; no entitlement or membership rows were modified.",
+        "executive": "View scope tested. Access rollout did not occur.",
+        "changelog": "Verified report scoping in a fixture without changing permissions."
+      }
+    }
+  ]
+}

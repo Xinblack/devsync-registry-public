@@ -1,0 +1,659 @@
+{
+  "id": "DGI-2026-013",
+  "synthetic": true,
+  "cases": [
+    {
+      "id": "approval-before-publish",
+      "scenario": "Draft described a signup as live based on merge only.",
+      "scope": {
+        "workspace": "synthetic-studio",
+        "release": "release-13",
+        "claim": "approval-before-publish",
+        "surface": "release-note",
+        "audience": "sample-reviewers",
+        "originalId": "brief-v1",
+        "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "snapshot": {
+        "access": "allowed",
+        "records": [
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "approval-before-publish",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ev-1",
+            "kind": "evidence",
+            "sequence": 1,
+            "status": "retracts"
+          },
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "approval-before-publish",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ex-1",
+            "kind": "exposure",
+            "sequence": 1,
+            "status": "draft"
+          }
+        ]
+      },
+      "expected": "replace-draft",
+      "next": "Check signed-out hosted signup before calling it live.",
+      "views": {
+        "owner": "Replace the unpublished draft; signup is merged but not verified.",
+        "client": "The new signup isn’t ready to announce.",
+        "developer": "Invalidate the pending signup brief and retain its draft receipt.",
+        "executive": "No client correction is needed; the unsupported claim stayed in draft.",
+        "changelog": "Unreleased: signup still needs hosted verification."
+      }
+    },
+    {
+      "id": "hosted-card-withdrawal",
+      "scenario": "Public release card called a pilot available after access was paused.",
+      "scope": {
+        "workspace": "synthetic-studio",
+        "release": "release-13",
+        "claim": "hosted-card-withdrawal",
+        "surface": "release-note",
+        "audience": "sample-reviewers",
+        "originalId": "brief-v1",
+        "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "snapshot": {
+        "access": "allowed",
+        "records": [
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "hosted-card-withdrawal",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ev-1",
+            "kind": "evidence",
+            "sequence": 1,
+            "status": "retracts"
+          },
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "hosted-card-withdrawal",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ex-1",
+            "kind": "exposure",
+            "sequence": 1,
+            "status": "hosted"
+          }
+        ]
+      },
+      "expected": "propose-hosted-correction",
+      "next": "Confirm the corrected text appears on the same public card.",
+      "views": {
+        "owner": "Review a correction for the public pilot card; access is paused.",
+        "client": "The pilot is paused. Don’t use the earlier availability notice.",
+        "developer": "Prepare a new version for the card; retain the original publication receipt.",
+        "executive": "A public availability claim needs a scoped correction.",
+        "changelog": "Correction pending: pilot access paused."
+      }
+    },
+    {
+      "id": "sent-quote-follow-ups",
+      "scenario": "An email claimed follow-ups were extra; they count toward the cap.",
+      "scope": {
+        "workspace": "synthetic-studio",
+        "release": "release-13",
+        "claim": "sent-quote-follow-ups",
+        "surface": "release-note",
+        "audience": "sample-reviewers",
+        "originalId": "brief-v1",
+        "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "snapshot": {
+        "access": "allowed",
+        "records": [
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "sent-quote-follow-ups",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ev-1",
+            "kind": "evidence",
+            "sequence": 1,
+            "status": "retracts"
+          },
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "sent-quote-follow-ups",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ex-1",
+            "kind": "exposure",
+            "sequence": 1,
+            "status": "delivered"
+          }
+        ]
+      },
+      "expected": "propose-recipient-correction",
+      "next": "Review addressed recipients and exact approved replacement wording.",
+      "views": {
+        "owner": "Draft a correction for recipients of the affected quote only.",
+        "client": "Follow-ups count toward the campaign total; they aren’t additional sends.",
+        "developer": "Pin the next draft to the quoted copy digest and exact send receipt.",
+        "executive": "Correct a scope error with the affected quote recipients.",
+        "changelog": "Correction pending: campaign cap includes follow-ups."
+      }
+    },
+    {
+      "id": "sent-not-delivered",
+      "scenario": "A brief asserts delivery from an accepted send, but distribution is uncertain.",
+      "scope": {
+        "workspace": "synthetic-studio",
+        "release": "release-13",
+        "claim": "sent-not-delivered",
+        "surface": "release-note",
+        "audience": "sample-reviewers",
+        "originalId": "brief-v1",
+        "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "snapshot": {
+        "access": "allowed",
+        "records": [
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "sent-not-delivered",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ev-1",
+            "kind": "evidence",
+            "sequence": 1,
+            "status": "retracts"
+          }
+        ]
+      },
+      "expected": "hold-distribution-unknown",
+      "next": "Reconcile send records before proposing recipient outreach.",
+      "views": {
+        "owner": "Find which version actually went out before drafting a recall.",
+        "client": "We can’t yet confirm that the earlier notice reached you.",
+        "developer": "Resolve the exact egress receipt rather than assuming inbox delivery.",
+        "executive": "Recipient impact remains unknown; no correction was sent.",
+        "changelog": "Distribution unverified; claim held."
+      }
+    },
+    {
+      "id": "receipt-mismatch",
+      "scenario": "A correction receipt refers to a different revision of a checkout announcement.",
+      "scope": {
+        "workspace": "synthetic-studio",
+        "release": "release-13",
+        "claim": "receipt-mismatch",
+        "surface": "release-note",
+        "audience": "sample-reviewers",
+        "originalId": "brief-v1",
+        "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "snapshot": {
+        "access": "allowed",
+        "records": [
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "receipt-mismatch",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ev-1",
+            "kind": "evidence",
+            "sequence": 1,
+            "status": "retracts"
+          },
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "receipt-mismatch",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "id": "ex-1",
+            "kind": "exposure",
+            "sequence": 1,
+            "status": "delivered"
+          }
+        ]
+      },
+      "expected": "hold-distribution-unknown",
+      "next": "Find an exposure receipt tied to the exact checkout brief.",
+      "views": {
+        "owner": "Keep the previous version separate until its distribution is known.",
+        "client": "The checkout note under review hasn’t been tied to a sent update.",
+        "developer": "Reject the mismatched copy digest and locate a matching exposure record.",
+        "executive": "No evidence yet links the disputed checkout claim to an audience.",
+        "changelog": "Checkout correction held: version mismatch."
+      }
+    },
+    {
+      "id": "evidence-fork",
+      "scenario": "Two distinct review events occupy the same sequence in a migration ledger.",
+      "scope": {
+        "workspace": "synthetic-studio",
+        "release": "release-13",
+        "claim": "evidence-fork",
+        "surface": "release-note",
+        "audience": "sample-reviewers",
+        "originalId": "brief-v1",
+        "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "snapshot": {
+        "access": "allowed",
+        "records": [
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "evidence-fork",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ev-1",
+            "kind": "evidence",
+            "sequence": 1,
+            "status": "retracts"
+          },
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "evidence-fork",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ev-2",
+            "kind": "evidence",
+            "sequence": 1,
+            "status": "supports"
+          }
+        ]
+      },
+      "expected": "hold-conflict",
+      "next": "Ask an accountable reviewer to reconcile the source ledger.",
+      "views": {
+        "owner": "The migration receipts disagree. Hold the correction while the ledger is reviewed.",
+        "client": "We’re checking the records before confirming the migration status.",
+        "developer": "Resolve the duplicate evidence sequence; a majority vote cannot pick a winner.",
+        "executive": "Conflicting evidence blocks any migration status update.",
+        "changelog": "Migration explanation held pending reconciliation."
+      }
+    },
+    {
+      "id": "recipient-revoked",
+      "scenario": "The old weekly report recipient lost permission before a correction was considered.",
+      "scope": {
+        "workspace": "synthetic-studio",
+        "release": "release-13",
+        "claim": "recipient-revoked",
+        "surface": "release-note",
+        "audience": "sample-reviewers",
+        "originalId": "brief-v1",
+        "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "snapshot": {
+        "access": "revoked",
+        "records": [
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "recipient-revoked",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ev-1",
+            "kind": "evidence",
+            "sequence": 1,
+            "status": "retracts"
+          },
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "recipient-revoked",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ex-1",
+            "kind": "exposure",
+            "sequence": 1,
+            "status": "delivered"
+          }
+        ]
+      },
+      "expected": "hold-access",
+      "next": "Re-verify the audience with an authorized owner before any distribution.",
+      "views": {
+        "owner": "Do not resend the restricted report or its correction.",
+        "client": "An authorized workspace owner can review current report access.",
+        "developer": "Stop before reading claim history when the current scope is revoked.",
+        "executive": "No redistribution of the former workspace summary.",
+        "changelog": "Correction withheld under current access rules."
+      }
+    },
+    {
+      "id": "ack-exact",
+      "scenario": "A product-count correction is already acknowledged for the exact evidence and exposure pair.",
+      "scope": {
+        "workspace": "synthetic-studio",
+        "release": "release-13",
+        "claim": "ack-exact",
+        "surface": "release-note",
+        "audience": "sample-reviewers",
+        "originalId": "brief-v1",
+        "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "snapshot": {
+        "access": "allowed",
+        "records": [
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "ack-exact",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ev-1",
+            "kind": "evidence",
+            "sequence": 1,
+            "status": "retracts"
+          },
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "ack-exact",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ex-1",
+            "kind": "exposure",
+            "sequence": 1,
+            "status": "delivered"
+          },
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "ack-exact",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ack-1",
+            "kind": "correction",
+            "sequence": 1,
+            "status": "acknowledged",
+            "evidenceId": "ev-1",
+            "exposureId": "ex-1"
+          }
+        ]
+      },
+      "expected": "already-corrected",
+      "next": "Keep the approved correction receipt; do not create a duplicate.",
+      "views": {
+        "owner": "Keep the existing correction; this exact version has already been handled.",
+        "client": "Use the corrected product count already shared for this update.",
+        "developer": "Match the acknowledgement to the evidence and exposure event IDs.",
+        "executive": "No additional client correction is needed for this version.",
+        "changelog": "Corrected product-count notice recorded."
+      }
+    },
+    {
+      "id": "ack-stale",
+      "scenario": "The earlier export correction was reviewed, but a newer delivery receipt covers another copy of the same brief.",
+      "scope": {
+        "workspace": "synthetic-studio",
+        "release": "release-13",
+        "claim": "ack-stale",
+        "surface": "release-note",
+        "audience": "sample-reviewers",
+        "originalId": "brief-v1",
+        "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "snapshot": {
+        "access": "allowed",
+        "records": [
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "ack-stale",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ev-1",
+            "kind": "evidence",
+            "sequence": 1,
+            "status": "retracts"
+          },
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "ack-stale",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ex-1",
+            "kind": "exposure",
+            "sequence": 1,
+            "status": "delivered"
+          },
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "ack-stale",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ack-1",
+            "kind": "correction",
+            "sequence": 1,
+            "status": "acknowledged",
+            "evidenceId": "ev-1",
+            "exposureId": "ex-1"
+          },
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "ack-stale",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ex-2",
+            "kind": "exposure",
+            "sequence": 2,
+            "status": "delivered"
+          }
+        ]
+      },
+      "expected": "propose-recipient-correction",
+      "next": "Verify the latest delivery receipt before preparing a new correction draft.",
+      "views": {
+        "owner": "Reopen the export notice review; the old acknowledgement doesn’t cover the newer exposure.",
+        "client": "We’re checking which copy of the export notice reached your team.",
+        "developer": "Compare the newest exposure event ID with the older acknowledged pair.",
+        "executive": "Previous correction does not close the newly verified exposure.",
+        "changelog": "Export notice correction review reopened."
+      }
+    },
+    {
+      "id": "healthy-after-review",
+      "scenario": "An offline review verifies the original staging description as accurately qualified.",
+      "scope": {
+        "workspace": "synthetic-studio",
+        "release": "release-13",
+        "claim": "healthy-after-review",
+        "surface": "release-note",
+        "audience": "sample-reviewers",
+        "originalId": "brief-v1",
+        "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "snapshot": {
+        "access": "allowed",
+        "records": [
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "healthy-after-review",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ev-1",
+            "kind": "evidence",
+            "sequence": 1,
+            "status": "supports"
+          },
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "healthy-after-review",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ex-1",
+            "kind": "exposure",
+            "sequence": 1,
+            "status": "delivered"
+          }
+        ]
+      },
+      "expected": "keep",
+      "next": "Keep the existing qualified staging wording; do not promote it to production.",
+      "views": {
+        "owner": "The report already limits its claim to staging.",
+        "client": "The update was checked in staging, not production.",
+        "developer": "Use the verified staging receipt and preserve its environment label.",
+        "executive": "No correction required; production readiness remains a separate question.",
+        "changelog": "Staging verification wording retained."
+      }
+    },
+    {
+      "id": "missing-proof",
+      "scenario": "A reviewer flagged an uptime percentage but supplied no evidence object.",
+      "scope": {
+        "workspace": "synthetic-studio",
+        "release": "release-13",
+        "claim": "missing-proof",
+        "surface": "release-note",
+        "audience": "sample-reviewers",
+        "originalId": "brief-v1",
+        "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "snapshot": {
+        "access": "allowed",
+        "records": [
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "missing-proof",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ex-1",
+            "kind": "exposure",
+            "sequence": 1,
+            "status": "delivered"
+          }
+        ]
+      },
+      "expected": "hold-proof",
+      "next": "Request the source uptime window and metric definition.",
+      "views": {
+        "owner": "Hold the uptime update until the reviewer supplies evidence.",
+        "client": "There’s no revised uptime figure to share yet.",
+        "developer": "Require a verified evidence record pinned to the original claim.",
+        "executive": "Unsubstantiated challenge does not establish a corrected figure.",
+        "changelog": "Uptime correction held pending evidence."
+      }
+    },
+    {
+      "id": "cross-surface",
+      "scenario": "An internal dashboard receipt is presented as proof a public status card was exposed.",
+      "scope": {
+        "workspace": "synthetic-studio",
+        "release": "release-13",
+        "claim": "cross-surface",
+        "surface": "release-note",
+        "audience": "sample-reviewers",
+        "originalId": "brief-v1",
+        "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "snapshot": {
+        "access": "allowed",
+        "records": [
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "cross-surface",
+            "surface": "release-note",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ev-1",
+            "kind": "evidence",
+            "sequence": 1,
+            "status": "retracts"
+          },
+          {
+            "workspace": "synthetic-studio",
+            "release": "release-13",
+            "claim": "cross-surface",
+            "surface": "internal-dashboard",
+            "audience": "sample-reviewers",
+            "originalId": "brief-v1",
+            "originalDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "id": "ex-1",
+            "kind": "exposure",
+            "sequence": 1,
+            "status": "delivered"
+          }
+        ]
+      },
+      "expected": "hold-distribution-unknown",
+      "next": "Get public status-card exposure history for this audience and version.",
+      "views": {
+        "owner": "The internal dashboard isn’t proof that the public card was seen.",
+        "client": "We’re checking the public notice separately from internal reporting.",
+        "developer": "Ignore the internal surface receipt when projecting public card exposure.",
+        "executive": "Customer impact has not been established from internal records.",
+        "changelog": "Public status-card distribution still unverified."
+      }
+    }
+  ]
+}

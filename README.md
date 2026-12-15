@@ -32,6 +32,7 @@ This snapshot contains no private repository history, recordings, screenshots, c
 ## DevBrief implementation proposals
 
 - [Multi-repository Workspace Briefs](volumes/DevBrief-Multi-Repository-Workspace-Briefs.md): connect approved GitHub repos, correlate changes without agents, and explain what is actually verified.
+- [Public workspace projection](volumes/DevBrief-Public-Workspace-Projection.md): offline reference for audience filtering and exact release evidence.
 
 ## PR explanation training supplements
 
